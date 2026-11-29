@@ -904,7 +904,7 @@ div[id$="-card-container"] p {
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7; margin-bottom: 16px;">
                 <div style="background: rgba(56,189,248,0.1); border:1px dashed var(--primary-cyan); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
                     <div>💰 <b>출금 가능 정산액 (Claimable):</b> <span style="color:var(--success-green); font-weight:800;" id="studioClaimableBalance">1.8 PI</span></div>
-                    <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 4px;">수수료 최적화를 위해 모아둔 수익을 한 번에 출금하세요!</div>
+                    <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 4px;">💡 출금 시 파이 전송 수수료 0.01 PI가 차감됩니다. (표시 금액은 총 수익금 기준)</div>
                     <button class="btn btn-primary" style="margin-top: 10px; padding: 8px;" onclick="claimCreatorEarnings()">지갑으로 수익 출금하기 (Claim)</button>
                 </div>
                 
@@ -1686,6 +1686,14 @@ function getNationCode(selectElementId) {
 
             // 2. 해당 후보작 득표수 1증가 (작성자/인덱스 우선 매칭)
             const chapters = Array.isArray(targetRelay.chapters) ? targetRelay.chapters : [];
+            const rawChapterCandidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1);
+            const targetCheckCand = candidateAuthor
+                ? rawChapterCandidates.find(c => c.author === candidateAuthor)
+                : rawChapterCandidates[candidateIndex];
+            if (targetCheckCand && isCandidateBlinded(targetCheckCand)) {
+                alert("🚫 20회 이상 신고되어 블라인드 된 글에는 투표할 수 없습니다.");
+                return;
+            }
             const activeCandidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1 && !isCandidateBlinded(c));
             const fallbackCandidates = activeCandidates.length > 0
                 ? activeCandidates
@@ -1893,7 +1901,10 @@ function processRelayLifecycle(item, now = Date.now()) {
         if (now - item.voteStartedAt >= THREE_DAYS_MS) {
             const totalVotes = currentCandidates.reduce((sum, c) => sum + (c.votes || 0), 0);
 
-            if (currentCandidates.length === 0 || totalVotes === 0) {
+            const validCandidates = currentCandidates.filter(c => !isCandidateBlinded(c));
+            const validTotalVotes = validCandidates.reduce((sum, c) => sum + (c.votes || 0), 0);
+
+            if (validCandidates.length === 0 || validTotalVotes === 0) {
                 item.chapters = item.chapters.filter(c => !(c.ch === currentTargetCh && c.ch > 1));
                 item.phase = 'write';
                 item.currentCh = currentTargetCh;
@@ -1902,15 +1913,21 @@ function processRelayLifecycle(item, now = Date.now()) {
                 item.progress = '0/10 참여중';
                 changed = true;
             } else {
-                let winner = currentCandidates[0];
-                for (let i = 1; i < currentCandidates.length; i++) {
-                    if ((currentCandidates[i].votes || 0) > (winner.votes || 0)) {
-                        winner = currentCandidates[i];
-                    }
-                }
+                // 동점 시 먼저 올린(제출 순서/createdAt 우선) 후보가 우승
+                const sortedCandidates = [...validCandidates].sort((a, b) => {
+                    const voteDiff = (b.votes || 0) - (a.votes || 0);
+                    if (voteDiff !== 0) return voteDiff;
+                    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+                    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+                    return timeA - timeB;
+                });
+                const winner = sortedCandidates[0];
+                const entryFeePi = Number(item.entryFeePi || 1.0);
+                const prizePoolPi = Number((validCandidates.length * entryFeePi).toFixed(2)); // 플랫폼 수수료 0% (100% 지급, 블라인드 환불건 제외)
 
                 item.chapters = item.chapters.filter(c => c.ch !== currentTargetCh || c === winner);
                 winner.isWinner = true;
+                winner.prizePoolPi = prizePoolPi;
 
                 const formatStr = item.format || '';
                 const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
@@ -2718,6 +2735,12 @@ async function openAlarmModal() {
         return;
     }
 
+    const NETWORK_FEE_PI = 0.01;
+    if (Number(creatorClaimablePi || 0) <= NETWORK_FEE_PI) {
+        alert(`⚠️ 출금 가능 정산액이 파이 전송 수수료(${NETWORK_FEE_PI.toFixed(2)} PI)보다 커야 출금할 수 있습니다.`);
+        return;
+    }
+
     const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
         ? BACKEND_URL
         : 'https://deep-blue-server.onrender.com';
@@ -2726,7 +2749,7 @@ async function openAlarmModal() {
         const res = await fetch(`${baseUrl}/api/creator/claim`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ author: currentUserId })
+            body: JSON.stringify({ author: currentUserId, networkFeePi: NETWORK_FEE_PI })
         });
         const data = await res.json().catch(() => ({}));
 
@@ -2736,12 +2759,17 @@ async function openAlarmModal() {
             return;
         }
 
-        const claimedAmount = Number(data.claimedAmount) || 0;
-        creatorClaimablePi = Number(data.claimablePi) || 0;
-        currentBalance += claimedAmount;
-        userRewardedPi += claimedAmount;
+        const grossAmount = Number(data.grossAmount ?? data.claimedAmount) || 0;
+        const appliedFee = Number(data.networkFeePi ?? NETWORK_FEE_PI) || 0;
+        const netReceived = (data.netClaimedAmount !== undefined && data.netClaimedAmount !== null)
+            ? Number(data.netClaimedAmount)
+            : Math.max(0, Number((grossAmount - appliedFee).toFixed(2)));
 
-        alert(`🎉 ${claimedAmount.toFixed(1)} PI 수익이 지갑으로 출금되었습니다!`);
+        creatorClaimablePi = Number(data.claimablePi) || 0;
+        currentBalance += netReceived;
+        userRewardedPi += netReceived;
+
+        alert(`🎉 출금이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(2)} PI`);
         updateWalletDisplay();
         renderStudioHistoryList();
     } catch (error) {
@@ -3017,7 +3045,10 @@ async function forceSettleRelayNow(relayId) {
         if (now - item.voteStartedAt >= THREE_DAYS_MS) {
             const totalVotes = candidates.reduce((sum, c) => sum + (c.votes || 0), 0);
 
-            if (candidates.length === 0 || totalVotes === 0) {
+            const validCandidates = candidates.filter(c => !isCandidateBlinded(c));
+            const validTotalVotes = validCandidates.reduce((sum, c) => sum + (c.votes || 0), 0);
+
+            if (validCandidates.length === 0 || validTotalVotes === 0) {
                 item.chapters = item.chapters.filter(c => !(c.ch === targetCh && c.ch > 1));
                 item.phase = 'write';
                 item.currentCh = targetCh;
@@ -3026,15 +3057,21 @@ async function forceSettleRelayNow(relayId) {
                 item.progress = '0/10 참여중';
                 changed = true;
             } else {
-                let winner = candidates[0];
-                for (let i = 1; i < candidates.length; i++) {
-                    if ((candidates[i].votes || 0) > (winner.votes || 0)) {
-                        winner = candidates[i];
-                    }
-                }
+                // 동점 시 먼저 올린(제출 순서/createdAt 우선) 후보가 우승
+                const sortedCandidates = [...validCandidates].sort((a, b) => {
+                    const voteDiff = (b.votes || 0) - (a.votes || 0);
+                    if (voteDiff !== 0) return voteDiff;
+                    const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+                    const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+                    return timeA - timeB;
+                });
+                const winner = sortedCandidates[0];
+                const entryFeePi = Number(item.entryFeePi || 1.0);
+                const prizePoolPi = Number((validCandidates.length * entryFeePi).toFixed(2)); // 플랫폼 수수료 0% (100% 지급, 블라인드 환불건 제외)
 
                 item.chapters = item.chapters.filter(c => c.ch !== targetCh || c === winner);
                 winner.isWinner = true;
+                winner.prizePoolPi = prizePoolPi;
 
                 const formatStr = item.format || '';
                 const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
@@ -3623,6 +3660,7 @@ function openAdminReportedContentModal(relayId, candIdOrCh, creatorId) {
         openModal('creatorSingleReaderModal');
     }
 }
+
 function renderAdminContentList() {
     const listContainer = document.getElementById('adminReportedContentList');
     if (!listContainer) return;
@@ -3673,7 +3711,6 @@ function renderAdminContentList() {
         }
     });
 
-    // 블라인드(20회 이상) 글은 '가려진 글' 탭에서만 표시하고, '신고된 글' 탭에서는 제외
     const matchesFilter = (count, isBlind) => {
         if (isBlindTab) return isBlind;
         return !isBlind && count >= 1;
@@ -3732,16 +3769,18 @@ function renderAdminContentList() {
 
     listContainer.innerHTML = html;
 }
-        
-        function handleBlindAuthorNotification(reportResult, fallbackCreatorName = '', fallbackTitle = '') {
+
+        function handleBlindAuthorNotification(reportResult, fallbackCreatorName = '', fallbackTitle = '', refundPi = 0) {
     if (!reportResult) return;
 
     const isBlindedNow = Boolean(reportResult.isBlind) || Number(reportResult.reportCount || 0) >= 20;
     const authorId = reportResult.creatorName || fallbackCreatorName || '';
     if (!isBlindedNow || !authorId) return;
 
+    const resolvedRefund = Number(reportResult.refundAmountPi ?? refundPi) || 0;
+    const refundSuffix = resolvedRefund > 0 ? ` 참가비 ${resolvedRefund.toFixed(1)} PI는 환불 처리되며 상금풀에서 제외됩니다.` : '';
     const noticeText = reportResult.authorNoticeMessage
-        || `작성하신 글${fallbackTitle ? ` "${fallbackTitle}"` : ''}이(가) 누적 신고 20회로 자동 블라인드 처리되었습니다.`;
+        || `작성하신 글${fallbackTitle ? ` "${fallbackTitle}"` : ''}이(가) 누적 신고 20회로 자동 블라인드 처리되었습니다.${refundSuffix}`;
 
     // 1. 작성자 계정 전용 알림함에 누적 저장
     const storageKey = `deep_blue_notifications_${authorId}`;
@@ -3862,16 +3901,40 @@ function renderAdminContentList() {
     );
 
     if (isNowBlind) {
+        const isRelayCandidate = Boolean(matchedCand && Number(matchedCand.ch) > 1);
+        const refundAmountPi = isRelayCandidate
+            ? Number(apiResult?.refundAmountPi ?? matchedRelay?.entryFeePi ?? 1.0)
+            : 0;
+
+        if (isRelayCandidate && matchedCand && !matchedCand.isRefunded) {
+            matchedCand.isRefunded = true;
+            matchedCand.refundAmountPi = refundAmountPi;
+            if (targetAuthor && targetAuthor === currentUserId) {
+                currentBalance += refundAmountPi;
+                userSpentPi = Math.max(0, userSpentPi - refundAmountPi);
+                updateWalletDisplay();
+            }
+            localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
+        }
+
         closeModal('candidateReaderModal');
         closeModal('creatorSingleReaderModal');
 
         handleBlindAuthorNotification(
-            apiResult || { isBlind: true, reportCount: currentCount },
+            apiResult || { isBlind: true, reportCount: currentCount, refundAmountPi },
             targetAuthor,
-            targetTitle
+            targetTitle,
+            refundAmountPi
         );
 
-        alert("🚨 누적 신고 20회에 도달하여 해당 콘텐츠가 자동 블라인드(가리기) 처리되었습니다.");
+        if (typeof renderVoteCandidateList === 'function' && matchedRelay && matchedRelay.phase === 'vote') {
+            renderVoteCandidateList(matchedRelay);
+        }
+
+        alert(isRelayCandidate
+            ? `🚨 누적 신고 20회에 도달하여 자동 블라인드 처리되었습니다.\n참가비(${refundAmountPi.toFixed(1)} PI)는 작성자에게 환불되며 상금풀에서 제외됩니다.`
+            : "🚨 누적 신고 20회에 도달하여 해당 콘텐츠가 자동 블라인드(가리기) 처리되었습니다."
+        );
     } else {
         alert(`🚨 신고가 정상적으로 접수되었습니다. (현재 누적: ${currentCount}/20회)`);
     }
@@ -4274,7 +4337,7 @@ function renderAdminContentList() {
     openModal('integratedRelayModal');
 }
         
-function openCandidateDetailReader(relayId, candIndex, fromVoteModal = false, includeBlindedForAdmin = false, specificCandId = null) {
+        function openCandidateDetailReader(relayId, candIndex, fromVoteModal = false, includeBlindedForAdmin = false, specificCandId = null) {
     const targetRelay = relayMockList.find(r => r.id === relayId);
     if (!targetRelay || !Array.isArray(targetRelay.chapters)) return;
 
@@ -4285,7 +4348,10 @@ function openCandidateDetailReader(relayId, candIndex, fromVoteModal = false, in
 
     let cand = null;
     if (allowBlinded && specificCandId) {
-        cand = targetRelay.chapters.find(c => Number(c.ch) > 1 && (String(c.id || '') === String(specificCandId) || String(c._id || '') === String(specificCandId))) || null;
+        cand = targetRelay.chapters.find(c => Number(c.ch) > 1 && (
+            String(c.id || '') === String(specificCandId) ||
+            String(c._id || '') === String(specificCandId)
+        )) || null;
     }
 
     if (!cand) {
@@ -4323,10 +4389,14 @@ function openCandidateDetailReader(relayId, candIndex, fromVoteModal = false, in
     }
 
     if (voteBtn) {
-        const isVotePhase = (targetRelay.phase === 'vote');
+        const isVotePhase = (targetRelay.phase === 'vote') && !isCandidateBlinded(cand);
         voteBtn.style.display = isVotePhase ? 'block' : 'none';
         voteBtn.onclick = function () {
-            if (!isVotePhase) {
+            if (isCandidateBlinded(cand)) {
+                alert("🚫 20회 이상 신고되어 블라인드 된 글에는 투표할 수 없습니다.");
+                return;
+            }
+            if (targetRelay.phase !== 'vote') {
                 alert("⚠️ 현재는 집필 단계입니다. 투표 기간에만 투표할 수 있습니다.");
                 return;
             }
@@ -4365,6 +4435,7 @@ function openCandidateDetailReader(relayId, candIndex, fromVoteModal = false, in
         openModal('candidateReaderModal');
     }
 }
+
 
         // 투표하기 버튼 동작 및 득표수 실시간 반영 처리
         function voteForCandidate(relayId, candIndex) {
@@ -5363,16 +5434,40 @@ function openChapterCommentModal() {
     const activeCh = (typeof getRelayActiveChapter === 'function')
         ? getRelayActiveChapter(targetRelay)
         : 2;
-    let candidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1 && !isCandidateBlinded(c));
+    let allChapterCandidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1);
 
-    if (candidates.length === 0) {
-        candidates = chapters.filter(c => Number(c.ch) > 1 && !isCandidateBlinded(c));
+    if (allChapterCandidates.length === 0) {
+        allChapterCandidates = chapters.filter(c => Number(c.ch) > 1);
     }
 
+    const visibleCandidates = allChapterCandidates.filter(c => !isCandidateBlinded(c));
+
     let html = '';
-    candidates.forEach((cand, idx) => {
+    allChapterCandidates.forEach((cand, idx) => {
         const chapterNum = cand.ch ?? activeCh;
+        const blinded = isCandidateBlinded(cand);
+        const visibleIdx = visibleCandidates.indexOf(cand);
         const safeAuthor = String(cand.author || '').replace(/'/g, "\'");
+
+        if (blinded) {
+            html += `
+                <div style="background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.35); padding: 14px; border-radius: 12px; margin-bottom: 12px; opacity: 0.85;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="font-weight: 800; color: var(--text-sub);">후보 #${idx + 1} : ${cand.title || '무제'}</span>
+                        <span style="font-size: 0.75rem; color: var(--text-sub);">작자: ${cand.author || '익명'}</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #fca5a5; font-weight: 700; line-height: 1.6; margin-bottom: 10px;">🚫 20회 이상 신고되어 블라인드 된 글입니다</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                        <span style="font-size: 0.78rem; color: var(--text-sub);">상금풀 제외 · 환불 처리됨</span>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn btn-primary" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem; opacity: 0.45; cursor: not-allowed;" disabled>투표하기 비활성화</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
         html += `
             <div style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-glow); padding: 14px; border-radius: 12px; margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
@@ -5383,8 +5478,8 @@ function openChapterCommentModal() {
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
                     <span style="font-size: 0.78rem; color: var(--primary-cyan);">현재 득표수: ${cand.votes || 0}표</span>
                     <div style="display: flex; gap: 6px;">
-                        <button class="btn btn-outline" style="width: auto; margin: 0; padding: 6px 10px; font-size: 0.78rem;" onclick="openCandidateDetailReader('${targetRelay.id}', ${idx}, true)">본문 보기</button>
-                        <button class="btn btn-primary" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem;" onclick="submitVoteForCandidate('${targetRelay.id}', ${chapterNum}, '${safeAuthor}', ${idx})">이 후보에 투표하기 🗳️</button>
+                        <button class="btn btn-outline" style="width: auto; margin: 0; padding: 6px 10px; font-size: 0.78rem;" onclick="openCandidateDetailReader('${targetRelay.id}', ${visibleIdx}, true)">본문 보기</button>
+                        <button class="btn btn-primary" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem;" onclick="submitVoteForCandidate('${targetRelay.id}', ${chapterNum}, '${safeAuthor}', ${visibleIdx})">이 후보에 투표하기 🗳️</button>
                     </div>
                 </div>
             </div>
