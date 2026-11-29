@@ -2152,6 +2152,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
     localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
     renderRelayListContent();
     updateRelayHubBadges();
+    if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
 }
         async function fetchCreatorList() {
     try {
@@ -2166,14 +2167,15 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         const result = await response.json();
         if (result.success && Array.isArray(result.data)) {
             creatorMockList = result.data.map(item => ({
-                id: item._id || item.id,
+                id: item.creatorId || item._id || item.id,
                 title: item.title,
                 format: item.format || '장편',
                 nation: item.nation || 'KR',
                 currentCh: item.currentCh || 1,
                 author: item.author || 'wnalsdud88',
                 desc: item.desc || '',
-                isBlind: false
+                reportCount: Number(item.reportCount || 0),
+                isBlind: Boolean(item.isBlind)
             }));
         }
     } catch (error) {
@@ -2184,6 +2186,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
     localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
     renderCreatorListViewContent();
     updateCreatorHubBadges();
+    if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
 }
         async function createNewCreatorCard() {
             const title = document.getElementById('inputCreatorTitle').value.trim() || "무제 작품";
@@ -2609,11 +2612,67 @@ async function openAlarmModal() {
             if (balanceEl) balanceEl.innerText = `${creatorClaimablePi.toFixed(1)} PI`;
             if (!container) return;
 
+            const mergedHistory = [];
+            const seenKeys = new Set();
+
+            const pushEntry = (key, entry) => {
+                if (seenKeys.has(key)) return;
+                seenKeys.add(key);
+                mergedHistory.push(entry);
+            };
+
+            (creatorStudioHistory || []).forEach(item => {
+                const key = `${item.type}_${item.id}_${item.ch || item.status || ''}`;
+                pushEntry(key, item);
+            });
+
+            (relayMockList || []).forEach(relay => {
+                if (!relay || relay.isBlind) return;
+                const isCreator = relay.creatorName === currentUserId;
+                const myChapters = (relay.chapters || []).filter(
+                    c => c.author === currentUserId && !isCandidateBlinded(c)
+                );
+                const mySlots = (relay.slots || []).filter(s => s.author === currentUserId);
+
+                if (isCreator || myChapters.length > 0 || mySlots.length > 0) {
+                    const wonChapters = myChapters.filter(c => Number(c.ch) > 1 && c.isWinner);
+                    let statusText = isCreator ? '1화 개설' : '집필참여';
+                    if (wonChapters.length > 0) {
+                        statusText = `제 ${wonChapters.map(c => c.ch).join(',')}화 채택`;
+                    } else if (myChapters.some(c => Number(c.ch) > 1)) {
+                        const chNums = [...new Set(myChapters.filter(c => Number(c.ch) > 1).map(c => c.ch))];
+                        statusText = `제 ${chNums.join(',')}화 제출`;
+                    } else if (mySlots.length > 0) {
+                        statusText = `제 ${mySlots[0].ch}화 슬롯확보`;
+                    }
+                    pushEntry(`relay_${relay.id}`, {
+                        id: relay.id,
+                        title: relay.title,
+                        type: 'relay',
+                        status: statusText,
+                        share: relay.phase === 'completed' ? '완결지분' : '지분산정중'
+                    });
+                }
+            });
+
+            (creatorMockList || []).forEach(series => {
+                if (!series || series.isBlind) return;
+                if (series.author === currentUserId) {
+                    pushEntry(`creator_${series.id}`, {
+                        id: series.id,
+                        title: series.title,
+                        type: 'creator',
+                        status: series.isCompleted ? '완결' : `연재중 (${series.currentCh || 1}화)`,
+                        share: '95%'
+                    });
+                }
+            });
+
             let html = '';
-            if (creatorStudioHistory.length === 0 && relayDrafts.length === 0) {
+            if (mergedHistory.length === 0 && relayDrafts.length === 0) {
                 html = `<div class="modal-sub-item"><span>• 아직 참여한 릴레이나 연재 중인 오리지널 작품이 없습니다.</span></div>`;
             } else {
-                creatorStudioHistory.forEach(item => {
+                mergedHistory.forEach(item => {
                     const icon = item.type === 'creator' ? '🟢' : (item.type === 'relay' ? '✍️' : '🏛️');
                     html += `
                         <div class="modal-sub-item" onclick="navigateToActivity('${item.type}', '${item.id}')">
@@ -2789,6 +2848,23 @@ async function fetchCreatorEarningsFromServer() {
         const data = await res.json();
         if (res.ok && data.success) {
             creatorClaimablePi = Number(data.claimablePi) || 0;
+            if (Array.isArray(data.history)) {
+                data.history.filter(h => h.type === 'relay_win').forEach(h => {
+                    const exists = creatorStudioHistory.some(
+                        item => item.id === h.relayId && Number(item.ch) === Number(h.chapter)
+                    );
+                    if (!exists) {
+                        creatorStudioHistory.unshift({
+                            id: h.relayId || '',
+                            title: h.relayTitle || '릴레이 우승작',
+                            type: 'relay',
+                            status: `제 ${h.chapter}화 우승`,
+                            share: `+${Number(h.amount || 0).toFixed(1)} PI`,
+                            ch: Number(h.chapter) || 0
+                        });
+                    }
+                });
+            }
             const balanceEl = document.getElementById('studioClaimableBalance');
             if (balanceEl) {
                 balanceEl.innerText = `${creatorClaimablePi.toFixed(1)} PI`;
