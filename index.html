@@ -131,7 +131,7 @@
         }
         .alarm-btn-drawer:hover { background: rgba(56, 189, 248, 0.3); }
 
-        .user-balance-box { font-size: 0.85rem; color: var(--primary-cyan); font-weight: 700; display: flex; flex-direction: column; gap: 4px; }
+        .user-balance-box { font-size: 0.82rem; color: var(--primary-cyan); font-weight: 600; display: flex; flex-direction: column; gap: 4px; }
 
         .drawer-menu-list { list-style: none; padding: 12px 0; flex: 1; overflow-y: auto; }
         .drawer-menu-item {
@@ -586,7 +586,7 @@ div[id$="-card-container"] p {
                 <button class="alarm-btn-drawer" onclick="openAlarmModal()">🔔 알림</button>
             </div>
             <button class="btn btn-primary" style="margin-top: 8px; padding: 8px; font-size: 0.8rem;" onclick="initPiAuth()">🪙 파이 지갑 로그인 연동</button>
-            <div class="user-balance-box" style="margin-top: 10px;">
+            <div class="user-balance-box" style="margin-top: 8px;">
                 <div>💰 총수익 : <b id="drawerTotalNet">0.0</b> PI</div>
             </div>
         </div>
@@ -600,7 +600,7 @@ div[id$="-card-container"] p {
             <li class="drawer-menu-item" onclick="openNavModal('freeBoardModal')"><span>💬</span> 자유게시판</li>
             <li class="drawer-menu-item" onclick="openNavModal('termsModal')"><span>📜</span> 서비스 이용약관</li>
             <li class="drawer-menu-item" onclick="openNavModal('privacyModal')"><span>🔒</span> 개인정보 처리방침</li>
-            <li class="drawer-menu-item" id="adminMenuButton" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; color: var(--warning-orange);" onclick="openAdminDashboardModal()"><span>⚙️</span> 관리자 대시보드</li>
+            <li class="drawer-menu-item" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; color: var(--warning-orange);" onclick="openAdminDashboardModal()"><span>⚙️</span> 관리자 대시보드</li>
         </ul>
     </div>
 
@@ -900,7 +900,7 @@ div[id$="-card-container"] p {
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7; margin-bottom: 16px;">
                 <div style="background: rgba(56,189,248,0.1); border:1px dashed var(--primary-cyan); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
-                    <div>💰 <b>출금 가능 정산액 (Claimable):</b> <span style="color:var(--success-green); font-weight:800;" id="studioClaimableBalance">0.0 PI</span></div>
+                    <div>💰 <b>출금 가능 정산액 (Claimable):</b> <span style="color:var(--success-green); font-weight:800;" id="studioClaimableBalance">1.8 PI</span></div>
                     <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 4px;">💡 출금 시 파이 전송 수수료 0.01 PI가 차감됩니다. (표시 금액은 총 수익금 기준)</div>
                     <button class="btn btn-primary" style="margin-top: 10px; padding: 8px;" onclick="claimCreatorEarnings()">지갑으로 수익 출금하기 (Claim)</button>
                 </div>
@@ -923,28 +923,44 @@ div[id$="-card-container"] p {
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.6; margin-bottom: 12px;">
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subWriterAccordion')">
-                    <span>✨ 팔로잉 작가 (0명)</span>
+                    <span>✨ 팔로잉 작가 (1명)</span>
                     <span id="subWriterArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subWriterAccordion"></div>
+                <div class="modal-accordion-body" id="subWriterAccordion">
+                    <div class="modal-sub-item" onclick="navigateToActivity('writer', 'DeepMage')">
+                        <span>• DeepMage (새 회차 알림 활성화)</span>
+                    </div>
+                </div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subVoteAccordion')">
-                    <span>🗳️ 투표에 참여중인 글 (0건)</span>
+                    <span>🗳️ 투표에 참여중인 글 (1건)</span>
                     <span id="subVoteArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subVoteAccordion"></div>
+                <div class="modal-accordion-body" id="subVoteAccordion">
+                    <div class="modal-sub-item" onclick="navigateToActivity('relay', 'card-test-ch6')">
+                        <span>• [테스트] 6화 완결 제안 (후보 A 투표)</span>
+                    </div>
+                </div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subCreatorAccordion')">
-                    <span>📚 구독중인 오리지널 시리즈 (0개)</span>
+                    <span>📚 구독중인 오리지널 시리즈 (1개)</span>
                     <span id="subCreatorArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subCreatorAccordion"></div>
+                <div class="modal-accordion-body" id="subCreatorAccordion">
+                    <div class="modal-sub-item" onclick="navigateToActivity('creator', '심해 마법사의 공방')">
+                        <span>• 심해 마법사의 공방 (알림 수신중)</span>
+                    </div>
+                </div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subArchiveAccordion')">
-                    <span>🏛️ 소장한 아카이브 도서 (0권)</span>
+                    <span>🏛️ 소장한 아카이브 도서 (1권)</span>
                     <span id="subArchiveArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subArchiveAccordion"></div>
+                <div class="modal-accordion-body" id="subArchiveAccordion">
+                    <div class="modal-sub-item" onclick="navigateToActivity('archive', 'arc_01')">
+                        <span>• 심해의 소용돌이 속에서 (영구 소장)</span>
+                    </div>
+                </div>
             </div>
             <button class="btn btn-outline" onclick="closeModal('subscriptionActivityModal')">닫기</button>
         </div>
@@ -956,7 +972,12 @@ div[id$="-card-container"] p {
                 <div class="modal-title">🔔 실시간 알림 피드 (Notifications)</div>
                 <button class="close-btn" onclick="closeModal('alarmModal')">✕</button>
             </div>
-            <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;" id="alarmListContainer"></div>
+            <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;" id="alarmListContainer">
+                <div style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 10px;">
+                    <div style="color:var(--primary-cyan); font-weight:800;">✨ [팔로우 소식] DeepMage 작가님</div>
+                    <div style="font-size:0.82rem; color:var(--text-sub);">'심해 마법사의 공방' 제 4화가 업로드되었습니다!</div>
+                </div>
+            </div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('alarmModal')">닫기</button>
         </div>
     </div>
@@ -1537,7 +1558,9 @@ div[id$="-card-container"] p {
         let relayDrafts = [];
         let subAdminList = ["wnalsdud88"]; 
 
-        let totalRewardedPi = 0.0;
+        let userRewardedPi = 0.0;
+        let userSpentPi = 0.0;
+        let currentBalance = 0.0;
 
         let selectedUserLang = 'ko';
         let currentSelectedArchiveId = null;
@@ -1780,22 +1803,12 @@ function getRelayConfirmedStoryText(item) {
         .sort((a, b) => Number(a.ch) - Number(b.ch));
 
     const parts = [
-        `[제 ${ch1.ch}화 : ${ch1.title || item.title}]
-(작가: ${ch1.author || item.creatorName})
-
-${ch1.content || ''}`
+        `[제 ${ch1.ch}화 : ${ch1.title || item.title}]\n(작가: ${ch1.author || item.creatorName})\n\n${ch1.content || ''}`
     ];
     confirmedWinners.forEach(w => {
-        parts.push(`[제 ${w.ch}화 : ${w.title || '무제'}]
-(작가: ${w.author || 'Pioneer'})
-
-${w.content || ''}`);
+        parts.push(`[제 ${w.ch}화 : ${w.title || '무제'}]\n(작가: ${w.author || 'Pioneer'})\n\n${w.content || ''}`);
     });
-    return parts.join('
-
---------------------------------------------------
-
-');
+    return parts.join('\n\n--------------------------------------------------\n\n');
 }
 
 function syncCompletedRelayToArchive(item, now, threeDaysMs) {
@@ -2440,16 +2453,19 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         // ==========================================
 
         window.onload = function() {
-            loadDraftsFromStorage();
-            renderAllSubscriptionActivities();
+            
+
+            loadDraftsFromStorage(); // 👈 이 줄을 여기에 추가! (페이지 켜질 때 임시저장 글 불러오기)
+            renderAllSubscriptionActivities(); // 💡 나의 구독 활동 4종 전체 초기화
             renderFollowingWritersList();
             fetchRelayList();
             fetchCreatorList();
             renderStudioHistoryList();
             renderArchiveHubHero();
             updateWalletDisplay();
-            fetchCreatorEarningsFromServer();
-            refreshUnreadAlarmBadge();
+            if (typeof fetchCreatorEarningsFromServer === 'function') {
+                fetchCreatorEarningsFromServer();
+            }
         };
 
         let piAccessToken = null;
@@ -2478,12 +2494,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         const drawerUser = document.getElementById('drawerUserName');
         if (drawerUser) drawerUser.innerText = auth.user.username;
 
-        await fetchCreatorEarningsFromServer();
-        await refreshUnreadAlarmBadge();
-        updateWalletDisplay();
-
-        alert(`🎉 파이 지갑 연동 성공!
-환영합니다, ${auth.user.username}님!`);
+        alert(`🎉 파이 지갑 연동 성공!\n환영합니다, ${auth.user.username}님!`);
         return auth;
     } catch (error) {
         console.error("파이 인증 에러:", error);
@@ -2492,34 +2503,30 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
 }
 
                
-        function getSyncTotalRewardedPi() {
-            const val = Math.max(0, Number(creatorClaimablePi) || 0, Number(totalRewardedPi) || 0);
-            return Number(val.toFixed(1));
+        function syncRewardedEarningsState(rewardValue) {
+            const safeReward = Math.max(0, Number(rewardValue) || 0);
+            userRewardedPi = safeReward;
+            currentBalance = safeReward;
+            return safeReward;
         }
 
         function updateWalletDisplay() {
-            const syncedPi = getSyncTotalRewardedPi();
-            totalRewardedPi = syncedPi;
-            creatorClaimablePi = syncedPi;
-
-            const netEl = document.getElementById('drawerTotalNet');
-            if (netEl) netEl.innerText = syncedPi.toFixed(1);
-
-            const studioBalanceEl = document.getElementById('studioClaimableBalance');
-            if (studioBalanceEl) studioBalanceEl.innerText = `${syncedPi.toFixed(1)} PI`;
+            const displayReward = Math.max(0, Number(userRewardedPi) || 0);
+            currentBalance = displayReward;
+            const totalNetEl = document.getElementById('drawerTotalNet');
+            if (totalNetEl) totalNetEl.innerText = displayReward.toFixed(1);
         }
 
         function openDrawer() {
             document.getElementById('drawerOverlay').classList.add('active');
             document.getElementById('sideDrawer').classList.add('active');
             updateWalletDisplay();
-            fetchCreatorEarningsFromServer();
 
             // 💡 [추가] 관리자 권한이 있는 유저(`wnalsdud88` 등)에게만 관리자 메뉴 노출!
-            const adminMenuBtn = document.getElementById('adminMenuButton');
+            const adminMenuBtn = document.getElementById('adminMenuButton'); // 햄버거 메뉴 안의 관리자 버튼 ID (또는 해당 버튼의 부모/클래스)
             if (adminMenuBtn) {
                 if (subAdminList.includes(currentUserId)) {
-                    adminMenuBtn.style.display = 'flex'; // 관리자면 보이기
+                    adminMenuBtn.style.display = 'block'; // 관리자면 보이기
                 } else {
                     adminMenuBtn.style.display = 'none';  // 일반 유저면 숨기기!
                 }
@@ -2610,7 +2617,8 @@ async function openAlarmModal() {
         // 🎨 1. 크리에이터 스튜디오 통합 이력 & 정산액 렌더링
         function renderStudioHistoryList() {
             const container = document.getElementById('studioIntegratedAccordion');
-            updateWalletDisplay();
+            const balanceEl = document.getElementById('studioClaimableBalance');
+            if (balanceEl) balanceEl.innerText = `${creatorClaimablePi.toFixed(1)} PI`;
             if (!container) return;
 
             const mergedHistory = [];
@@ -2702,7 +2710,7 @@ async function openAlarmModal() {
         function renderAllSubscriptionActivities() {
             // (1) 팔로잉 작가
             const writerBody = document.getElementById('subWriterAccordion');
-            const writerHeader = document.querySelector('[onclick="toggleModalAccordion('subWriterAccordion')"] span');
+            const writerHeader = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
             if (writerHeader) writerHeader.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
             if (writerBody) {
                 writerBody.innerHTML = followingWriters.length === 0
@@ -2712,7 +2720,7 @@ async function openAlarmModal() {
 
             // (2) 투표에 참여중인 글
             const voteBody = document.getElementById('subVoteAccordion');
-            const voteHeader = document.querySelector('[onclick="toggleModalAccordion('subVoteAccordion')"] span');
+            const voteHeader = document.querySelector('[onclick="toggleModalAccordion(\'subVoteAccordion\')"] span');
             if (voteHeader) voteHeader.innerHTML = `🗳️ 투표에 참여중인 글 (${userVotedRelays.length}건)`;
             if (voteBody) {
                 voteBody.innerHTML = userVotedRelays.length === 0
@@ -2722,7 +2730,7 @@ async function openAlarmModal() {
 
             // (3) 구독중인 오리지널 시리즈
             const creatorBody = document.getElementById('subCreatorAccordion');
-            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion('subCreatorAccordion')"] span');
+            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion(\'subCreatorAccordion\')"] span');
             if (creatorHeader) creatorHeader.innerHTML = `📚 구독중인 오리지널 시리즈 (${subscribedCreators.length}개)`;
             if (creatorBody) {
                 creatorBody.innerHTML = subscribedCreators.length === 0
@@ -2732,7 +2740,7 @@ async function openAlarmModal() {
 
             // (4) 소장한 아카이브 도서
             const archiveBody = document.getElementById('subArchiveAccordion');
-            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion('subArchiveAccordion')"] span');
+            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion(\'subArchiveAccordion\')"] span');
             if (archiveHeader) archiveHeader.innerHTML = `🏛️ 소장한 아카이브 도서 (${ownedArchives.length}권)`;
             if (archiveBody) {
                 archiveBody.innerHTML = ownedArchives.length === 0
@@ -2761,8 +2769,7 @@ async function openAlarmModal() {
         function toggleFollow(authorName) {
             if (!followingWriters.includes(authorName)) {
                 followingWriters.push(authorName);
-                alert(`🎉 '${authorName}' 작가님을 팔로우했습니다!
-[나의 구독 활동]에 추가되었습니다.`);
+                alert(`🎉 '${authorName}' 작가님을 팔로우했습니다!\n[나의 구독 활동]에 추가되었습니다.`);
             } else {
                 alert(`이미 팔로잉 중인 작가님입니다.`);
             }
@@ -2785,7 +2792,7 @@ async function openAlarmModal() {
             accordionBody.innerHTML = html;
 
             // 팔로잉 작가 갯수 타이틀도 실시간 반영
-            const headerTitle = document.querySelector('[onclick="toggleModalAccordion('subWriterAccordion')"] span');
+            const headerTitle = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
             if (headerTitle) {
                 headerTitle.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
             }
@@ -2797,8 +2804,7 @@ async function openAlarmModal() {
     }
 
     const NETWORK_FEE_PI = 0.01;
-    const syncedBalance = getSyncTotalRewardedPi();
-    if (syncedBalance <= NETWORK_FEE_PI) {
+    if (Number(creatorClaimablePi || 0) <= NETWORK_FEE_PI) {
         alert(`⚠️ 출금 가능 정산액이 파이 전송 수수료(${NETWORK_FEE_PI.toFixed(2)} PI)보다 커야 출금할 수 있습니다.`);
         return;
     }
@@ -2821,21 +2827,18 @@ async function openAlarmModal() {
             return;
         }
 
-        const grossAmount = Number(data.grossAmount ?? data.claimedAmount ?? syncedBalance) || 0;
+        const grossAmount = Number(data.grossAmount ?? data.claimedAmount) || 0;
         const appliedFee = Number(data.networkFeePi ?? NETWORK_FEE_PI) || 0;
         const netReceived = (data.netClaimedAmount !== undefined && data.netClaimedAmount !== null)
             ? Number(data.netClaimedAmount)
             : Math.max(0, Number((grossAmount - appliedFee).toFixed(2)));
 
-        creatorClaimablePi = Math.max(0, Number(data.claimablePi) || 0);
-        totalRewardedPi = creatorClaimablePi;
+        creatorClaimablePi = 0.0;
+        syncRewardedEarningsState(0.0);
+        const studioBalEl = document.getElementById('studioClaimableBalance');
+        if (studioBalEl) studioBalEl.innerText = '0.0 PI';
 
-        alert(`🎉 출금이 완료되었습니다!
-총 정산액: ${grossAmount.toFixed(2)} PI
-전송 수수료: -${appliedFee.toFixed(2)} PI
-실수령액: ${netReceived.toFixed(2)} PI
-
-총수익이 0.0 PI로 초기화되었습니다.`);
+        alert(`🎉 출금이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(2)} PI`);
         updateWalletDisplay();
         renderStudioHistoryList();
     } catch (error) {
@@ -2844,7 +2847,7 @@ async function openAlarmModal() {
     }
 }
 
-        // 💰 서버 정산 결과 반영 및 크리에이터 스튜디오·총수익 동기화
+        // 💰 서버 정산 결과 반영 및 크리에이터 스튜디오 잔액 동기화
 async function fetchCreatorEarningsFromServer() {
     if (!currentUserId) return;
     try {
@@ -2854,10 +2857,9 @@ async function fetchCreatorEarningsFromServer() {
         const res = await fetch(`${baseUrl}/api/creator/earnings/${encodeURIComponent(currentUserId)}`);
         const data = await res.json();
         if (res.ok && data.success) {
-            const serverPi = Math.max(0, Number(data.claimablePi) || 0);
-            creatorClaimablePi = serverPi;
-            totalRewardedPi = serverPi;
-
+            creatorClaimablePi = Math.max(0, Number(data.claimablePi) || 0);
+            syncRewardedEarningsState(creatorClaimablePi);
+            updateWalletDisplay();
             if (Array.isArray(data.history)) {
                 data.history.filter(h => h.type === 'relay_win').forEach(h => {
                     const exists = creatorStudioHistory.some(
@@ -2875,15 +2877,16 @@ async function fetchCreatorEarningsFromServer() {
                     }
                 });
             }
-
-            updateWalletDisplay();
+            const balanceEl = document.getElementById('studioClaimableBalance');
+            if (balanceEl) {
+                balanceEl.innerText = `${creatorClaimablePi.toFixed(1)} PI`;
+            }
             if (typeof renderStudioHistoryList === 'function') {
                 renderStudioHistoryList();
             }
         }
     } catch (err) {
         console.warn("⚠️ 정산 잔액 조회 생략(로컬 유지):", err);
-        updateWalletDisplay();
     }
 }
 
@@ -2900,10 +2903,9 @@ async function settleRelayChapterWithServer(relayId, targetCh) {
 
         if (result.winner) {
             const { author, chapter, prizePoolPi } = result.winner;
-            const winAmount = Math.max(0, Number(prizePoolPi) || 0);
             if (author === currentUserId) {
-                creatorClaimablePi = Math.max(0, Number((creatorClaimablePi + winAmount).toFixed(2)));
-                totalRewardedPi = creatorClaimablePi;
+                creatorClaimablePi = Math.max(0, Number(creatorClaimablePi || 0) + (Number(prizePoolPi) || 0));
+                syncRewardedEarningsState(creatorClaimablePi);
                 updateWalletDisplay();
                 renderStudioHistoryList();
             }
@@ -2914,7 +2916,7 @@ async function settleRelayChapterWithServer(relayId, targetCh) {
                     title: targetRelay.title,
                     type: 'relay',
                     status: `제 ${chapter}화 우승 (${author})`,
-                    share: `+${winAmount.toFixed(1)} PI`
+                    share: `+${Number(prizePoolPi).toFixed(1)} PI`
                 });
                 renderStudioHistoryList();
             }
@@ -2936,9 +2938,7 @@ async function forceSettleRelayNow(relayId) {
     const targetCh = getRelayActiveChapter(targetRelay);
     const result = await settleRelayChapterWithServer(relayId, targetCh);
     if (result && result.winner) {
-        alert(`🏆 제 ${result.winner.chapter}화 우승 확정!
-우승 작가: ${result.winner.author}
-정산 상금: ${result.winner.prizePoolPi.toFixed(1)} PI`);
+        alert(`🏆 제 ${result.winner.chapter}화 우승 확정!\n우승 작가: ${result.winner.author}\n정산 상금: ${result.winner.prizePoolPi.toFixed(1)} PI`);
         await fetchRelayList();
         if (typeof renderRelayListContent === 'function') renderRelayListContent();
         if (typeof updateRelayHubBadges === 'function') updateRelayHubBadges();
@@ -3484,12 +3484,7 @@ function renderRelayListContent() {
         if (viewAll) {
             let fullText = '';
             item.chapters.forEach(c => {
-                fullText += `📌 [제 ${c.ch}화 - ${c.title}] (작가: ${c.author})
-${c.content}
-
----------------------------------------
-
-`;
+                fullText += `📌 [제 ${c.ch}화 - ${c.title}] (작가: ${c.author})\n${c.content}\n\n---------------------------------------\n\n`;
             });
             if (readerBody) readerBody.innerText = fullText;
             if (toggleBtn) toggleBtn.innerText = '단일 회차 보기로 전환';
@@ -3531,15 +3526,9 @@ if (statusEl && item) {
 
             let dynamicStoryText = '';
             confirmedChapters.forEach(ch => {
-                dynamicStoryText += `제${ch.ch}화 : ${ch.title}
-`;
-                dynamicStoryText += `(작가 : ${ch.author || targetRelay.creatorName})
-`;
-                dynamicStoryText += `${ch.content}
-
---------------------------------------------------
-
-`;
+                dynamicStoryText += `제${ch.ch}화 : ${ch.title}\n`;
+                dynamicStoryText += `(작가 : ${ch.author || targetRelay.creatorName})\n`;
+                dynamicStoryText += `${ch.content}\n\n--------------------------------------------------\n\n`;
             });
             prevBodyElement.innerText = dynamicStoryText.trim() || "아직 확정된 이전 회차 내용이 없습니다.";
         } else if (targetRelay && targetRelay.content) {
@@ -3927,10 +3916,7 @@ function renderAdminContentList() {
         return;
     }
 
-    const reason = prompt("🚨 신고 사유를 입력해 주세요:
-1. 음란/불건전
-2. 비방/욕설
-3. 기타");
+    const reason = prompt("🚨 신고 사유를 입력해 주세요:\n1. 음란/불건전\n2. 비방/욕설\n3. 기타");
     if (!reason || !reason.trim()) return;
 
     const targetLookupId = parentId || activeId;
@@ -4013,6 +3999,10 @@ function renderAdminContentList() {
         if (isRelayCandidate && matchedCand && !matchedCand.isRefunded) {
             matchedCand.isRefunded = true;
             matchedCand.refundAmountPi = refundAmountPi;
+            if (targetAuthor && targetAuthor === currentUserId) {
+                userSpentPi = Math.max(0, userSpentPi - refundAmountPi);
+                updateWalletDisplay();
+            }
             localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
         }
 
@@ -4031,8 +4021,7 @@ function renderAdminContentList() {
         }
 
         alert(isRelayCandidate
-            ? `🚨 누적 신고 20회에 도달하여 자동 블라인드 처리되었습니다.
-참가비(${refundAmountPi.toFixed(1)} PI)는 작성자에게 환불되며 상금풀에서 제외됩니다.`
+            ? `🚨 누적 신고 20회에 도달하여 자동 블라인드 처리되었습니다.\n참가비(${refundAmountPi.toFixed(1)} PI)는 작성자에게 환불되며 상금풀에서 제외됩니다.`
             : "🚨 누적 신고 20회에 도달하여 해당 콘텐츠가 자동 블라인드(가리기) 처리되었습니다."
         );
     } else {
@@ -4220,6 +4209,7 @@ function renderAdminContentList() {
                         targetRelay.voteStartedAt = Date.now();
                     }
 
+                    userSpentPi += 1.0;
                     updateWalletDisplay();
                     localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
@@ -4613,9 +4603,7 @@ function renderAdminContentList() {
 
     const bodyEl = document.getElementById('writerBody');
     if (bodyEl) {
-        bodyEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || targetRelay.title}]
-
-${latestConfirmedCh.content}`;
+        bodyEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || targetRelay.title}]\n\n${latestConfirmedCh.content}`;
     }
 
     // 2. 마감 타이머 갱신
@@ -4705,8 +4693,7 @@ ${latestConfirmedCh.content}`;
             // 💡 로컬스토리지에 즉시 영구 반영
             localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
 
-            alert("💾 원고가 임시저장되었습니다.
-[크리에이터 스튜디오]에서 언제든 불러올 수 있습니다.");
+            alert("💾 원고가 임시저장되었습니다.\n[크리에이터 스튜디오]에서 언제든 불러올 수 있습니다.");
             closeModal('writerModal');
             renderStudioHistoryList();
         }
@@ -4730,9 +4717,7 @@ ${latestConfirmedCh.content}`;
 
         const bodyEl = document.getElementById('writerBody');
         if (bodyEl && latestConfirmedCh) {
-            bodyEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || targetRelay.title}]
-
-${latestConfirmedCh.content}`;
+            bodyEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || targetRelay.title}]\n\n${latestConfirmedCh.content}`;
         }
     } else {
         document.getElementById('activeRelayId').value = draft.relayId || '';
@@ -4761,746 +4746,862 @@ ${latestConfirmedCh.content}`;
         : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다. (10화 도달 시 자동 종결)';
 }
 
-        // 3. 이어쓰기 제출 처리 (작성할 챕터 번호 일치화 및 10명 마감 시 즉시 투표 단계 전환)
-        async function submitWriterContentWithPiPayment() {
+function setupCreatorContinueFinalRules(seriesItem, nextCh) {
+    const formatStr = seriesItem?.format || seriesItem?.length || '';
+    const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
+
+    const wrapper = document.getElementById('creatorFinalCheckboxWrapper');
+    const checkRow = document.getElementById('creatorFinalCheckboxRow');
+    const mandatoryRow = document.getElementById('creatorFinalMandatoryRow');
+    const subText = document.getElementById('creatorFinalRuleSubtext');
+    const chkBox = document.getElementById('checkFinalChapterCreator');
+
+    if (!wrapper) return;
+    wrapper.style.display = 'flex';
+
+    if (!isLongFormat && nextCh === 10) {
+        if (checkRow) checkRow.style.display = 'none';
+        if (mandatoryRow) mandatoryRow.style.display = 'block';
+        if (subText) subText.innerText = 'ⓘ 단편글은 최대 10화까지 연재되며, 이번 회차 발행 시 작품이 완결됩니다.';
+        if (chkBox) chkBox.checked = true;
+    } else if (!isLongFormat && nextCh >= 6 && nextCh <= 9) {
+        if (checkRow) checkRow.style.display = 'flex';
+        if (mandatoryRow) mandatoryRow.style.display = 'none';
+        if (subText) subText.innerText = 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+        if (chkBox) chkBox.checked = false;
+    } else if (isLongFormat && nextCh >= 11) {
+        if (checkRow) checkRow.style.display = 'flex';
+        if (mandatoryRow) mandatoryRow.style.display = 'none';
+        if (subText) subText.innerText = 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.';
+        if (chkBox) chkBox.checked = false;
+    } else {
+        if (checkRow) checkRow.style.display = 'none';
+        if (mandatoryRow) mandatoryRow.style.display = 'none';
+        if (subText) {
+            subText.innerText = isLongFormat
+                ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
+                : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+        }
+        if (chkBox) chkBox.checked = false;
+    }
+}
+        
+    // 🚀 1. 이어쓰기 제출 시 Pi SDK 결제 창 호출 및 서버 승인/완료 통신
+async function submitWriterContentWithPiPayment() {
     const relayId = document.getElementById('activeRelayId').value;
     const subtitle = document.getElementById('writerSubtitleInput').value.trim() || "이어지는 이야기";
-    const content = document.getElementById('writerInputContent').value;
-    if (getByteLength(content) < MIN_BYTES) {
-        alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
-        return;
-    }
-
+    const content = document.getElementById('writerInputContent').value.trim();
     const targetRelay = relayMockList.find(r => r.id === relayId);
-    if (!targetRelay) {
-        alert("대상 릴레이를 찾지 못했습니다.");
+
+    if (!content) {
+        alert("이어쓰기 본문 내용을 입력해주세요.");
         return;
     }
+    if (!targetRelay) return;
 
     const chapters = targetRelay.chapters || [];
     let targetWritingCh = 2;
-    if (chapters.length > 0) {
-        const maxCh = Math.max(...chapters.map(c => c.ch));
-        const confirmedChapters = chapters.filter(c => c.votes > 0 || c.ch < maxCh || c.isWinner);
-        if (confirmedChapters.length > 0) {
-            const latestConfirmedCh = confirmedChapters[confirmedChapters.length - 1];
-            targetWritingCh = Math.max(latestConfirmedCh.ch + 1, (targetRelay.currentCh || 2));
-        } else if (chapters.length > 1) {
-            targetWritingCh = Math.max(maxCh, (targetRelay.currentCh || 2));
-        } else {
-            targetWritingCh = Math.max(2, (targetRelay.currentCh || 2));
-        }
+    const maxCh = chapters.length > 0 ? Math.max(...chapters.map(c => Number(c.ch) || 1)) : 1;
+    const confirmedChapters = chapters.filter(c => c.votes > 0 || c.ch < maxCh || c.isWinner);
+    if (confirmedChapters.length > 0) {
+        targetWritingCh = (Number(confirmedChapters[confirmedChapters.length - 1].ch) || 1) + 1;
+    } else if (chapters.length > 1) {
+        targetWritingCh = Number(chapters[chapters.length - 1].ch) || 2;
     }
 
-    const formatStr = targetRelay.format || '';
-    const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
-    const chkBox = document.getElementById('checkFinalChapterWrite');
-    let isFinalProposal = false;
-
-    if (!isLongFormat && targetWritingCh === 10) {
-        isFinalProposal = true;
-    } else if (!isLongFormat && targetWritingCh >= 6 && targetWritingCh <= 9) {
-        isFinalProposal = Boolean(chkBox && chkBox.checked);
-    } else if (isLongFormat && targetWritingCh >= 11) {
-        isFinalProposal = Boolean(chkBox && chkBox.checked);
+    // 블라인드(isBlind) 된 과거 후보작은 제외하고, 현재 살아있는 후보 중 내 글이 있을 때만 중복 차단
+    const hasActiveSubmission = chapters.some(
+        c => Number(c.ch) === targetWritingCh && c.author === currentUserId && !isCandidateBlinded(c)
+    );
+    if (hasActiveSubmission) {
+        alert("⚠️ 이미 이 회차의 이어쓰기에 참여하셨습니다. 중복 참여는 하실 수 없습니다.");
+        closeModal('writerModal');
+        return;
     }
 
     await createPiU2APayment({
         amount: 1.0,
-        memo: `Deep Blue Sea - ${targetRelay.title} 제 ${targetWritingCh}화 이어쓰기 참가비 (1.0 PI)`,
-        metadata: { relayId, chapter: targetWritingCh, type: 'relay_entry' },
-        onPaymentSuccess: async () => {
-            if (!targetRelay.chapters) targetRelay.chapters = [];
-            targetRelay.chapters.push({
+        memo: `Deep Blue Sea - ${targetRelay.title} 제 ${targetWritingCh}화 이어쓰기 참가비`,
+        metadata: { relayId, chapter: targetWritingCh, type: "relay_entry" },
+        onPaymentSuccess: () => {
+            executeActualWriterSubmission(relayId, subtitle, content);
+        }
+    });
+}
+
+    async function createPiU2APayment({ amount, memo, metadata, onPaymentSuccess }) {
+    if (!window.Pi) {
+        alert("Pi 브라우저 환경에서 실행해주세요.");
+        return;
+    }
+
+    if (!piAccessToken) {
+        const auth = await initPiAuth();
+        if (!auth || !piAccessToken) return;
+    }
+
+    window.Pi.createPayment(
+        { amount, memo, metadata },
+        {
+            onReadyForServerApproval: async (paymentId) => {
+                const res = await fetch(`${BACKEND_URL}/api/payments/approve`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${piAccessToken}`
+                    },
+                    body: JSON.stringify({ paymentId })
+                });
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => "");
+                    throw new Error(`서버 결제 승인 실패 (${res.status}) ${errText}`);
+                }
+            },
+            onReadyForServerCompletion: async (paymentId, txid) => {
+                const res = await fetch(`${BACKEND_URL}/api/payments/complete`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${piAccessToken}`
+                    },
+                    body: JSON.stringify({ paymentId, txid })
+                });
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => "");
+                    throw new Error(`서버 결제 완료 검증 실패 (${res.status}) ${errText}`);
+                }
+                const data = await res.json().catch(() => ({}));
+                if (typeof onPaymentSuccess === "function") {
+                    await onPaymentSuccess(data, { paymentId, txid });
+                }
+            },
+            onCancel: () => {
+                alert("결제가 취소되었습니다.");
+            },
+            onError: (error) => {
+                console.error("Pi 결제 에러:", error);
+                alert("결제 처리 중 오류가 발생했습니다: " + (error?.message || "알 수 없는 오류"));
+            }
+        }
+    );
+}    
+
+// ✍️ 2. 결제 완료 후 실행되는 실제 원고 등록 함수 (원본 로직 100% 보존)
+async function executeActualWriterSubmission(relayId, subtitle, content) {
+    const isFinal = document.getElementById('checkFinalChapterWrite') ? document.getElementById('checkFinalChapterWrite').checked : false;
+    const targetRelay = relayMockList.find(r => r.id === relayId);
+
+    if (!targetRelay) {
+        alert("⚠️ 대상 릴레이를 찾지 못했습니다: " + relayId);
+        return;
+    }
+
+    if (!targetRelay.chapters || targetRelay.chapters.length === 0) {
+        targetRelay.chapters = [{
+            ch: 1,
+            title: targetRelay.title,
+            author: targetRelay.creatorName || currentUserId,
+            content: targetRelay.content || ''
+        }];
+    }
+
+    const chapters = targetRelay.chapters;
+    let latestConfirmedCh = chapters[0];
+    let targetWritingCh = 2;
+
+    const maxCh = Math.max(...chapters.map(c => Number(c.ch) || 1));
+    const confirmedChapters = chapters.filter(c => c.votes > 0 || c.ch < maxCh || c.isWinner);
+    if (confirmedChapters.length > 0) {
+        latestConfirmedCh = confirmedChapters[confirmedChapters.length - 1];
+        targetWritingCh = (Number(latestConfirmedCh.ch) || 1) + 1;
+    } else if (chapters.length > 1) {
+        targetWritingCh = Number(chapters[chapters.length - 1].ch) || 2;
+    }
+
+    const formatStr = targetRelay.format || '';
+    const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
+    const finalFlag = (!isLongFormat && targetWritingCh === 10) ? true : Boolean(isFinal);
+
+    let savedToServer = false;
+    try {
+        const res = await fetch(`${BACKEND_URL}/api/relay/contribute`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                relayId,
                 ch: targetWritingCh,
                 title: subtitle,
-                author: currentUserId,
-                content: content,
-                votes: 0,
-                isFinalProposal: isFinalProposal
-            });
-
-            const currentCandidates = targetRelay.chapters.filter(c => c.ch === targetWritingCh && c.ch > 1 && !isCandidateBlinded(c));
-            const maxSlots = Number(targetRelay.maxSlots) || MAX_RELAY_SLOTS;
-            const currentCount = currentCandidates.length;
-            targetRelay.progress = `${currentCount}/${maxSlots} 참여중`;
-
-            if (currentCount >= maxSlots) {
-                targetRelay.phase = 'vote';
-                targetRelay.voteStartedAt = Date.now();
-            }
-
-            if (!creatorStudioHistory.some(h => h.id === relayId && h.ch === targetWritingCh)) {
-                creatorStudioHistory.unshift({
-                    id: relayId,
-                    title: targetRelay.title,
-                    type: 'relay',
-                    status: `제 ${targetWritingCh}화 제출완료`,
-                    share: '지분산정중',
-                    ch: targetWritingCh
-                });
-                renderStudioHistoryList();
-            }
-
-            updateWalletDisplay();
-            localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
-
-            try {
-                await fetch(`${BACKEND_URL}/api/relay/submit`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        relayId,
-                        ch: targetWritingCh,
-                        subtitle,
-                        author: currentUserId,
-                        content,
-                        isFinalProposal
-                    })
-                });
-            } catch (e) {
-                console.warn('서버 동기화 보류(로컬 반영 완료):', e);
-            }
-
-            closeModal('writerModal');
-            alert(`🎉 제 ${targetWritingCh}화 이어쓰기 제출이 완료되었습니다!${currentCount >= maxSlots ? '
-참여 정원 10명이 모여 투표 단계로 전환되었습니다.' : ''}`);
-            renderRelayListContent();
-            updateRelayHubBadges();
-        }
-    });
-}
-        // 4. 후보 목록 모달 오픈 함수 (작성된 회차와 득표수 실시간 연동)
-        function openReadVoteModal(relayId) {
-    closeModal('integratedRelayModal');
-    const targetRelay = relayMockList.find(r => r.id === relayId);
-    if (!targetRelay) {
-        alert("릴레이 정보를 불러오지 못했습니다.");
-        return;
-    }
-
-    document.getElementById('voteModalFlag').innerText = targetRelay.nation || 'KR';
-    document.getElementById('voteModalTitle').innerText = `${targetRelay.title} - 후보작 투표`;
-
-    renderVoteCandidateList(targetRelay);
-    openModal('readVoteModal');
-}
-
-        function renderVoteCandidateList(targetRelay) {
-    const container = document.getElementById('candidateListContainer');
-    if (!container || !targetRelay) return;
-
-    const chapters = Array.isArray(targetRelay.chapters) ? targetRelay.chapters : [];
-    const activeCh = (typeof getRelayActiveChapter === 'function')
-        ? getRelayActiveChapter(targetRelay)
-        : 2;
-
-    const candidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1 && !isCandidateBlinded(c));
-    const displayList = candidates.length > 0
-        ? candidates
-        : chapters.filter(c => Number(c.ch) > 1 && !isCandidateBlinded(c));
-
-    if (displayList.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">아직 제출된 후보작이 없습니다.</p>`;
-        return;
-    }
-
-    let html = '';
-    displayList.forEach((cand, idx) => {
-        const currentVotes = cand.votes || 0;
-        const safeAuthor = (cand.author || '').replace(/'/g, "\'");
-        html += `
-            <div class="card" style="padding: 16px; margin-bottom: 12px;">
-                <div style="font-size:0.78rem; color:var(--primary-cyan); font-weight:700; margin-bottom:4px;">제 ${cand.ch}화 후보</div>
-                <div style="font-size:1rem; font-weight:800; color:#fff; margin-bottom:6px;">${cand.title}</div>
-                <div style="font-size:0.82rem; color:var(--text-sub); margin-bottom:8px;">작가 : ${cand.author}</div>
-                <div style="font-size:0.85rem; color:var(--warning-orange); font-weight:700; margin-bottom:10px;" id="voteCount_${idx}">현재 득표수: ${currentVotes}표</div>
-                <div class="button-group">
-                    <button class="btn btn-outline" style="flex:1; margin:0; padding:8px;" onclick="openCandidateDetailReader('${targetRelay.id}', ${idx}, true)">본문 읽기</button>
-                    <button class="btn btn-primary" style="flex:1; margin:0; padding:8px;" onclick="submitVoteForCandidate('${targetRelay.id}', ${cand.ch}, '${safeAuthor}', ${idx})">🗳️ 투표하기</button>
-                </div>
-            </div>
-        `;
-    });
-
-    container.innerHTML = html;
-}
-
-        function updateRelayHubBadges() {
-            const writeCount = relayMockList.filter(r => r.phase === 'write' && !r.isBlind).length;
-            const voteCount = relayMockList.filter(r => r.phase === 'vote' && !r.isBlind).length;
-            const writeBadge = document.getElementById('relayWriteCountBadge');
-            const voteBadge = document.getElementById('relayVoteCountBadge');
-            if (writeBadge) writeBadge.innerText = `${writeCount}건`;
-            if (voteBadge) voteBadge.innerText = `${voteCount}건`;
+                subtitle,
+                author: currentUserId || 'Pioneer',
+                content,
+                isFinalProposal: finalFlag
+            })
+        });
+        const rawText = await res.text();
+        let result = {};
+        try {
+            result = JSON.parse(rawText);
+        } catch (e) {
+            result = { rawText };
         }
 
-        // 💡 5. 오리지널 시리즈 회차 목록 열기 및 다음 회차 연재하기 버튼 제어 (10화/11화 분량 기준)
-        function openCreatorReadModal(title, currentCh, author) {
+        if (!res.ok || !result.success) {
+            throw new Error(result.message || `서버 응답 오류 (${res.status})`);
+        }
+        savedToServer = true;
+    } catch (err) {
+        console.error("❌ 이어쓰기 DB 저장 실패:", err);
+        alert("⚠️ 결제는 완료되었으나 DB 저장 중 오류가 발생했습니다: " + (err?.message || err));
+    }
+
+    if (!creatorStudioHistory.some(h => h.id === relayId && h.ch === targetWritingCh)) {
+        creatorStudioHistory.unshift({
+            id: relayId,
+            title: targetRelay.title,
+            type: 'relay',
+            status: `제 ${targetWritingCh}화 집필참여`,
+            share: '지분산정중',
+            ch: targetWritingCh
+        });
+        if (typeof renderStudioHistoryList === 'function') {
+            renderStudioHistoryList();
+        }
+    }
+
+    targetRelay.chapters.push({
+        ch: targetWritingCh,
+        title: subtitle,
+        author: currentUserId || 'Pioneer',
+        content,
+        votes: 0,
+        isFinalProposal: finalFlag
+    });
+
+    const candidates = targetRelay.chapters.filter(c => Number(c.ch) === targetWritingCh && Number(c.ch) > 1);
+
+    if (candidates.length >= MAX_RELAY_SLOTS) {
+        targetRelay.phase = 'vote';
+        targetRelay.voteStartedAt = Date.now();
+    } else {
+        targetRelay.phase = 'write';
+    }
+
+    targetRelay.progress = `${candidates.length}/${MAX_RELAY_SLOTS} 참여중`;
+
+    if (typeof relayDrafts !== 'undefined') {
+        relayDrafts = relayDrafts.filter(d => d.relayId !== relayId);
+        localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+        renderStudioHistoryList();
+    }
+
+    localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
+
+    userSpentPi += 1.0;
+    currentBalance -= 1.0;
+    updateWalletDisplay();
+
+    alert(savedToServer
+        ? `🎉 결제 완료! 제 ${targetWritingCh}화 이어쓰기 후보작이 등록되었습니다. (현재 참여: ${candidates.length}/${MAX_RELAY_SLOTS}명)`
+        : `ℹ️ 로컬 화면에만 임시 등록되었습니다. Render 서버 배포 상태를 확인해주세요.`
+    );
+
+    closeModal('writerModal');
+    handleListCardClick(relayId);
+    renderRelayListContent();
+}
+        
+        function openCreatorReadModal(title, totalCh, author) {
             activeCreatorTitle = title;
-            document.getElementById('creatorModalTitle').innerText = `${title} - 연재 회차`;
+            document.getElementById('creatorModalTitle').innerText = `'${title}' 회차 목록`;
+            
+            const isMyWork = (author === currentUserId);
+            const targetCreator = creatorMockList.find(item => item.title === title);
+            const isCompleted = targetCreator ? targetCreator.isCompleted : false;
 
-            const targetSeries = creatorMockList.find(c => c.title === title);
-            const chapters = targetSeries && targetSeries.chapters
-                ? targetSeries.chapters
-                : [{ ch: 1, title: '제 1화', author, content: targetSeries ? targetSeries.desc : '' }];
-
-            let html = '';
-            chapters.forEach(chap => {
-                const safeTitle = (chap.title || '').replace(/'/g, "\'");
-                const safeAuthor = (chap.author || author || '').replace(/'/g, "\'");
-                html += `
-                    <div class="chapter-list-item" onclick="openSingleCreatorChapter('${title}', ${chap.ch}, '${safeTitle}', '${safeAuthor}')">
-                        <div>
-                            <b style="color:var(--primary-cyan);">제 ${chap.ch}화</b> : ${chap.title}
-                            <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">작가 : ${chap.author || author}</div>
-                        </div>
-                        <span style="color:var(--primary-cyan);">읽기 ➔</span>
-                    </div>
-                `;
-            });
-            document.getElementById('creatorChapterListContainer').innerHTML = html;
-
-            const continueBtn = document.getElementById('btnContinueCreatorWrite');
-            if (continueBtn) {
-                const isAuthor = (author === currentUserId);
-                const isCompleted = Boolean(targetSeries && targetSeries.isCompleted);
-                const formatStr = targetSeries ? (targetSeries.format || '') : '';
-                const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
-                const maxChInList = chapters.length > 0 ? Math.max(...chapters.map(c => Number(c.ch) || 1)) : 1;
-                const nextCh = Math.max(maxChInList, Number(targetSeries?.currentCh) || 1) + 1;
-
-                if (isAuthor && !isCompleted) {
-                    if (!isLongFormat && nextCh > 10) {
-                        continueBtn.style.display = 'none';
-                    } else {
-                        continueBtn.style.display = 'block';
-                        continueBtn.innerText = `✍️ 다음 회차 연재하기 (제 ${nextCh}화 작성)`;
-                    }
-                } else {
-                    continueBtn.style.display = 'none';
-                }
-            }
-
-            if (!subscribedCreators.some(c => c === title)) {
+            if (!isMyWork && !subscribedCreators.includes(title)) {
                 subscribedCreators.push(title);
                 renderAllSubscriptionActivities();
             }
+            
+            let chapters = (targetCreator && targetCreator.chapters && targetCreator.chapters.length > 0) 
+                ? targetCreator.chapters 
+                : [{ ch: 1, title: '제 1화', author: author, content: targetCreator ? targetCreator.desc : '' }];
 
+            let html = '';
+
+            chapters.forEach(c => {
+                const isFirst = (c.ch === 1);
+                const btnLabel = isFirst ? '📖 1화 읽기 (무료)' : `📖 ${c.ch}화 읽기 (0.1 ${CURRENCY_UNIT})`;
+                const btnStyle = isFirst ? '' : 'border-color: var(--primary-cyan); color: var(--primary-cyan);';
+
+                html += `
+                    <div class="chapter-list-item" style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                        <div style="flex: 1; min-width: 0; overflow: hidden;">
+                            <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary-cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">제 ${c.ch}화 : ${c.title || ''}</div>
+                            <div style="font-size: 0.78rem; color: var(--success-green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">작가 : ${c.author || author}</div>
+                        </div>
+                        <button class="btn btn-outline" style="flex-shrink: 0; width: 148px; margin: 0; padding: 7px 8px; font-size: 0.76rem; white-space: nowrap; text-align: center; ${btnStyle}" onclick="readCreatorChapter('${title}', ${c.ch})">${btnLabel}</button>
+                    </div>
+                `;
+            });
+
+            // 💡 완결되지 않았고 독자 입장일 때만 '집필 중' 표시
+            if (!isMyWork && !isCompleted) {
+                const nextChNum = chapters.length + 1;
+                html += `
+                    <div class="chapter-list-item" style="opacity: 0.7; cursor: default;">
+                        <div>
+                            <div style="font-size: 0.9rem; font-weight: 700; color: var(--text-sub);">제 ${nextChNum}화</div>
+                            <div style="font-size: 0.78rem; color: var(--warning-orange);">⏳ ${nextChNum}화 집필 중...</div>
+                        </div>
+                        <span style="font-size: 0.78rem; color: var(--text-sub); font-weight: 600;">준비중</span>
+                    </div>
+                `;
+            }
+
+            document.getElementById('creatorChapterListContainer').innerHTML = html;
+            
+            // 💡 작가 본인이고, 아직 완결되지 않았을 때만 '다음 회차 연재하기' 버튼 노출!
+            const continueBtn = document.getElementById('btnContinueCreatorWrite');
+            if (continueBtn) {
+                continueBtn.style.display = (isMyWork && !isCompleted) ? 'block' : 'none';
+            }
+            
             openModal('creatorReadModal');
         }
 
-        // 💡 6. 다음 회차 연재 작성 모달 열기 (단편 6~10화, 장편 11화+ 완결 조건 반영)
-        function openCreatorContinueWriteModal() {
-            const targetSeries = creatorMockList.find(c => c.title === activeCreatorTitle);
-            if (!targetSeries) {
-                alert("작품 정보를 찾을 수 없습니다.");
-                return;
-            }
-            if (targetSeries.isCompleted) {
-                alert("⚠️ 이미 완결된 작품입니다.");
-                return;
-            }
-
-            const chapters = targetSeries.chapters || [];
-            const maxChInList = chapters.length > 0 ? Math.max(...chapters.map(c => Number(c.ch) || 1)) : 1;
-            const nextCh = Math.max(maxChInList, Number(targetSeries.currentCh) || 1) + 1;
-
-            const formatStr = targetSeries.format || '';
-            const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
-
-            if (!isLongFormat && nextCh > 10) {
-                alert("⚠️ 단편글은 최대 10화까지만 연재할 수 있습니다.");
-                return;
-            }
-
+        
+        // 📖 오리지널 시리즈 회차 읽기 (DB 저장된 실제 본문 연동 완료)
+        function readCreatorChapter(title, chNum) {
             closeModal('creatorReadModal');
-
-            const modalTitle = document.getElementById('creatorContinueModalTitle');
-            if (modalTitle) {
-                modalTitle.innerText = `✍️ ${targetSeries.title} - 제 ${nextCh}화 작성`;
+            const targetCreator = creatorMockList.find(item => item.title === title);
+            const reportCreatorBtn = document.getElementById('btnReportCreatorSingle');
+            if (reportCreatorBtn && targetCreator) {
+                reportCreatorBtn.onclick = function () {
+                triggerReportAction(targetCreator.id, '오리지널 회차', targetCreator.id);
+                };
             }
+            const chapterObj = targetCreator && targetCreator.chapters 
+                ? targetCreator.chapters.find(c => c.ch === chNum) 
+                : null;
+
+            document.getElementById('singleReaderTitle').innerText = chapterObj 
+                ? `${title} - 제 ${chNum}화 : ${chapterObj.title}` 
+                : `${title} - 제 ${chNum}화`;
+            
+            document.getElementById('singleReaderBody').innerText = chapterObj 
+                ? chapterObj.content 
+                : (targetCreator ? targetCreator.desc : "저장된 본문 내용이 없습니다.");
+            
+            openModal('creatorSingleReaderModal');
+        }
+        function openCreatorReadModalFromReader() {
+            closeModal('creatorSingleReaderModal');
+            openModal('creatorReadModal');
+        }
+
+        function openCreatorContinueWriteModal() {
+            closeModal('creatorReadModal');
+            
+            // 💡 현재 선택된 오리지널 작품의 정보 탐색
+            const targetCreator = creatorMockList.find(item => item.title === activeCreatorTitle);
+            const nextChNum = targetCreator ? (targetCreator.currentCh + 1) : 2;
+            
+            // 💡 단편인지 장편인지 명확하게 판별 (포맷 문자열에 '단편'이 포함되어 있으면 단편으로 확정!)
+            const formatStr = targetCreator ? (targetCreator.format || '') : '';
+            const isShortFormat = formatStr.includes('단편'); 
 
             const wrapper = document.getElementById('creatorFinalCheckboxWrapper');
-            const checkRow = document.getElementById('creatorFinalCheckboxRow');
-            const mandatoryRow = document.getElementById('creatorFinalMandatoryRow');
-            const subText = document.getElementById('creatorFinalRuleSubtext');
-            const chkBox = document.getElementById('checkFinalChapterCreator');
-
             if (wrapper) {
-                wrapper.style.display = 'flex';
-                if (!isLongFormat && nextCh === 10) {
-                    if (checkRow) checkRow.style.display = 'none';
-                    if (mandatoryRow) mandatoryRow.style.display = 'block';
-                    if (subText) subText.innerText = 'ⓘ 단편글은 10화 등록 시 자동으로 완결 처리됩니다.';
-                    if (chkBox) chkBox.checked = true;
-                } else if (!isLongFormat && nextCh >= 6 && nextCh <= 9) {
-                    if (checkRow) checkRow.style.display = 'flex';
-                    if (mandatoryRow) mandatoryRow.style.display = 'none';
-                    if (subText) subText.innerText = 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
-                    if (chkBox) chkBox.checked = false;
-                } else if (isLongFormat && nextCh >= 11) {
-                    if (checkRow) checkRow.style.display = 'flex';
-                    if (mandatoryRow) mandatoryRow.style.display = 'none';
-                    if (subText) subText.innerText = 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.';
-                    if (chkBox) chkBox.checked = false;
+                // 📌 조건 적용:
+                // - 단편 (5~10화): 6화부터 완결 체크박스 노출 (isShortFormat && nextChNum >= 6)
+                // - 장편 (10+화): 11화 이상부터 완결 체크박스 노출 (!isShortFormat && nextChNum >= 11)
+                if ((isShortFormat && nextChNum >= 6) || (!isShortFormat && nextChNum >= 11)) {
+                    wrapper.style.display = 'flex';
                 } else {
-                    if (checkRow) checkRow.style.display = 'none';
-                    if (mandatoryRow) mandatoryRow.style.display = 'none';
-                    if (subText) {
-                        subText.innerText = isLongFormat
-                            ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
-                            : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
-                    }
+                    wrapper.style.display = 'none';
+                    const chkBox = document.getElementById('checkFinalChapterCreator');
                     if (chkBox) chkBox.checked = false;
                 }
-            }
-
-            const subInput = document.getElementById('inputCreatorContinueSubtitle');
-            const bodyInput = document.getElementById('inputCreatorContinueContent');
-            if (subInput) subInput.value = '';
-            if (bodyInput) {
-                bodyInput.value = '';
-                handleByteCheckFree(bodyInput, 'creator-continue-byte', 'btn-submit-creator-continue');
             }
 
             openModal('creatorContinueModal');
         }
 
-        // 💡 7. 다음 회차 연재 저장 및 완결(3일 후 아카이브 이관) 처리
-        async function submitCreatorContinueChapter() {
-            const targetSeries = creatorMockList.find(c => c.title === activeCreatorTitle);
-            if (!targetSeries) {
-                alert("작품 정보를 찾지 못했습니다.");
+        function submitCreatorContinueChapter() {
+            const subtitle = document.getElementById('inputCreatorContinueSubtitle').value.trim() || "다음 이야기";
+            const content = document.getElementById('inputCreatorContinueContent').value.trim();
+            const isFinal = document.getElementById('checkFinalChapterCreator').checked; // 💡 완결 체크 여부 확인
+            const targetCreator = creatorMockList.find(item => item.title === activeCreatorTitle);
+
+            if (!content) {
+                alert("본문 내용을 입력해주세요.");
                 return;
             }
-
-            const subtitle = document.getElementById('inputCreatorContinueSubtitle').value.trim() || "이어지는 이야기";
-            const content = document.getElementById('inputCreatorContinueContent').value;
             if (getByteLength(content) < MIN_BYTES) {
                 alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
                 return;
             }
 
-            if (!targetSeries.chapters) {
-                targetSeries.chapters = [{ ch: 1, title: '제 1화', author: targetSeries.author, content: targetSeries.desc }];
-            }
-            const maxChInList = targetSeries.chapters.length > 0
-                ? Math.max(...targetSeries.chapters.map(c => Number(c.ch) || 1))
-                : 1;
-            const nextCh = Math.max(maxChInList, Number(targetSeries.currentCh) || 1) + 1;
-
-            const formatStr = targetSeries.format || '';
-            const isLongFormat = formatStr.includes('장편') || formatStr.includes('10+');
-            const chkBox = document.getElementById('checkFinalChapterCreator');
-            let shouldComplete = false;
-
-            if (!isLongFormat && nextCh === 10) {
-                shouldComplete = true;
-            } else if (!isLongFormat && nextCh >= 6 && nextCh <= 9) {
-                shouldComplete = Boolean(chkBox && chkBox.checked);
-            } else if (isLongFormat && nextCh >= 11) {
-                shouldComplete = Boolean(chkBox && chkBox.checked);
-            }
-
-            targetSeries.chapters.push({
-                ch: nextCh,
-                title: subtitle,
-                author: currentUserId,
-                content: content
-            });
-            targetSeries.currentCh = nextCh;
-
-            if (shouldComplete) {
-                targetSeries.isCompleted = true;
-                targetSeries.completedAt = Date.now();
-            }
-
-            localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
-
-            try {
-                await fetch(`${BACKEND_URL}/api/creator/continue`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        creatorId: targetSeries.id,
-                        title: targetSeries.title,
-                        ch: nextCh,
-                        subtitle,
-                        author: currentUserId,
-                        content,
-                        isCompleted: shouldComplete
-                    })
+            if (targetCreator) {
+                if (!targetCreator.chapters) {
+                    targetCreator.chapters = [{ ch: 1, title: '제 1화', author: targetCreator.author, content: targetCreator.desc }];
+                }
+                const nextCh = targetCreator.chapters.length + 1;
+                targetCreator.chapters.push({
+                    ch: nextCh,
+                    title: subtitle,
+                    author: currentUserId,
+                    content: content
                 });
-            } catch (e) {
-                console.warn("서버 다음 회차 동기화 보류(로컬 저장 완료):", e);
+                targetCreator.currentCh = nextCh;
+
+                // 💡 완결 체크했을 경우 상태 변경 및 3일 유예 타이머 시작!
+                if (isFinal) {
+                    targetCreator.isCompleted = true;
+                    targetCreator.completedAt = Date.now();
+                }
+
+                localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
             }
 
-            closeModal('creatorContinueModal');
             document.getElementById('inputCreatorContinueSubtitle').value = '';
             document.getElementById('inputCreatorContinueContent').value = '';
             handleByteCheckFree(document.getElementById('inputCreatorContinueContent'), 'creator-continue-byte', 'btn-submit-creator-continue');
-
-            if (shouldComplete) {
-                alert(`🏁 '${targetSeries.title}' 작품이 제 ${nextCh}화로 완결 처리되었습니다!
-3일(72시간) 후 블루 아카이브로 자동 이동됩니다.`);
+            document.getElementById('checkFinalChapterCreator').checked = false;
+            
+            if (isFinal) {
+                alert("🏁 축하합니다! 작품이 완결 처리되었습니다.\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다!");
             } else {
-                alert(`🎉 제 ${nextCh}화 연재가 정상 등록되었습니다!`);
+                alert("🚀 다음 회차 연재가 성공적으로 등록되었습니다!");
             }
-
-            renderCreatorListViewContent();
-            updateCreatorHubBadges();
+            
+            closeModal('creatorContinueModal');
+            renderCreatorListViewContent(); // 목록 상태(완결됨 & 카운트다운) 즉시 반영
+            openCreatorReadModal(activeCreatorTitle, targetCreator ? targetCreator.currentCh : 2, currentUserId);
         }
 
-        function openSingleCreatorChapter(seriesTitle, chNum, chapTitle, chapAuthor) {
-            const reportCreatorBtn = document.getElementById('btnReportCreatorSingle');
-            const targetSeries = creatorMockList.find(c => c.title === seriesTitle);
-            if (reportCreatorBtn) {
-                reportCreatorBtn.onclick = function() {
-                    triggerReportAction(targetSeries ? targetSeries.id : seriesTitle, '오리지널 회차', targetSeries ? targetSeries.id : null);
-                };
+        function updateByteCounterUI(textareaElem, statusId, btnId) {
+            const bytes = getByteLength(textareaElem ? textareaElem.value : '');
+            const statusEl = document.getElementById(statusId);
+            const btnEl = document.getElementById(btnId);
+            const isValid = bytes >= MIN_BYTES;
+            if (statusEl) {
+                statusEl.innerText = bytes + ' Bytes';
+                statusEl.classList.toggle('valid', isValid);
             }
-            closeModal('creatorReadModal');
-            document.getElementById('singleReaderTitle').innerText = `${seriesTitle} - 제 ${chNum}화 : ${chapTitle}`;
-            let contentText = '';
-            if (targetSeries && targetSeries.chapters) {
-                const found = targetSeries.chapters.find(c => c.ch === chNum);
-                if (found) contentText = found.content;
+            if (btnEl) {
+                btnEl.disabled = !isValid;
             }
-            if (!contentText && targetSeries && chNum === 1) {
-                contentText = targetSeries.desc;
+        }
+
+        function handleByteCheckRelay(textareaElem, statusId, btnId) {
+            updateByteCounterUI(textareaElem, statusId, btnId);
+        }
+
+        function handleByteCheckFree(textareaElem, statusId, btnId) {
+            updateByteCounterUI(textareaElem, statusId, btnId);
+        }
+
+        function getByteLength(str) {
+            if (!str) return 0;
+            if (typeof TextEncoder !== 'undefined') {
+                return new TextEncoder().encode(str).length;
             }
-            if (!contentText) {
-                contentText = `제 ${chNum}화 [${chapTitle}]의 본문입니다.
-작가 : ${chapAuthor}`;
+            let bytes = 0;
+            for (let i = 0; i < str.length; i++) {
+                const code = str.charCodeAt(i);
+                bytes += (code >> 11) ? 3 : ((code >> 7) ? 2 : 1);
             }
-            document.getElementById('singleReaderBody').innerText = contentText;
-            openModal('creatorSingleReaderModal');
-        }
-        function openCreatorReadModalFromReader() {
-            closeModal('creatorSingleReaderModal');
-            openCreatorReadModal(activeCreatorTitle, 1, 'wnalsdud88');
-        }
-
-        // 💡 8. 릴레이 또는 오리지널 본문 번역 시 실제 현재 화면에 표시된 텍스트(innerText)를 번역하도록 고도화!
-        function translateCurrentReaderContent() {
-            let targetElement = null;
-            if (document.getElementById('archiveChapterReaderModal').style.display === 'flex') {
-                targetElement = document.getElementById('archiveReaderBody');
-            } else if (document.getElementById('candidateReaderModal').style.display === 'flex') {
-                targetElement = document.getElementById('candidateReaderBody');
-            } else if (document.getElementById('writerModal').style.display === 'flex') {
-                targetElement = document.getElementById('writerBody');
-            } else if (document.getElementById('creatorSingleReaderModal').style.display === 'flex') {
-                targetElement = document.getElementById('singleReaderBody');
-            }
-
-            if (!targetElement) return;
-            const textToTranslate = targetElement.innerText;
-            const targetLang = selectedUserLang;
-
-            // 💡 실제 번역 대신 선택한 언어로의 번역 모드를 명확히 피드백하는 로직 (구글 위젯 번역 연동 시 자연스럽게 교체)
-            const origColor = targetElement.style.color;
-            targetElement.style.color = '#38bdf8';
-            alert(`🌐 [${targetLang.toUpperCase()}] 언어로 원문 번역이 요청되었습니다.
-(현재 열람 중인 본문 분량: ${textToTranslate.length}자)`);
-            setTimeout(() => { targetElement.style.color = origColor; }, 800);
-        }
-
-        // 💡 9. 아카이브 리더기 회차 이동 및 전체보기 기능 완벽 구현
-        function moveArchiveChapter(delta) {
-            if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
-            const total = activeArchiveReaderItem.chapters.length;
-            let nextIdx = activeArchiveChapterIdx + delta;
-            if (nextIdx < 1) nextIdx = 1;
-            if (nextIdx > total) nextIdx = total;
-            openArchiveChapterReader(activeArchiveReaderItem, nextIdx, false);
-        }
-
-        function jumpArchiveChapter(idx) {
-            if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
-            openArchiveChapterReader(activeArchiveReaderItem, idx, false);
-        }
-
-        function toggleArchiveViewAll() {
-            if (!activeArchiveReaderItem) return;
-            const nextViewAll = !isArchiveViewAllMode;
-            openArchiveChapterReader(activeArchiveReaderItem, activeArchiveChapterIdx, nextViewAll);
-        }
-
-        function openArchiveChapterListModal() {
-            if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
-            document.getElementById('archiveChapterListTitle').innerText = `${activeArchiveReaderItem.title} - 전체 회차 목록`;
-            let html = '';
-            activeArchiveReaderItem.chapters.forEach(c => {
-                html += `
-                    <div class="chapter-list-item" onclick="closeModal('archiveChapterListModal'); openArchiveChapterReader(activeArchiveReaderItem, ${c.ch}, false);">
-                        <div>
-                            <b style="color:var(--primary-cyan);">제 ${c.ch}화</b> : ${c.title}
-                            <div style="font-size:0.75rem; color:var(--text-sub); margin-top:2px;">작가 : ${c.author}</div>
-                        </div>
-                        <span style="color:var(--primary-cyan);">읽기 ➔</span>
-                    </div>
-                `;
-            });
-            document.getElementById('archiveChapterListContainer').innerHTML = html;
-            openModal('archiveChapterListModal');
+            return bytes;
         }
 
         function setReaderTheme(theme) {
-            const body = document.getElementById('archiveReaderBody');
-            if (!body) return;
-            body.classList.remove('theme-dark', 'theme-light');
-            body.classList.add(theme === 'light' ? 'theme-light' : 'theme-dark');
+            const readerBody = document.getElementById('archiveReaderBody');
+            if (!readerBody) return;
+            if (theme === 'dark') {
+                readerBody.classList.remove('theme-light');
+                readerBody.classList.add('theme-dark');
+            } else {
+                readerBody.classList.remove('theme-dark');
+                readerBody.classList.add('theme-light');
+            }
         }
 
-        function adjustFontSize(delta) {
-            currentReaderFontSize = Math.max(0.8, Math.min(1.6, currentReaderFontSize + delta * 0.1));
-            const body = document.getElementById('archiveReaderBody');
-            if (body) body.style.fontSize = `${currentReaderFontSize}rem`;
+        function adjustFontSize(step) {
+            currentReaderFontSize += (step * 0.08);
+            if (currentReaderFontSize < 0.85) currentReaderFontSize = 0.85;
+            if (currentReaderFontSize > 1.4) currentReaderFontSize = 1.4;
+            const readerBody = document.getElementById('archiveReaderBody');
+            if (readerBody) {
+                readerBody.style.fontSize = currentReaderFontSize + 'rem';
+            }
         }
 
-        function rateArchiveBook(score) {
-    if (!activeArchiveReaderItem) return;
-    const ratingKey = `rated_${activeArchiveReaderItem.id}_${currentUserId}`;
-    if (localStorage.getItem(ratingKey)) {
-        alert("⚠️ 이미 이 작품에 별점을 남기셨습니다.");
-        return;
-    }
-
-    activeArchiveReaderItem.ratingSum = (activeArchiveReaderItem.ratingSum || 0) + Number(score);
-    activeArchiveReaderItem.ratingCount = (activeArchiveReaderItem.ratingCount || 0) + 1;
-    localStorage.setItem(ratingKey, String(score));
-
-    const avg = (activeArchiveReaderItem.ratingSum / activeArchiveReaderItem.ratingCount).toFixed(1);
-    const statusEl = document.getElementById('archiveRatingStatusText');
-    if (statusEl) {
-        statusEl.innerText = `⭐ 현재 평균 별점: ${avg}점 (${activeArchiveReaderItem.ratingCount}명 참여) — 내 점수: ${score}점`;
-    }
-    alert(`⭐ ${score}점을 남기셨습니다! (평균 별점: ${avg}점)`);
-}
-
-        function openChapterCommentModal() {
-            if (!activeArchiveReaderItem) return;
-            const chObj = activeArchiveReaderItem.chapters[activeArchiveChapterIdx - 1] || activeArchiveReaderItem.chapters[0];
-            document.getElementById('commentModalTitle').innerText = `💬 제 ${chObj.ch}화 댓글 소통방`;
-            renderChapterComments(chObj);
-            openModal('chapterCommentModal');
-        }
-
-        function renderChapterComments(chObj) {
-            const container = document.getElementById('chapterCommentListContainer');
-            if (!container) return;
-            const comments = chObj.comments || [];
-            if (comments.length === 0) {
-                container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:15px;">첫 번째 댓글을 남겨보세요!</div>`;
+        function moveArchiveChapter(direction) {
+            if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
+            let nextIdx = activeArchiveChapterIdx + direction;
+            if (nextIdx < 1) {
+                alert("첫 번째화입니다.");
                 return;
             }
+            if (nextIdx > activeArchiveReaderItem.chapters.length) {
+                alert("마지막화입니다.");
+                return;
+            }
+            openArchiveChapterReader(activeArchiveReaderItem, nextIdx, isArchiveViewAllMode);
+        }
+
+        function jumpArchiveChapter(targetCh) {
+            if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
+            openArchiveChapterReader(activeArchiveReaderItem, targetCh, isArchiveViewAllMode);
+        }
+
+        function openArchiveChapterListModal() {
+            // 1. 데이터 방어 코드
+            if (!activeArchiveReaderItem) {
+                activeArchiveReaderItem = archiveDataList[0] || {
+                    title: "심해의 소용돌이 속에서",
+                    chapters: [{ ch: 1, title: '제 1화', author: 'OceanMaster', content: '내용 없음' }]
+                };
+            }
+            if (!activeArchiveReaderItem.chapters || activeArchiveReaderItem.chapters.length === 0) {
+                activeArchiveReaderItem.chapters = [
+                    { ch: 1, title: '제 1화', author: 'OceanMaster', content: '내용 없음' }
+                ];
+            }
+
+            const container = document.getElementById('archiveChapterListContainer');
+            if (!container) {
+                console.error("❌ archiveChapterListContainer 요소를 찾을 수 없습니다.");
+                return;
+            }
+            
+            // 2. 목록 HTML 생성
             let html = '';
-            comments.forEach(c => {
+            activeArchiveReaderItem.chapters.forEach(c => {
                 html += `
-                    <div class="comment-item">
-                        <div class="comment-author"><span>${c.author}</span></div>
-                        <div style="color:var(--text-bright);">${c.text}</div>
+                    <div class="chapter-list-item" onclick="document.getElementById('archiveChapterListModal').style.display='none'; openArchiveChapterReader(activeArchiveReaderItem, ${c.ch}, false);">
+                        <div>
+                            <div style="font-size: 0.9rem; font-weight: 700; color: var(--primary-cyan);">제 ${c.ch}화 : ${c.title || '제목 없음'}</div>
+                            <div style="font-size: 0.78rem; color: var(--success-green);">작가 : ${c.author || 'OceanMaster'}</div>
+                        </div>
+                        <button class="btn btn-outline" style="width: auto; margin:0; padding: 6px 14px;">읽기</button>
                     </div>
                 `;
             });
             container.innerHTML = html;
+            
+            // 3. 렌더링 강제 실행 (display: flex 및 최상단 z-index 10500 적용)
+            const modal = document.getElementById('archiveChapterListModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                modal.style.zIndex = '10500';
+            } else {
+                console.error("❌ archiveChapterListModal 모달 요소를 찾을 수 없습니다.");
+            }
+        }
+        function toggleArchiveViewAll() {
+            if (!activeArchiveReaderItem) return;
+            isArchiveViewAllMode = !isArchiveViewAllMode;
+            openArchiveChapterReader(activeArchiveReaderItem, activeArchiveChapterIdx, isArchiveViewAllMode);
         }
 
-        function submitChapterComment() {
-            const input = document.getElementById('inputCommentText');
-            const text = input.value.trim();
-            if (!text || !activeArchiveReaderItem) return;
-
-            const chObj = activeArchiveReaderItem.chapters[activeArchiveChapterIdx - 1] || activeArchiveReaderItem.chapters[0];
-            if (!chObj.comments) chObj.comments = [];
-
-            const isCreator = (chObj.author === currentUserId);
-            const displayName = isCreator ? `${currentUserId} ⓒ` : currentUserId;
-            chObj.comments.unshift({ author: displayName, text });
-
-            input.value = '';
-            renderChapterComments(chObj);
-        }
-
-        // 자유게시판 글 등록 함수
-function submitFreeBoardPost() {
-    const titleInput = document.getElementById('inputFreeTitle');
-    const contentInput = document.getElementById('inputFreeContent');
-    const title = titleInput.value.trim();
-    const content = contentInput.value.trim();
-
-    if (!title || !content) {
-        alert("제목과 내용을 모두 입력해주세요.");
-        return;
+        // 💬 작품 통합 댓글 소통방 열기 (작품 ID 기준으로 댓글 유지)
+function openChapterCommentModal() {
+    if (!activeArchiveReaderItem) return;
+    if (!activeArchiveReaderItem.comments) {
+        activeArchiveReaderItem.comments = [];
     }
 
-    // 실제 데이터 배열에 새 글 추가
-    freeBoardPosts.unshift({
-        id: 'fb_' + Date.now(),
-        title: title,
-        content: content,
-        author: currentUserId || 'Pioneer',
-        time: new Date().toLocaleString()
-    });
+    const titleEl = document.getElementById('commentModalTitle');
+    if (titleEl) titleEl.innerText = `💬 [${activeArchiveReaderItem.title}] 댓글 소통방`;
 
-    // 입력란 초기화
-    titleInput.value = '';
-    contentInput.value = '';
+    renderArchiveComments();
 
-    alert("🎉 자유게시판에 글이 등록되었습니다!");
-    renderFreeBoardList(); // 목록 갱신
+    const modal = document.getElementById('chapterCommentModal');
+    if (modal) {
+        modal.style.zIndex = '10500';
+        openModal('chapterCommentModal');
+    }
 }
 
-// 자유게시판 게시글 목록을 그리는 함수
-function renderFreeBoardList() {
-    const listContainer = document.getElementById('freeBoardListContainer');
-    if (!listContainer) return;
+        function renderArchiveComments() {
+    const commentListContainer = document.getElementById('chapterCommentListContainer');
+    if (!commentListContainer || !activeArchiveReaderItem) return;
 
-    if (freeBoardPosts.length === 0) {
-        listContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:20px;">등록된 게시글이 없습니다. 첫 번째 글을 작성해보세요!</div>`;
+    const list = activeArchiveReaderItem.comments || [];
+        if (list.length === 0) {
+        commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!</div>`;
         return;
     }
+    commentListContainer.innerHTML = list.map(c => `
+        <div class="comment-item">
+            <div class="comment-author"><span>${c.author}</span><span>${c.date}</span></div>
+            <div>${c.text}</div>
+        </div>
+    `).join('');
+}
+        
+        function submitChapterComment() {
+    const textInput = document.getElementById('inputCommentText');
+    if (!textInput || !textInput.value.trim()) {
+        alert("댓글 내용을 입력해주세요.");
+        return;
+    }
+    if (!activeArchiveReaderItem) return;
+
+    if (!activeArchiveReaderItem.comments) activeArchiveReaderItem.comments = [];
+    const isCreator = (activeArchiveReaderItem.creatorName === currentUserId);
+    activeArchiveReaderItem.comments.unshift({
+        author: isCreator ? `${currentUserId} ⓒ` : currentUserId,
+        date: new Date().toISOString().split('T')[0],
+        text: textInput.value.trim()
+    });
+
+    textInput.value = '';
+    renderArchiveComments();
+    alert("💬 댓글이 등록되었습니다!");
+}
+        function openModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'flex'; 
+        }
+
+        function closeModal(id) { 
+            const modal = document.getElementById(id);
+            if (modal) modal.style.display = 'none'; 
+        }
+
+        // ⏳ 투표 기간은 정확히 3일(72시간)로 설정!
+        function calculateRemainingTime(timestamp, isVotePhase = false) {
+    const baseTime = timestamp || Date.now();
+    const DURATION_MS = isVotePhase ? (3 * 24 * 60 * 60 * 1000) : (5 * 24 * 60 * 60 * 1000);
+    const expireTime = baseTime + DURATION_MS;
+    const diff = expireTime - Date.now();
+
+    if (diff <= 0) {
+        return { expired: true, text: "기간 마감됨" };
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+    return {
+        expired: false,
+        text: `${days}일 ${hours}시간 ${minutes}분 남음`
+    };
+}
+        
+        function updateRelayHubBadges() {
+            const writeList = relayMockList.filter(item => !item.isBlind && item.phase === 'write');
+            const voteList = relayMockList.filter(item => !item.isBlind && item.phase === 'vote');
+
+            const writeBadge = document.getElementById('relayWriteCountBadge');
+            const voteBadge = document.getElementById('relayVoteCountBadge');
+
+            if (writeBadge) writeBadge.innerText = `${writeList.length}건`;
+            if (voteBadge) voteBadge.innerText = `${voteList.length}건`;
+        }
+
+        freeBoardPosts = [];
+        let freeBoardCurrentPage = 1;
+        const FREE_BOARD_PER_PAGE = 20;
+
+        function renderFreeBoardList(page = 1) {
+            freeBoardCurrentPage = page;
+            const container = document.getElementById('freeBoardListContainer');
+            if (!container) return;
+
+            if (freeBoardPosts.length === 0) {
+                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 게시글이 없습니다.</p>`;
+                return;
+            }
+
+            const totalPages = Math.ceil(freeBoardPosts.length / FREE_BOARD_PER_PAGE);
+            if (freeBoardCurrentPage > totalPages) freeBoardCurrentPage = totalPages;
+
+            const startIdx = (freeBoardCurrentPage - 1) * FREE_BOARD_PER_PAGE;
+            const endIdx = startIdx + FREE_BOARD_PER_PAGE;
+            const pagedPosts = freeBoardPosts.slice(startIdx, endIdx);
+
+            let html = '';
+            pagedPosts.forEach(post => {
+                html += `
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 0.82rem;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-cyan); margin-bottom: 4px;">
+                            <span>${post.title}</span>
+                            <span style="font-size: 0.72rem; color: var(--text-sub);">${post.date}</span>
+                        </div>
+                        <div style="color: var(--text-bright); margin-bottom: 6px; line-height: 1.4; white-space: pre-line;">${post.content}</div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-sub);">
+                            <span>작성자: ${post.author}</span>
+                            <span>조회수: ${post.views}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (totalPages > 1) {
+                html += `<div style="display: flex; justify-content: center; gap: 6px; margin-top: 12px; flex-wrap: wrap;">`;
+                if (freeBoardCurrentPage > 1) {
+                    html += `<button class="page-btn" onclick="renderFreeBoardList(${freeBoardCurrentPage - 1})">◀ 이전</button>`;
+                }
+                for (let p = 1; p <= totalPages; p++) {
+                    const activeStyle = (p === freeBoardCurrentPage) ? 'border-color: var(--primary-cyan) !important; color: var(--primary-cyan) !important; font-weight: 800;' : '';
+                    html += `<button class="page-btn" style="${activeStyle}" onclick="renderFreeBoardList(${p})">${p}</button>`;
+                }
+                if (freeBoardCurrentPage < totalPages) {
+                    html += `<button class="page-btn" onclick="renderFreeBoardList(${freeBoardCurrentPage + 1})">다음 ▶</button>`;
+                }
+                html += `</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function submitFreeBoardPost() {
+            const title = document.getElementById('inputFreeTitle').value.trim();
+            const content = document.getElementById('inputFreeContent').value.trim();
+
+            if (!title || !content) {
+                alert("제목과 내용을 모두 입력해주세요.");
+                return;
+            }
+
+            freeBoardPosts.unshift({
+                id: Date.now(),
+                title,
+                author: currentUserId || 'Pioneer',
+                date: new Date().toISOString().split('T')[0],
+                views: 1,
+                content
+            });
+
+            document.getElementById('inputFreeTitle').value = '';
+            document.getElementById('inputFreeContent').value = '';
+            
+            alert("💬 자유게시판에 글이 등록되었습니다!");
+            renderFreeBoardList(1);
+        }
+
+        function openReadVoteModal(relayId) {
+            const targetRelay = relayMockList.find(r => r.id === relayId);
+            if (!targetRelay) {
+                alert("해당 스토리 데이터를 찾을 수 없습니다.");
+                return;
+            }
+            
+            const voteTitleEl = document.getElementById('voteModalTitle');
+            if (voteTitleEl) voteTitleEl.innerText = `${targetRelay.title} - 후보 투표소`;
+
+            const storyContentEl = document.getElementById('voteModalStoryContent') || document.getElementById('voteModalStoryBody');
+            if (storyContentEl) {
+                const chapters = targetRelay.chapters || [];
+                const latestConfirmedCh = chapters.length > 1 ? chapters[chapters.length - 2] : chapters[0];
+                if (latestConfirmedCh) {
+                    storyContentEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || ''}]\n(작가: ${latestConfirmedCh.author})\n\n${latestConfirmedCh.content}`;
+                } else {
+                    storyContentEl.innerText = targetRelay.content;
+                }
+            }
+
+            if (typeof renderVoteCandidateList === 'function') {
+                renderVoteCandidateList(targetRelay);
+            }
+
+            openModal('readVoteModal');
+        }
+
+        function renderVoteCandidateList(targetRelay) {
+    const container = document.getElementById('candidateListContainer');
+    if (!container) return;
+
+    const chapters = targetRelay.chapters || [];
+    const activeCh = (typeof getRelayActiveChapter === 'function')
+        ? getRelayActiveChapter(targetRelay)
+        : 2;
+    let allChapterCandidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1);
+
+    if (allChapterCandidates.length === 0) {
+        allChapterCandidates = chapters.filter(c => Number(c.ch) > 1);
+    }
+
+    const visibleCandidates = allChapterCandidates.filter(c => !isCandidateBlinded(c));
 
     let html = '';
-    freeBoardPosts.forEach(post => {
+    allChapterCandidates.forEach((cand, idx) => {
+        const chapterNum = cand.ch ?? activeCh;
+        const blinded = isCandidateBlinded(cand);
+        const visibleIdx = visibleCandidates.indexOf(cand);
+        const safeAuthor = String(cand.author || '').replace(/'/g, "\'");
+
+        if (blinded) {
+            html += `
+                <div style="background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.35); padding: 14px; border-radius: 12px; margin-bottom: 12px; opacity: 0.85;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <span style="font-weight: 800; color: var(--text-sub);">후보 #${idx + 1} : ${cand.title || '무제'}</span>
+                        <span style="font-size: 0.75rem; color: var(--text-sub);">작자: ${cand.author || '익명'}</span>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #fca5a5; font-weight: 700; line-height: 1.6; margin-bottom: 10px;">🚫 20회 이상 신고되어 블라인드 된 글입니다</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                        <span style="font-size: 0.78rem; color: var(--text-sub);">상금풀 제외 · 환불 처리됨</span>
+                        <div style="display: flex; gap: 6px;">
+                            <button class="btn btn-primary" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem; opacity: 0.45; cursor: not-allowed;" disabled>투표하기 비활성화</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
         html += `
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
-                <div style="font-weight: 800; color: var(--primary-cyan); font-size: 0.9rem; margin-bottom: 4px;">${post.title}</div>
-                <div style="font-size: 0.82rem; color: var(--text-bright); margin-bottom: 6px; white-space: pre-wrap;">${post.content}</div>
-                <div style="font-size: 0.72rem; color: var(--text-sub); display: flex; justify-content: space-between;">
-                    <span>작성자: ${post.author}</span>
-                    <span>${post.time}</span>
+            <div style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-glow); padding: 14px; border-radius: 12px; margin-bottom: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <span style="font-weight: 800; color: var(--warning-orange);">후보 #${idx + 1} : ${cand.title || '무제'}</span>
+                    <span style="font-size: 0.75rem; color: var(--success-green);">작자: ${cand.author || '익명'}</span>
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-bright); line-height: 1.6; margin-bottom: 10px; white-space: pre-wrap;">${cand.content}</p>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                    <span style="font-size: 0.78rem; color: var(--primary-cyan);">현재 득표수: ${cand.votes || 0}표</span>
+                    <div style="display: flex; gap: 6px;">
+                        <button class="btn btn-outline" style="width: auto; margin: 0; padding: 6px 10px; font-size: 0.78rem;" onclick="openCandidateDetailReader('${targetRelay.id}', ${visibleIdx}, true)">본문 보기</button>
+                        <button class="btn btn-primary" style="width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem;" onclick="submitVoteForCandidate('${targetRelay.id}', ${chapterNum}, '${safeAuthor}', ${visibleIdx})">이 후보에 투표하기 🗳️</button>
+                    </div>
                 </div>
             </div>
         `;
     });
 
-    listContainer.innerHTML = html;
+    container.innerHTML = html || '<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 후보작이 없습니다.</p>';
 }
 
-        function getByteLength(str) {
-            let bytes = 0;
-            for (let i = 0; i < str.length; i++) {
-                bytes += (str.charCodeAt(i) > 127) ? 2 : 1;
-            }
-            return bytes;
-        }
-
-        function handleByteCheckRelay(textareaElem, countId, btnId) {
-            const bytes = getByteLength(textareaElem.value);
-            const countElem = document.getElementById(countId);
-            const btnElem = document.getElementById(btnId);
-            if (countElem) {
-                countElem.innerText = `${bytes.toLocaleString()} Bytes`;
-                countElem.classList.toggle('valid', bytes >= MIN_BYTES);
-            }
-            if (btnElem) {
-                btnElem.disabled = (bytes < MIN_BYTES);
-            }
-        }
-
-        function handleByteCheckFree(textareaElem, countId, btnId) {
-            const bytes = getByteLength(textareaElem.value);
-            const countElem = document.getElementById(countId);
-            const btnElem = document.getElementById(btnId);
-            if (countElem) {
-                countElem.innerText = `${bytes.toLocaleString()} Bytes`;
-                countElem.classList.toggle('valid', bytes >= MIN_BYTES);
-            }
-            if (btnElem) {
-                btnElem.disabled = (bytes < MIN_BYTES);
-            }
-        }
-
-        function openModal(id) {
-            const m = document.getElementById(id);
-            if (m) m.style.display = 'flex';
-        }
-        function closeModal(id) {
-            const m = document.getElementById(id);
-            if (m) m.style.display = 'none';
-        }
-
-        // 파이 A2U/U2A 결제 헬퍼
-        async function createPiU2APayment({ amount, memo, metadata = {}, onPaymentSuccess }) {
-    try {
-        if (!piAccessToken) {
-            await initPiAuth();
-        }
-        if (typeof window.Pi === "undefined" || !window.Pi.createPayment) {
-            throw new Error("Pi SDK가 로드되지 않았거나 브라우저 환경입니다.");
-        }
-
-        return await new Promise((resolve, reject) => {
-            window.Pi.createPayment(
-                {
-                    amount: Number(amount),
-                    memo: memo || "Deep Blue Sea Pi Payment",
-                    metadata: { ...metadata, userId: currentUserId || "Pioneer" }
-                },
-                {
-                    onReadyForServerApproval: async function (paymentId) {
-                        try {
-                            const res = await fetch(`${BACKEND_URL}/api/payments/approve`, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ paymentId, amount, memo, metadata })
-                            });
-                            if (!res.ok) throw new Error("서버 결제 승인 실패");
-                        } catch (e) {
-                            console.warn("⚠️ /api/payments/approve 호출 경고:", e);
-                        }
-                    },
-                    onReadyForServerCompletion: async function (paymentId, txid) {
-                        try {
-                            const res = await fetch(`${BACKEND_URL}/api/payments/complete`, {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify({ paymentId, txid, amount, memo, metadata })
-                            });
-                            if (!res.ok) throw new Error("서버 결제 완료 처리 실패");
-                        } catch (e) {
-                            console.warn("⚠️ /api/payments/complete 호출 경고:", e);
-                        }
-                        if (typeof onPaymentSuccess === "function") {
-                            await onPaymentSuccess(txid, { paymentId, amount });
-                        }
-                        resolve({ paymentId, txid });
-                    },
-                    onCancel: function (paymentId) {
-                        console.log("결제 취소됨:", paymentId);
-                        alert("❌ 결제가 취소되었습니다.");
-                        reject(new Error("Payment cancelled"));
-                    },
-                    onError: function (error, payment) {
-                        console.error("결제 오류:", error, payment);
-                        alert("❌ 파이 결제 중 오류가 발생했습니다.");
-                        reject(error);
-                    }
-                }
-            );
-        });
-    } catch (err) {
-        console.warn("⚠️ 실제 Pi 결제 창 실행 불가(로컬/웹 미리보기 모드 안내):", err);
-        const proceedLocal = confirm(
-            `💡 파이 브라우저 외 환경이거나 SDK 연결이 대기 중입니다.
-
-결제 항목: ${memo}
-금액: ${Number(amount).toFixed(1)} PI
-
-테스트 환경에서 결제가 승인된 것으로 진행하시겠습니까?`
-        );
-        if (proceedLocal) {
-            if (typeof onPaymentSuccess === "function") {
-                await onPaymentSuccess("local_test_txid_" + Date.now(), { amount });
-            }
-            return { txid: "local_test_txid" };
-        }
-        throw err;
+        // ⭐ 작품 별점 매기기 (중복 평가 방지 + 평균 별점 계산)
+function rateArchiveBook(score) {
+    if (!activeArchiveReaderItem) return;
+    const rateKey = `rated_archive_${activeArchiveReaderItem.id}_${currentUserId}`;
+    if (localStorage.getItem(rateKey)) {
+        alert("⚠️ 이미 이 작품에 별점을 등록하셨습니다.");
+        return;
     }
+
+    activeArchiveReaderItem.ratingSum = (activeArchiveReaderItem.ratingSum || 0) + score;
+    activeArchiveReaderItem.ratingCount = (activeArchiveReaderItem.ratingCount || 0) + 1;
+    localStorage.setItem(rateKey, String(score));
+
+    const avg = (activeArchiveReaderItem.ratingSum / activeArchiveReaderItem.ratingCount).toFixed(1);
+    const statusEl = document.getElementById('archiveRatingStatusText');
+    if (statusEl) {
+        statusEl.innerText = `⭐ 현재 평균 별점: ${avg}점 (${activeArchiveReaderItem.ratingCount}명 참여)`;
+    }
+
+    alert(`⭐ ${score}점 별점이 반영되었습니다! (평균 ${avg}점)`);
+    renderArchiveList();
 }
+
+
+        
     </script>
 </body>
 </html>
