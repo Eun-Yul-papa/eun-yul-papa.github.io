@@ -926,41 +926,25 @@ div[id$="-card-container"] p {
                     <span>✨ 팔로잉 작가 (1명)</span>
                     <span id="subWriterArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subWriterAccordion">
-                    <div class="modal-sub-item" onclick="navigateToActivity('writer', 'DeepMage')">
-                        <span>• DeepMage (새 회차 알림 활성화)</span>
-                    </div>
-                </div>
+                <div class="modal-accordion-body" id="subWriterAccordion"></div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subVoteAccordion')">
-                    <span>🗳️ 투표에 참여중인 글 (1건)</span>
+                    <span>🗳️ 투표에 참여중인 글 (0건)</span>
                     <span id="subVoteArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subVoteAccordion">
-                    <div class="modal-sub-item" onclick="navigateToActivity('relay', 'card-test-ch6')">
-                        <span>• [테스트] 6화 완결 제안 (후보 A 투표)</span>
-                    </div>
-                </div>
+                <div class="modal-accordion-body" id="subVoteAccordion"></div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subCreatorAccordion')">
-                    <span>📚 구독중인 오리지널 시리즈 (1개)</span>
+                    <span>📚 구독중인 오리지널 시리즈 (0개)</span>
                     <span id="subCreatorArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subCreatorAccordion">
-                    <div class="modal-sub-item" onclick="navigateToActivity('creator', '심해 마법사의 공방')">
-                        <span>• 심해 마법사의 공방 (알림 수신중)</span>
-                    </div>
-                </div>
+                <div class="modal-accordion-body" id="subCreatorAccordion"></div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subArchiveAccordion')">
-                    <span>🏛️ 소장한 아카이브 도서 (1권)</span>
+                    <span>🏛️ 소장한 아카이브 도서 (0권)</span>
                     <span id="subArchiveArrow">▼</span>
                 </div>
-                <div class="modal-accordion-body" id="subArchiveAccordion">
-                    <div class="modal-sub-item" onclick="navigateToActivity('archive', 'arc_01')">
-                        <span>• 심해의 소용돌이 속에서 (영구 소장)</span>
-                    </div>
-                </div>
+                <div class="modal-accordion-body" id="subArchiveAccordion"></div>
             </div>
             <button class="btn btn-outline" onclick="closeModal('subscriptionActivityModal')">닫기</button>
         </div>
@@ -972,12 +956,7 @@ div[id$="-card-container"] p {
                 <div class="modal-title">🔔 실시간 알림 피드 (Notifications)</div>
                 <button class="close-btn" onclick="closeModal('alarmModal')">✕</button>
             </div>
-            <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;" id="alarmListContainer">
-                <div style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 10px;">
-                    <div style="color:var(--primary-cyan); font-weight:800;">✨ [팔로우 소식] DeepMage 작가님</div>
-                    <div style="font-size:0.82rem; color:var(--text-sub);">'심해 마법사의 공방' 제 4화가 업로드되었습니다!</div>
-                </div>
-            </div>
+            <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;" id="alarmListContainer"></div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('alarmModal')">닫기</button>
         </div>
     </div>
@@ -1843,6 +1822,20 @@ function syncCompletedRelayToArchive(item, now, threeDaysMs) {
     return false;
 }
 
+
+        function clearLocalRelaySlotsForChapter(relayId, chNum) {
+            try {
+                if (!relayId || !chNum) return;
+                const prefix = `relay_slot_${relayId}_ch${chNum}_`;
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && k.startsWith(prefix)) keysToRemove.push(k);
+                }
+                keysToRemove.forEach(k => localStorage.removeItem(k));
+            } catch (e) {}
+        }
+
 function processRelayLifecycle(item, now = Date.now()) {
     const FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;
     const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -1902,12 +1895,18 @@ function processRelayLifecycle(item, now = Date.now()) {
             const validTotalVotes = validCandidates.reduce((sum, c) => sum + (c.votes || 0), 0);
 
             if (validCandidates.length === 0 || validTotalVotes === 0) {
-                item.chapters = item.chapters.filter(c => !(c.ch === currentTargetCh && c.ch > 1));
+                const maxSlots = Number(item.maxSlots) || MAX_RELAY_SLOTS;
+                item.chapters = item.chapters.filter(c => !(Number(c.ch) === Number(currentTargetCh) && Number(c.ch) > 1));
+                if (Array.isArray(item.slots)) {
+                    item.slots = item.slots.filter(s => Number(s.ch) !== Number(currentTargetCh));
+                }
+                clearLocalRelaySlotsForChapter(item.id, currentTargetCh);
                 item.phase = 'write';
                 item.currentCh = currentTargetCh;
                 item.writeStartedAt = now;
                 item.voteStartedAt = null;
-                item.progress = '0/10 참여중';
+                item.deadlineAt = new Date(now + FIVE_DAYS_MS).toISOString();
+                item.progress = `0/${maxSlots} 참여중`;
                 changed = true;
             } else {
                 // 동점 시 먼저 올린(제출 순서/createdAt 우선) 후보가 우승
@@ -2124,24 +2123,8 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         }
     } catch (error) {
         let savedLocalList = JSON.parse(localStorage.getItem('saved_relay_list'));
-        if (!savedLocalList || savedLocalList.length === 0) {
-            savedLocalList = [{
-                id: 'card_default_01',
-                title: '심해의 첫 번째 이야기',
-                nation: 'KR',
-                format: '소설 / 단편',
-                progress: '0/10 참여중',
-                phase: 'write',
-                currentCh: 2,
-                createdAt: Date.now(),
-                content: '동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라 만세. 이 심해의 무한한 비밀을 파헤치기 위한 첫 번째 여정이 시작됩니다.',
-                creatorName: 'wnalsdud88',
-                isBlind: false,
-                reportCount: 0,
-                chapters: [
-                    { ch: 1, title: '시작의 서막', author: 'wnalsdud88', content: '동해물과 백두산이 마르고 닳도록 하느님이 보우하사 우리나라 만세. 이 심해의 무한한 비밀을 파헤치기 위한 첫 번째 여정이 시작됩니다.', reportCount: 0, isBlind: false }
-                ]
-            }];
+        if (!Array.isArray(savedLocalList)) {
+            savedLocalList = [];
         }
         relayMockList = savedLocalList;
     }
@@ -2389,7 +2372,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
             ? BACKEND_URL
             : 'https://deep-blue-server.onrender.com';
-        await fetch(`${baseUrl}/api/admin/content/${contentId}`, {
+        const res = await fetch(`${baseUrl}/api/admin/relay/${encodeURIComponent(relayId)}/candidate/${encodeURIComponent(chNum)}`, {
             method: 'DELETE'
         });
         const data = await res.json().catch(() => ({}));
@@ -2448,6 +2431,50 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
     }
 }
         
+        async function fetchArchiveListFromServer() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 3000);
+                const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                    ? BACKEND_URL
+                    : 'https://deep-blue-server.onrender.com';
+                const res = await fetch(`${baseUrl}/api/archive/list`, { signal: controller.signal });
+                clearTimeout(timeoutId);
+                const result = await res.json().catch(() => ({}));
+                if (res.ok && result.success && Array.isArray(result.data)) {
+                    const serverBooks = result.data.map(b => ({
+                        id: b.archiveId || String(b._id),
+                        title: b.title,
+                        type: b.type || 'relay',
+                        format: b.format || '소설',
+                        genre: b.genre || '공상 과학',
+                        flag: b.flag || (b.nation === 'US' ? '🇺🇸' : '🇰🇷'),
+                        nation: b.nation || 'KR',
+                        totalCh: Number(b.totalCh) || (Array.isArray(b.chapters) ? b.chapters.length : 1),
+                        isLong: (Number(b.totalCh) || 0) >= 11,
+                        views: 0,
+                        ratingSum: 0,
+                        ratingCount: 0,
+                        timestamp: b.createdAt ? new Date(b.createdAt).getTime() : Date.now(),
+                        desc: b.desc || '',
+                        creatorName: b.creatorName || 'Pioneer',
+                        chapters: Array.isArray(b.chapters) ? b.chapters : [],
+                        reviews: []
+                    }));
+                    const existingIds = new Set(archiveDataList.map(a => a.id));
+                    serverBooks.forEach(sb => {
+                        if (!existingIds.has(sb.id)) {
+                            archiveDataList.unshift(sb);
+                            existingIds.add(sb.id);
+                        }
+                    });
+                    renderArchiveList();
+                }
+            } catch (err) {
+                console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
+            }
+        }
+
         // ==========================================
         // 기본 생명주기 및 UI 제어 함수군
         // ==========================================
@@ -2455,14 +2482,20 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         window.onload = function() {
             
 
-            loadDraftsFromStorage(); // 👈 이 줄을 여기에 추가! (페이지 켜질 때 임시저장 글 불러오기)
-            renderAllSubscriptionActivities(); // 💡 나의 구독 활동 4종 전체 초기화
-            renderFollowingWritersList();
+            loadDraftsFromStorage();
+            renderAllSubscriptionActivities();
+            renderAlarmList();
             fetchRelayList();
             fetchCreatorList();
+            if (typeof fetchArchiveListFromServer === 'function') {
+                fetchArchiveListFromServer();
+            }
             renderStudioHistoryList();
             renderArchiveHubHero();
             updateWalletDisplay();
+            if (typeof refreshUnreadAlarmBadge === 'function') {
+                refreshUnreadAlarmBadge();
+            }
             if (typeof fetchCreatorEarningsFromServer === 'function') {
                 fetchCreatorEarningsFromServer();
             }
@@ -3139,12 +3172,18 @@ async function forceSettleRelayNow(relayId) {
             const validTotalVotes = validCandidates.reduce((sum, c) => sum + (c.votes || 0), 0);
 
             if (validCandidates.length === 0 || validTotalVotes === 0) {
-                item.chapters = item.chapters.filter(c => !(c.ch === targetCh && c.ch > 1));
+                const maxSlots = Number(item.maxSlots) || MAX_RELAY_SLOTS;
+                item.chapters = item.chapters.filter(c => !(Number(c.ch) === Number(targetCh) && Number(c.ch) > 1));
+                if (Array.isArray(item.slots)) {
+                    item.slots = item.slots.filter(s => Number(s.ch) !== Number(targetCh));
+                }
+                clearLocalRelaySlotsForChapter(item.id, targetCh);
                 item.phase = 'write';
                 item.currentCh = targetCh;
                 item.writeStartedAt = now;
                 item.voteStartedAt = null;
-                item.progress = '0/10 참여중';
+                item.deadlineAt = new Date(now + FIVE_DAYS_MS).toISOString();
+                item.progress = `0/${maxSlots} 참여중`;
                 changed = true;
             } else {
                 // 동점 시 먼저 올린(제출 순서/createdAt 우선) 후보가 우승
