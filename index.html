@@ -2520,8 +2520,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
 }
 
         async function initPiAuth() {
-            try {
-        // 💡 반드시 'payments' 스코프와 onIncompletePaymentFound 콜백을 함께 전달해야 합니다!
+         try {
         const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
         piAccessToken = auth.accessToken;
         currentUserId = auth.user.username;
@@ -2537,10 +2536,10 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         return auth;
     } catch (error) {
         console.error("파이 인증 에러:", error);
-        alert("❌ 파이 지갑 로그인에 실패했습니다. 다시 시도해주세요.");
+        const detail = error?.message || (typeof error === 'object' ? JSON.stringify(error) : String(error));
+        alert(`❌ 파이 지갑 로그인에 실패했습니다.\n${detail}`);
     }
 }
-
                
         function syncRewardedEarningsState(rewardValue) {
             const safeReward = Math.max(0, Number(rewardValue) || 0);
