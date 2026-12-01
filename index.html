@@ -1942,6 +1942,7 @@ function processRelayLifecycle(item, now = Date.now()) {
                     item.currentCh = nextCh;
                     item.writeStartedAt = now;
                     item.voteStartedAt = null;
+                    item.deadlineAt = new Date(now + FIVE_DAYS_MS).toISOString();
                     item.progress = '0/10 참여중';
                 }
                 changed = true;
