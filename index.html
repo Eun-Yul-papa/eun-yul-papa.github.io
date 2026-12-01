@@ -2522,7 +2522,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         async function initPiAuth() {
             try {
         // 💡 반드시 'payments' 스코프와 onIncompletePaymentFound 콜백을 함께 전달해야 합니다!
-        const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+        const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
         piAccessToken = auth.accessToken;
         currentUserId = auth.user.username;
         currentPiUid = auth?.user?.uid || '';
