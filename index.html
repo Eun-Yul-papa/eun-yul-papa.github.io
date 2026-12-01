@@ -1533,7 +1533,8 @@ div[id$="-card-container"] p {
             console.error("Pi SDK initialization failed:", error);
         }
         
-        let currentUserId = "wnalsdud88"; 
+        let currentUserId = "wnalsdud88";
+        let currentPiUid = ""; 
         let relayDrafts = [];
         let subAdminList = ["wnalsdud88"]; 
 
@@ -2524,6 +2525,10 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
         piAccessToken = auth.accessToken;
         currentUserId = auth.user.username;
+        currentPiUid = auth?.user?.uid || '';
+        if (currentPiUid) {
+            localStorage.setItem('deep_blue_pi_uid', currentPiUid);
+        }
 
         const drawerUser = document.getElementById('drawerUserName');
         if (drawerUser) drawerUser.innerText = auth.user.username;
@@ -2843,6 +2848,26 @@ async function openAlarmModal() {
         return;
     }
 
+    let resolvedPiUid = currentPiUid || localStorage.getItem('deep_blue_pi_uid') || '';
+    if (!resolvedPiUid && window.Pi && typeof window.Pi.authenticate === 'function') {
+        try {
+            const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+            if (auth?.user?.username) currentUserId = auth.user.username;
+            if (auth?.user?.uid) {
+                resolvedPiUid = auth.user.uid;
+                currentPiUid = auth.user.uid;
+                localStorage.setItem('deep_blue_pi_uid', resolvedPiUid);
+            }
+        } catch (authErr) {
+            console.warn("Pi UID 자동 조회 실패:", authErr);
+        }
+    }
+
+    if (!resolvedPiUid) {
+        alert("⚠️ Pi 지갑 UID가 확인되지 않았습니다. Pi 브라우저에서 지갑 연동을 먼저 진행해 주세요.");
+        return;
+    }
+
     const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
         ? BACKEND_URL
         : 'https://deep-blue-server.onrender.com';
@@ -2851,12 +2876,16 @@ async function openAlarmModal() {
         const res = await fetch(`${baseUrl}/api/creator/claim`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ author: currentUserId, networkFeePi: NETWORK_FEE_PI })
+            body: JSON.stringify({
+                author: currentUserId,
+                piUid: resolvedPiUid,
+                networkFeePi: NETWORK_FEE_PI
+            })
         });
         const data = await res.json().catch(() => ({}));
 
         if (!res.ok || !data.success) {
-            alert(data.message || '출금 가능한 정산 수익이 없습니다.');
+            alert(data.message || '출금 처리에 실패했습니다.');
             await fetchCreatorEarningsFromServer();
             return;
         }
@@ -2872,7 +2901,8 @@ async function openAlarmModal() {
         const studioBalEl = document.getElementById('studioClaimableBalance');
         if (studioBalEl) studioBalEl.innerText = '0.0 PI';
 
-        alert(`🎉 출금이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(2)} PI`);
+        const txInfo = data.txid ? `\nTXID: ${data.txid}` : (data.paymentId ? `\nPayment ID: ${data.paymentId}` : '');
+        alert(`🎉 지갑으로 Pi 전송이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(2)} PI${txInfo}`);
         updateWalletDisplay();
         renderStudioHistoryList();
     } catch (error) {
