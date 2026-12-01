@@ -2851,7 +2851,7 @@ async function openAlarmModal() {
     let resolvedPiUid = currentPiUid || localStorage.getItem('deep_blue_pi_uid') || '';
     if (!resolvedPiUid && window.Pi && typeof window.Pi.authenticate === 'function') {
         try {
-            const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+            const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
             if (auth?.user?.username) currentUserId = auth.user.username;
             if (auth?.user?.uid) {
                 resolvedPiUid = auth.user.uid;
