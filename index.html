@@ -61,6 +61,25 @@
             background-repeat: no-repeat;
         }
 
+        .ios-fixed-landing-bg {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            background-image: url('main_bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body.landing-mode .ios-fixed-landing-bg {
+            display: block;
+        }
+        
         header {
             background: rgba(2, 9, 22, 0.85);
             backdrop-filter: blur(12px);
@@ -569,7 +588,7 @@ div[id$="-card-container"] p {
 </head>
 
 <body class="landing-mode">
-
+<div class="ios-fixed-landing-bg" id="iosFixedLandingBg" aria-hidden="true"></div>
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
     <div class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
@@ -1954,25 +1973,33 @@ function processRelayLifecycle(item, now = Date.now()) {
 }
         
         function renderAlarmList() {
-            const container = document.getElementById('alarmListContainer');
-            if (!container) return;
+    const container = document.getElementById('alarmListContainer');
+    if (!container) return;
 
-            if (alarmList.length === 0) {
-                container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:15px;">새로운 실시간 알림이 없습니다.</div>`;
-                return;
-            }
+    if (!Array.isArray(alarmList) || alarmList.length === 0) {
+        container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:15px;">새로운 실시간 알림이 없습니다.</div>`;
+        return;
+    }
 
-            let html = '';
-            alarmList.forEach(alarm => {
-                html += `
-                    <div style="padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 10px;">
-                        <div style="color:var(--primary-cyan); font-weight:800;">✨ ${alarm.title}</div>
-                        <div style="font-size:0.82rem; color:var(--text-sub);">${alarm.desc}</div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
-        }
+    let html = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
+            <button type="button" class="board-mini-btn" style="border-color:var(--danger-red); color:#fca5a5;" onclick="clearAllAlarms()">🗑️ 전체 비우기</button>
+        </div>
+    `;
+
+    alarmList.forEach((alarm, idx) => {
+        html += `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; padding: 12px; background: rgba(255,255,255,0.05); border-radius: 10px; margin-bottom: 10px;">
+                <div style="flex:1; min-width:0;">
+                    <div style="color:var(--primary-cyan); font-weight:800;">✨ ${alarm.title}</div>
+                    <div style="font-size:0.82rem; color:var(--text-sub); margin-top:2px;">${alarm.desc}</div>
+                </div>
+                <button type="button" class="close-btn" style="width:26px; height:26px; font-size:0.85rem; flex-shrink:0;" title="알림 삭제" onclick="deleteSingleAlarm(${idx})">✕</button>
+            </div>
+        `;
+    });
+    container.innerHTML = html;
+}
 
     let relayCountdownTimer = null;
 
@@ -2588,6 +2615,7 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
 }
         
 async function openAlarmModal() {
+    alarmList = [];
     if (currentUserId) {
         try {
             const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
@@ -2597,19 +2625,24 @@ async function openAlarmModal() {
             const result = await res.json().catch(() => ({}));
             if (res.ok && result.success && Array.isArray(result.data)) {
                 alarmList = result.data.map(n => ({
-                    title: n.title,
-                    desc: n.desc,
-                    createdAt: n.createdAt
+                    id: n._id || n.id || '',
+                    source: 'server',
+                    title: n.title || '알림',
+                    desc: n.desc || '',
+                    createdAt: n.createdAt || Date.now()
                 }));
             }
         } catch (err) {
             console.warn("⚠️ 서버 알림 조회 실패, 로컬 알림으로 표시합니다:", err);
         }
+
         const localNotices = JSON.parse(localStorage.getItem(`deep_blue_notifications_${currentUserId}`) || '[]');
         if (Array.isArray(localNotices) && localNotices.length > 0) {
             const existingKeys = new Set((alarmList || []).map(a => `${a.title || ''}||${a.desc || ''}`));
             localNotices.forEach(n => {
                 const mapped = {
+                    id: n.id || `local_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    source: 'local',
                     title: n.title || '알림',
                     desc: n.message || n.desc || '',
                     createdAt: n.createdAt || Date.now()
@@ -2640,6 +2673,85 @@ async function openAlarmModal() {
         }).catch(() => {});
     }
 }
+
+       function removeLocalNotificationByMatch(targetAlarm) {
+    if (!currentUserId || !targetAlarm) return;
+    const storageKey = `deep_blue_notifications_${currentUserId}`;
+    const localNotices = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (!Array.isArray(localNotices) || localNotices.length === 0) return;
+
+    const filtered = localNotices.filter(n => {
+        if (targetAlarm.id && n.id && String(n.id) === String(targetAlarm.id)) return false;
+        const nTitle = n.title || '알림';
+        const nDesc = n.message || n.desc || '';
+        return !(nTitle === targetAlarm.title && nDesc === targetAlarm.desc);
+    });
+    localStorage.setItem(storageKey, JSON.stringify(filtered));
+}
+
+async function deleteSingleAlarm(idx) {
+    const target = alarmList[idx];
+    if (!target) return;
+
+    const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+        ? BACKEND_URL
+        : 'https://deep-blue-server.onrender.com';
+
+    if (target.id && target.source === 'server') {
+        try {
+            const res = await fetch(`${baseUrl}/api/notifications/${encodeURIComponent(target.id)}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) {
+                alert(data.message || '알림 삭제에 실패했습니다.');
+                return;
+            }
+        } catch (err) {
+            alert('서버 통신 오류로 알림을 삭제하지 못했습니다.');
+            return;
+        }
+    }
+
+    removeLocalNotificationByMatch(target);
+    alarmList.splice(idx, 1);
+    renderAlarmList();
+    if (typeof refreshUnreadAlarmBadge === 'function') {
+        refreshUnreadAlarmBadge();
+    }
+}
+
+async function clearAllAlarms() {
+    if (!alarmList || alarmList.length === 0) return;
+    if (!confirm('알림 이력을 모두 삭제하시겠습니까?')) return;
+
+    const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+        ? BACKEND_URL
+        : 'https://deep-blue-server.onrender.com';
+
+    if (currentUserId) {
+        try {
+            const res = await fetch(`${baseUrl}/api/notifications/clear/${encodeURIComponent(currentUserId)}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) {
+                alert(data.message || '알림 전체 삭제에 실패했습니다.');
+                return;
+            }
+        } catch (err) {
+            alert('서버 통신 오류로 알림을 비우지 못했습니다.');
+            return;
+        }
+        localStorage.removeItem(`deep_blue_notifications_${currentUserId}`);
+    }
+
+    alarmList = [];
+    renderAlarmList();
+    const alarmBtn = document.querySelector('.alarm-btn-drawer');
+    if (alarmBtn) alarmBtn.classList.remove('has-unread');
+} 
+        
         function toggleModalAccordion(accordionId) {
             const content = document.getElementById(accordionId);
             const arrow = document.getElementById(accordionId.replace('Accordion', 'Arrow'));
