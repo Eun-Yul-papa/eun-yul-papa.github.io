@@ -5453,59 +5453,114 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
             openModal('creatorContinueModal');
         }
 
-        function submitCreatorContinueChapter() {
-            const subtitle = document.getElementById('inputCreatorContinueSubtitle').value.trim() || "다음 이야기";
-            const content = document.getElementById('inputCreatorContinueContent').value.trim();
-            const isFinal = document.getElementById('checkFinalChapterCreator').checked; // 💡 완결 체크 여부 확인
-            const targetCreator = creatorMockList.find(item => item.title === activeCreatorTitle);
+async function submitCreatorContinueChapter() {
+    const subtitleInput = document.getElementById('inputCreatorContinueSubtitle');
+    const contentInput = document.getElementById('inputCreatorContinueContent');
+    const finalCheckbox = document.getElementById('checkFinalChapterCreator');
 
-            if (!content) {
-                alert("본문 내용을 입력해주세요.");
-                return;
-            }
-            if (getByteLength(content) < MIN_BYTES) {
-                alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
-                return;
-            }
+    const subtitle = (subtitleInput ? subtitleInput.value.trim() : '') || '다음 이야기';
+    const content = contentInput ? contentInput.value.trim() : '';
+    const isFinal = finalCheckbox ? Boolean(finalCheckbox.checked) : false;
 
-            if (targetCreator) {
-                if (!targetCreator.chapters) {
-                    targetCreator.chapters = [{ ch: 1, title: '제 1화', author: targetCreator.author, content: targetCreator.desc }];
-                }
-                const nextCh = targetCreator.chapters.length + 1;
-                targetCreator.chapters.push({
-                    ch: nextCh,
-                    title: subtitle,
-                    author: currentUserId,
-                    content: content
-                });
-                targetCreator.currentCh = nextCh;
+    const targetCreator = creatorMockList.find(item => item.title === activeCreatorTitle);
+    if (!targetCreator) {
+        alert("대상 작품을 찾을 수 없습니다.");
+        return;
+    }
 
-                // 💡 완결 체크했을 경우 상태 변경 및 3일 유예 타이머 시작!
-                if (isFinal) {
-                    targetCreator.isCompleted = true;
-                    targetCreator.completedAt = Date.now();
-                }
+    if (targetCreator.author !== currentUserId) {
+        alert("⚠️ 연재 작가 본인만 다음 회차를 등록할 수 있습니다.");
+        return;
+    }
 
-                localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
-            }
+    if (!content) {
+        alert("본문 내용을 입력해주세요.");
+        return;
+    }
+    if (getByteLength(content) < MIN_BYTES) {
+        alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
+        return;
+    }
 
-            document.getElementById('inputCreatorContinueSubtitle').value = '';
-            document.getElementById('inputCreatorContinueContent').value = '';
-            handleByteCheckFree(document.getElementById('inputCreatorContinueContent'), 'creator-continue-byte', 'btn-submit-creator-continue');
-            document.getElementById('checkFinalChapterCreator').checked = false;
-            
-            if (isFinal) {
-                alert("🏁 축하합니다! 작품이 완결 처리되었습니다.\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다!");
-            } else {
-                alert("🚀 다음 회차 연재가 성공적으로 등록되었습니다!");
-            }
-            
-            closeModal('creatorContinueModal');
-            renderCreatorListViewContent(); // 목록 상태(완결됨 & 카운트다운) 즉시 반영
-            openCreatorReadModal(activeCreatorTitle, targetCreator ? targetCreator.currentCh : 2, currentUserId);
+    const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+        ? BACKEND_URL
+        : 'https://deep-blue-server.onrender.com';
+
+    let serverSeries = null;
+    try {
+        const res = await fetch(`${baseUrl}/api/creator/chapter`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                creatorId: targetCreator.id,
+                title: activeCreatorTitle,
+                subtitle,
+                content,
+                author: currentUserId,
+                isFinal
+            })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+            alert(result.message || `다음 회차 저장에 실패했습니다. (${res.status})`);
+            return;
         }
+        serverSeries = result.data || null;
+    } catch (err) {
+        console.error("다음 회차 서버 저장 오류:", err);
+        alert("❌ 서버 통신 오류로 회차를 저장하지 못했습니다. 잠시 후 다시 시도해주세요.");
+        return;
+    }
 
+    if (!Array.isArray(targetCreator.chapters) || targetCreator.chapters.length === 0) {
+        targetCreator.chapters = [{
+            ch: 1,
+            title: targetCreator.subtitle || '제 1화',
+            author: targetCreator.author,
+            content: targetCreator.desc || ''
+        }];
+    }
+
+    const nextCh = Number(serverSeries?.currentCh) || (targetCreator.chapters.length + 1);
+    targetCreator.chapters = Array.isArray(serverSeries?.chapters) && serverSeries.chapters.length > 0
+        ? serverSeries.chapters
+        : [...targetCreator.chapters, {
+            ch: nextCh,
+            title: subtitle,
+            author: currentUserId,
+            content
+        }];
+
+    targetCreator.currentCh = nextCh;
+    targetCreator.desc = content;
+
+    const completedNow = Boolean(serverSeries?.isCompleted) || isFinal;
+    if (completedNow) {
+        targetCreator.isCompleted = true;
+        targetCreator.completedAt = serverSeries?.completedAt
+            ? new Date(serverSeries.completedAt).getTime()
+            : (targetCreator.completedAt || Date.now());
+    }
+
+    localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
+
+    if (subtitleInput) subtitleInput.value = '';
+    if (contentInput) {
+        contentInput.value = '';
+        handleByteCheckFree(contentInput, 'creator-continue-byte', 'btn-submit-creator-continue');
+    }
+    if (finalCheckbox) finalCheckbox.checked = false;
+
+    if (completedNow) {
+        alert("🏁 작품이 완결 처리되었습니다!\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다.");
+    } else {
+        alert(`🚀 제 ${nextCh}화 연재가 성공적으로 등록되었습니다!`);
+    }
+
+    closeModal('creatorContinueModal');
+    renderCreatorListViewContent();
+    openCreatorReadModal(activeCreatorTitle, targetCreator.currentCh, targetCreator.author);
+}
         function updateByteCounterUI(textareaElem, statusId, btnId) {
             const bytes = getByteLength(textareaElem ? textareaElem.value : '');
             const statusEl = document.getElementById(statusId);
