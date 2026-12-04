@@ -3672,7 +3672,20 @@ function renderCreatorListViewContent() {
         }
 
         if (isListMode) {
-            const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연재중`;
+const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연재중`;
+            let listCountdownHtml = '';
+            if (item.isCompleted && item.completedAt) {
+                const remain = Math.max(0, (item.completedAt + THREE_DAYS_MS) - now);
+                const d = Math.floor(remain / (1000 * 60 * 60 * 24));
+                const h = Math.floor((remain % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((remain % (1000 * 60 * 60)) / (1000 * 60));
+                listCountdownHtml = `
+                    <div style="font-size: 0.72rem; color: var(--warning-orange); font-weight: 700; margin-top: 2px;">
+                        ⏳ ${d}일 ${h}시간 ${m}분 뒤 블루 아카이브로 이동됩니다
+                    </div>
+                `;
+            }
+
             html += `
                 <div class="creator-list-row-v2" onclick="openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">
                     <div class="creator-list-left">
@@ -3691,6 +3704,7 @@ function renderCreatorListViewContent() {
                             <span>·</span>
                             <span>작가: ${item.author}</span>
                         </div>
+                        ${listCountdownHtml}
                     </div>
                     <span class="board-col-action"><button class="board-mini-btn">작품 보기</button></span>
                 </div>
