@@ -2163,10 +2163,10 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
     updateRelayHubBadges();
     if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
 }
-        async function fetchCreatorList() {
+async function fetchCreatorList() {
     try {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2000);
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
         const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
             ? BACKEND_URL
             : 'https://deep-blue-server.onrender.com';
@@ -2175,17 +2175,34 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
         clearTimeout(timeoutId);
         const result = await response.json();
         if (result.success && Array.isArray(result.data)) {
-            creatorMockList = result.data.map(item => ({
-                id: item.creatorId || item._id || item.id,
-                title: item.title,
-                format: item.format || '장편',
-                nation: item.nation || 'KR',
-                currentCh: item.currentCh || 1,
-                author: item.author || 'wnalsdud88',
-                desc: item.desc || '',
-                reportCount: Number(item.reportCount || 0),
-                isBlind: Boolean(item.isBlind)
-            }));
+            creatorMockList = result.data.map(item => {
+                const rawChapters = Array.isArray(item.chapters) && item.chapters.length > 0
+                    ? item.chapters
+                    : [{
+                        ch: 1,
+                        title: item.subtitle || '제 1화',
+                        author: item.author || 'wnalsdud88',
+                        content: item.desc || ''
+                    }];
+
+                return {
+                    id: item.creatorId || item._id || item.id,
+                    title: item.title,
+                    subtitle: item.subtitle || '제 1화',
+                    format: item.format || '소설',
+                    genre: item.genre || '판타지',
+                    length: item.length || '장편 (10+ Chs)',
+                    nation: item.nation || 'KR',
+                    currentCh: Number(item.currentCh) || 1,
+                    author: item.author || 'wnalsdud88',
+                    desc: item.desc || '',
+                    isCompleted: Boolean(item.isCompleted),
+                    completedAt: item.completedAt ? new Date(item.completedAt).getTime() : null,
+                    reportCount: Number(item.reportCount || 0),
+                    isBlind: Boolean(item.isBlind),
+                    chapters: rawChapters
+                };
+            });
         }
     } catch (error) {
         const savedLocalCreators = JSON.parse(localStorage.getItem('saved_creator_list')) || [];
@@ -2198,66 +2215,107 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
     if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
 }
         async function createNewCreatorCard() {
-            const title = document.getElementById('inputCreatorTitle').value.trim() || "무제 작품";
-            const subtitle = document.getElementById('inputCreatorSubtitle').value.trim() || "제 1화";
-            const content = document.getElementById('creatorContent').value;
-            if (getByteLength(content) < MIN_BYTES) {
-                alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
-                return;
-            }
-            const format = document.getElementById('selectCreatorFormat').value;
-            const lengthType = document.getElementById('selectCreatorLength').value;
-            const nationCode = getNationCode('userLangSelect');
+    const titleInput = document.getElementById('inputCreatorTitle');
+    const subtitleInput = document.getElementById('inputCreatorSubtitle');
+    const contentInput = document.getElementById('creatorContent');
+    const formatSelect = document.getElementById('selectCreatorFormat');
+    const genreSelect = document.getElementById('selectCreatorGenre');
+    const lengthSelect = document.getElementById('selectCreatorLength');
 
-            const newId = 'c_' + Date.now();
-            const newCreatorObj = {
-                id: newId,
+    const title = titleInput ? titleInput.value.trim() : '';
+    const subtitle = (subtitleInput ? subtitleInput.value.trim() : '') || '제 1화';
+    const content = contentInput ? contentInput.value : '';
+
+    if (!title) {
+        alert("작품 제목을 입력해주세요.");
+        return;
+    }
+    if (getByteLength(content) < MIN_BYTES) {
+        alert(`본문은 최소 ${MIN_BYTES.toLocaleString()} Bytes 이상 작성해주세요.`);
+        return;
+    }
+
+    const format = formatSelect ? formatSelect.value : '소설';
+    const genre = genreSelect ? genreSelect.value : '판타지';
+    const lengthType = lengthSelect ? lengthSelect.value : '장편 (10+ Chs)';
+    const nationCode = getNationCode('userLangSelect');
+    const authorName = currentUserId || 'wnalsdud88';
+
+    const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+        ? BACKEND_URL
+        : 'https://deep-blue-server.onrender.com';
+
+    let savedDoc = null;
+    let serverMessage = '';
+
+    try {
+        const res = await fetch(`${baseUrl}/api/creator/create`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
                 title,
-                format: `${format} / ${lengthType}`,
-                nation: nationCode,
-                currentCh: 1,
-                author: currentUserId,
+                subtitle,
                 desc: content,
-                isBlind: false,
-                chapters: [
-                    { ch: 1, title: subtitle, author: currentUserId, content: content }
-                ]
-            };
-
-            try {
-                const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
-                    ? BACKEND_URL
-                    : 'https://deep-blue-server.onrender.com';
-                await fetch(`${baseUrl}/api/creator/create`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ title, desc: content, nation: nationCode })
-                });
-            } catch (error) {
-                console.warn("로컬 모드로 오리지널 시리즈를 등록합니다.");
-            }
-
-            creatorMockList.unshift(newCreatorObj);
-            
-            // 💡 로컬스토리지에 즉시 영구 저장
-            localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
-
-            creatorStudioHistory.unshift({ id: newId, title, type: 'creator', status: '연재중', share: '95%' });
-            renderStudioHistoryList();
-            
-            // 💡 허브 배지 숫자 즉시 동기화!
-            updateCreatorHubBadges();
-
-            closeModal('createCreatorModal');
-            document.getElementById('inputCreatorTitle').value = '';
-            document.getElementById('inputCreatorSubtitle').value = '';
-            document.getElementById('creatorContent').value = '';
-            handleByteCheckFree(document.getElementById('creatorContent'), 'creator-byte-count', 'btn-submit-creator');
-            
-            alert(`🎉 '${title}' 오리지널 시리즈가 연재 등록되었습니다!`);
-            renderCreatorListViewContent();
+                content,
+                nation: nationCode,
+                format,
+                genre,
+                length: lengthType,
+                author: authorName
+            })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+            alert(result.message || `오리지널 시리즈 등록에 실패했습니다. (${res.status})`);
+            return;
         }
+        savedDoc = result.data || null;
+        serverMessage = result.message || '';
+    } catch (error) {
+        console.error("오리지널 시리즈 서버 등록 오류:", error);
+        alert("❌ 서버 통신 오류로 연재 등록에 실패했습니다. 잠시 후 다시 시도해주세요.");
+        return;
+    }
 
+    const newId = savedDoc?.creatorId || savedDoc?._id || ('c_' + Date.now());
+    const newCreatorObj = {
+        id: newId,
+        title,
+        subtitle,
+        format: `${format} / ${lengthType}`,
+        genre,
+        length: lengthType,
+        nation: nationCode,
+        currentCh: 1,
+        author: authorName,
+        desc: content,
+        isCompleted: false,
+        completedAt: null,
+        isBlind: false,
+        reportCount: 0,
+        chapters: Array.isArray(savedDoc?.chapters) && savedDoc.chapters.length > 0
+            ? savedDoc.chapters
+            : [{ ch: 1, title: subtitle, author: authorName, content }]
+    };
+
+    creatorMockList.unshift(newCreatorObj);
+    localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
+
+    creatorStudioHistory.unshift({ id: newId, title, type: 'creator', status: '연재중', share: '95%' });
+    renderStudioHistoryList();
+    updateCreatorHubBadges();
+
+    closeModal('createCreatorModal');
+    if (titleInput) titleInput.value = '';
+    if (subtitleInput) subtitleInput.value = '';
+    if (contentInput) {
+        contentInput.value = '';
+        handleByteCheckFree(contentInput, 'creator-byte-count', 'btn-submit-creator');
+    }
+
+    alert(serverMessage || `🎉 '${title}' 오리지널 시리즈가 연재 등록되었습니다!`);
+    showCreatorListView();
+}
         // 📖 실제 데이터 기반 '이전까지 스토리 보기' 동적 렌더링
         
         // 📥 페이지 로드 시 localStorage에서 임시저장 원고 복원
