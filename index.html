@@ -600,6 +600,23 @@ div[id$="-card-container"] p {
     color: var(--text-sub);
 }
 
+.archive-list-row-v2 {
+    background: rgba(13, 33, 66, 0.88);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.archive-list-row-v2:hover {
+    border-color: var(--primary-cyan);
+    background: rgba(56, 189, 248, 0.12);
+}
+
     /* 💡 허브와 목록 뷰가 절대 겹치지 않도록 강제 제어 */
 #relayHubView, #creatorHubView, #archiveHubView {
     display: flex;
@@ -2559,50 +2576,74 @@ async function fetchCreatorList() {
     }
 }
         
-        async function fetchArchiveListFromServer() {
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 3000);
-                const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
-                    ? BACKEND_URL
-                    : 'https://deep-blue-server.onrender.com';
-                const res = await fetch(`${baseUrl}/api/archive/list`, { signal: controller.signal });
-                clearTimeout(timeoutId);
-                const result = await res.json().catch(() => ({}));
-                if (res.ok && result.success && Array.isArray(result.data)) {
-                    const serverBooks = result.data.map(b => ({
-                        id: b.archiveId || String(b._id),
-                        title: b.title,
-                        type: b.type || 'relay',
-                        format: b.format || '소설',
-                        genre: b.genre || '공상 과학',
-                        flag: b.flag || (b.nation === 'US' ? '🇺🇸' : '🇰🇷'),
-                        nation: b.nation || 'KR',
-                        totalCh: Number(b.totalCh) || (Array.isArray(b.chapters) ? b.chapters.length : 1),
-                        isLong: (Number(b.totalCh) || 0) >= 11,
-                        views: 0,
-                        ratingSum: 0,
-                        ratingCount: 0,
-                        timestamp: b.createdAt ? new Date(b.createdAt).getTime() : Date.now(),
-                        desc: b.desc || '',
-                        creatorName: b.creatorName || 'Pioneer',
-                        chapters: Array.isArray(b.chapters) ? b.chapters : [],
-                        reviews: []
-                    }));
-                    const existingIds = new Set(archiveDataList.map(a => a.id));
-                    serverBooks.forEach(sb => {
-                        if (!existingIds.has(sb.id)) {
-                            archiveDataList.unshift(sb);
-                            existingIds.add(sb.id);
-                        }
-                    });
-                    renderArchiveList();
+async function fetchArchiveListFromServer() {
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+            ? BACKEND_URL
+            : 'https://deep-blue-server.onrender.com';
+        const res = await fetch(`${baseUrl}/api/archive/list`, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success && Array.isArray(result.data)) {
+            const serverBooks = result.data.map(b => {
+                const chLen = Number(b.totalCh) || (Array.isArray(b.chapters) ? b.chapters.length : 1);
+                return {
+                    id: b.archiveId || String(b._id),
+                    title: b.title,
+                    type: b.type || 'relay',
+                    format: b.format || '소설',
+                    genre: b.genre || '공상 과학',
+                    length: b.length || (chLen >= 11 ? '장편 (10+ Chs)' : '단편 (5-10 Chs)'),
+                    flag: b.flag || (b.nation === 'US' ? '🇺🇸' : '🇰🇷'),
+                    nation: b.nation || 'KR',
+                    totalCh: chLen,
+                    isLong: Boolean(b.isLong) || chLen >= 11,
+                    views: 0,
+                    ratingSum: 0,
+                    ratingCount: 0,
+                    timestamp: b.createdAt ? new Date(b.createdAt).getTime() : Date.now(),
+                    desc: b.desc || '',
+                    creatorName: b.creatorName || 'Pioneer',
+                    chapters: Array.isArray(b.chapters) ? b.chapters : [],
+                    reviews: []
+                };
+            });
+            const existingIds = new Set(archiveDataList.map(a => a.id));
+            serverBooks.forEach(sb => {
+                if (!existingIds.has(sb.id)) {
+                    archiveDataList.unshift(sb);
+                    existingIds.add(sb.id);
                 }
-            } catch (err) {
-                console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
-            }
+            });
+            renderArchiveList();
         }
+    } catch (err) {
+        console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
+    }
+}
+function parseArchiveMeta(item) {
+    const rawFormat = String(item.format || '소설');
+    const rawLength = String(item.length || '');
+    const totalCh = Number(item.totalCh) || (Array.isArray(item.chapters) ? item.chapters.length : 0);
+    const combined = `${rawFormat} ${rawLength}`;
 
+    let formatLabel = rawFormat.includes('/') ? rawFormat.split('/')[0].trim() : rawFormat.trim();
+    if (!formatLabel) formatLabel = '소설';
+
+    let lengthLabel = '단편';
+    if (combined.includes('장편') || combined.includes('10+') || Boolean(item.isLong) || totalCh >= 11) {
+        lengthLabel = '장편';
+    } else if (combined.includes('단편')) {
+        lengthLabel = '단편';
+    }
+
+    const genreLabel = String(item.genre || '공상 과학').trim() || '공상 과학';
+
+    return { formatLabel, lengthLabel, genreLabel };
+}
+        
         // ==========================================
         // 기본 생명주기 및 UI 제어 함수군
         // ==========================================
@@ -3604,44 +3645,58 @@ function renderCreatorListViewContent() {
     const selectedNation = document.getElementById('creatorCountrySelect') ? document.getElementById('creatorCountrySelect').value : 'ALL';
     const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
     const now = Date.now();
-    let listChanged = false;
+    let movedToArchiveAny = false;
 
     // 완결 후 3일(72시간)이 지난 작품은 자동으로 블루 아카이브로 이관
     creatorMockList = creatorMockList.filter(item => {
         if (item.isCompleted && item.completedAt) {
             if (now - item.completedAt >= THREE_DAYS_MS) {
                 const totalChCount = item.chapters ? item.chapters.length : item.currentCh;
-                archiveDataList.unshift({
-                    id: 'arc_' + item.id,
-                    title: item.title,
-                    type: 'creator',
-                    format: item.format || '소설',
-                    genre: item.genre || '오리지널 완결작',
-                    flag: item.nation || '🇰🇷',
-                    nation: item.nation || 'KR',
-                    totalCh: totalChCount,
-                    isLong: totalChCount >= 11,
-                    views: 0,
-                    ratingSum: 0,
-                    ratingCount: 0,
-                    timestamp: now,
-                    desc: item.desc,
-                    creatorName: item.author,
-                    chapters: item.chapters || [{ ch: 1, title: '제 1화', author: item.author, content: item.desc, comments: [] }],
-                    reviews: []
-                });
+                const { formatLabel, lengthLabel, genreLabel } = parseCreatorMeta(item);
+                const archiveId = 'arc_' + item.id;
+                if (!archiveDataList.some(a => a.id === archiveId)) {
+                    archiveDataList.unshift({
+                        id: archiveId,
+                        title: item.title,
+                        type: 'creator',
+                        format: formatLabel,
+                        genre: genreLabel,
+                        length: item.length || (totalChCount >= 11 ? '장편 (10+ Chs)' : '단편 (5-10 Chs)'),
+                        flag: item.nation || '🇰🇷',
+                        nation: item.nation || 'KR',
+                        totalCh: totalChCount,
+                        isLong: totalChCount >= 11 || lengthLabel === '장편',
+                        views: 0,
+                        ratingSum: 0,
+                        ratingCount: 0,
+                        timestamp: now,
+                        desc: item.desc,
+                        creatorName: item.author,
+                        chapters: item.chapters || [{ ch: 1, title: '제 1화', author: item.author, content: item.desc, comments: [] }],
+                        reviews: []
+                    });
+                }
                 listChanged = true;
+                movedToArchiveAny = true;
                 return false;
             }
         }
         return true;
     });
 
-    if (listChanged) {
-        localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
-        updateCreatorHubBadges();
+    if (movedToArchiveAny) {
+        const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+            ? BACKEND_URL
+            : 'https://deep-blue-server.onrender.com';
+        fetch(`${baseUrl}/api/creator/archive-sync`, { method: 'POST' })
+            .then(r => r.json())
+            .then(res => {
+                if (res && res.success) {
+                    console.log('☁️ Atlas 아카이브 DB 이관 완료:', res);
+                }
+            })
+            .catch(err => console.warn('⚠️ 아카이브 DB 이관 요청 실패:', err));
     }
-
     let filteredList = creatorMockList.filter(item => {
         if (item.isBlind) return false;
         if (selectedNation !== 'ALL' && item.nation !== selectedNation) return false;
@@ -3751,46 +3806,72 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
             `;
         }
 
-        function renderArchiveList() {
-            const container = document.getElementById('archive-card-container');
-            const selectedNation = document.getElementById('archiveCountrySelect') ? document.getElementById('archiveCountrySelect').value : 'all';
+function renderArchiveList() {
+    const container = document.getElementById('archive-card-container');
+    if (!container) return;
+    const selectedNation = document.getElementById('archiveCountrySelect') ? document.getElementById('archiveCountrySelect').value : 'all';
 
-            let filteredList = archiveDataList.filter(item => {
-                if (selectedNation !== 'all' && item.nation !== selectedNation) return false;
-                return true;
-            });
+    let filteredList = archiveDataList.filter(item => {
+        if (selectedNation !== 'all' && item.nation !== selectedNation) return false;
+        return true;
+    });
 
-            if (filteredList.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 완결작이 없습니다.</p>`;
-                return;
-            }
+    if (filteredList.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 완결작이 없습니다.</p>`;
+        return;
+    }
 
-            let html = '';
-            const isListMode = container.classList.contains('board-list-container');
+    let html = '';
+    const isListMode = container.classList.contains('board-list-container');
 
-            filteredList.forEach(item => {
-                if (isListMode) {
-                    html += `
-                        <div class="board-list-row" onclick="buyAndReadArchive('${item.id}', '${item.title}', 0.5)">
-                            <span class="board-col-num">${item.flag || '📚'}</span>
-                            <span class="board-col-title">${item.title}</span>
-                            <span class="board-col-meta">총 ${item.totalCh}화</span>
-                            <span class="board-col-action"><button class="board-mini-btn">도서 읽기</button></span>
+    filteredList.forEach(item => {
+        const { formatLabel, lengthLabel, genreLabel } = parseArchiveMeta(item);
+        const safeTitle = String(item.title || '').replace(/'/g, "\\'");
+
+        if (isListMode) {
+            html += `
+                <div class="archive-list-row-v2" onclick="buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">
+                    <div class="creator-list-left">
+                        <div class="creator-list-line1">
+                            <span class="relay-list-nation">${item.nation || 'KR'}</span>
+                            <span class="relay-list-title">${item.title}</span>
                         </div>
-                    `;
-                } else {
-                    html += `
-                        <div class="archive-book-shelf-card" onclick="buyAndReadArchive('${item.id}', '${item.title}', 0.5)">
-                            <div class="tag-group"><span class="tag tag-archive">📚 도서관 소장품</span><span class="tag tag-meta">총 ${item.totalCh}화</span></div>
-                            <div class="title-with-flag"><span class="flag-badge">${item.flag}</span><h3>${item.title}</h3></div>
-                            <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${item.id}', '${item.title}', 0.5)">📖 도서 읽기 (0.5 PI)</button>
+                        <div class="creator-list-line2">
+                            <span style="color: var(--primary-cyan); font-weight: 700;">${lengthLabel}</span>
+                            <span>·</span>
+                            <span>${formatLabel}</span>
+                            <span>·</span>
+                            <span style="color: var(--warning-orange); font-weight: 700;">${genreLabel}</span>
+                            <span>·</span>
+                            <span>총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
                         </div>
-                    `;
-                }
-            });
-            container.innerHTML = html;
+                    </div>
+                    <span class="board-col-action"><button type="button" class="board-mini-btn">도서 읽기</button></span>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="archive-book-shelf-card" onclick="buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">
+                    <div class="tag-group" style="justify-content: space-between; align-items: center;">
+                        <div>
+                            <span class="tag tag-archive">📚 도서관 소장품</span>
+                            <span class="tag tag-meta">총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
+                        </div>
+                        <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                            <span class="tag tag-relay">${lengthLabel}</span>
+                            <span class="tag tag-meta">${formatLabel}</span>
+                            <span class="tag tag-vote">${genreLabel}</span>
+                        </div>
+                    </div>
+                    <div class="title-with-flag"><span class="flag-badge">${item.flag || '🇰🇷'}</span><h3>${item.title}</h3></div>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
+                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">📖 도서 읽기 (0.5 PI)</button>
+                </div>
+            `;
         }
+    });
+    container.innerHTML = html;
+}
 
         function buyAndReadArchive(id, title, price) {
             const item = archiveDataList.find(a => a.id === id) || archiveDataList[0];
