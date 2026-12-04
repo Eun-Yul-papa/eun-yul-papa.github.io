@@ -561,6 +561,45 @@ div[id$="-card-container"] p {
     opacity: 0.95;
 }
 
+/* 오리지널 시리즈 2줄 리스트뷰 스타일 */
+.creator-list-row-v2 {
+    background: rgba(13, 33, 66, 0.88);
+    border: 1px solid var(--border-glow);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.creator-list-row-v2:hover {
+    border-color: var(--primary-cyan);
+    background: rgba(56, 189, 248, 0.12);
+}
+.creator-list-left {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.creator-list-line1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+.creator-list-line2 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--text-sub);
+}
+
     /* 💡 허브와 목록 뷰가 절대 겹치지 않도록 강제 제어 */
 #relayHubView, #creatorHubView, #archiveHubView {
     display: flex;
@@ -694,7 +733,7 @@ div[id$="-card-container"] p {
                         <div style="font-size: 1.15rem; font-weight: 800; color: var(--success-green); margin-bottom: 6px;">오리지널 시리즈</div>
                         <div style="font-size: 0.92rem; color: var(--text-bright); font-weight: 600; margin-bottom: 10px; line-height: 1.5;">📌 한 사람의 작가가 한 스토리의 주인공이 되어<br>끝까지 끌고 가는 나만의 연재 공간</div>
                     </div>
-                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-cyan); text-align: right;">오리지널 시리즈 허브 입장 ➔</div>
+                    <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary-cyan); text-align: right;"> 허브 입장 ➔</div>
                 </div>
 
                 <div class="landing-action-card" onclick="switchTab('archive')">
@@ -777,7 +816,7 @@ div[id$="-card-container"] p {
             </div>
         </div>
 
-        <!-- 오리지널 시리즈 허브 & 목록 섹션 -->
+        <!--  허브 & 목록 섹션 -->
         <div id="creator-section" style="display: none;">
             <div id="creatorHubView" class="hub-container">
                 <div class="hub-guide-card">
@@ -1262,6 +1301,7 @@ div[id$="-card-container"] p {
                     <option value="공상 과학" selected>공상 과학 (Sci-Fi)</option>
                     <option value="판타지">판타지 (Fantasy)</option>
                     <option value="로맨스">로맨스 (Romance)</option>
+                    <option value="드라마">드라마 (Drama)</option>
                 </select>
             </div>
             <div class="form-group">
@@ -1317,6 +1357,7 @@ div[id$="-card-container"] p {
                     <option value="공상 과학">공상 과학 (Sci-Fi)</option>
                     <option value="판타지" selected>판타지 (Fantasy)</option>
                     <option value="로맨스">로맨스 (Romance)</option>
+                    <option value="드라마">드라마 (Drama)</option>
                 </select>
             </div>
             <div class="form-group">
@@ -3535,105 +3576,150 @@ function renderRelayListContent() {
 
     container.innerHTML = html;
 }
-        function renderCreatorListViewContent() {
-            const container = document.getElementById('creator-card-container');
-            const selectedNation = document.getElementById('creatorCountrySelect') ? document.getElementById('creatorCountrySelect').value : 'ALL';
-            const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-            const now = Date.now();
-            let listChanged = false;
+function parseCreatorMeta(item) {
+    const rawFormat = String(item.format || '소설');
+    const rawLength = String(item.length || '');
+    const combined = `${rawFormat} ${rawLength}`;
 
-            // 💡 1. 완결 후 3일(72시간)이 지난 작품은 자동으로 블루 아카이브로 이관!
-            creatorMockList = creatorMockList.filter(item => {
-                if (item.isCompleted && item.completedAt) {
-                    if (now - item.completedAt >= THREE_DAYS_MS) {
-                        const totalChCount = item.chapters ? item.chapters.length : item.currentCh;
-                        archiveDataList.unshift({
-                            id: 'arc_' + item.id,
-                            title: item.title,
-                            type: 'creator',
-                            format: item.format || '소설',
-                            genre: '오리지널 완결작',
-                            flag: item.nation || '🇰🇷',
-                            nation: item.nation || 'KR',
-                            totalCh: totalChCount,
-                            isLong: totalChCount >= 11,
-                            views: 0,
-                            ratingSum: 0,
-                            ratingCount: 0,
-                            timestamp: now,
-                            desc: item.desc,
-                            creatorName: item.author,
-                            chapters: item.chapters || [{ ch: 1, title: '제 1화', author: item.author, content: item.desc, comments: [] }],
-                            reviews: []
-                        });
-                        listChanged = true;
-                        return false; // 오리지널 목록에서는 제거
-                    }
-                }
-                return true;
-            });
+    // 글 종류 추출
+    let formatLabel = rawFormat.includes('/') ? rawFormat.split('/')[0].trim() : rawFormat.trim();
+    if (!formatLabel) formatLabel = '소설';
 
-            if (listChanged) {
-                localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
-                updateCreatorHubBadges();
+    // 장편 / 단편 추출
+    let lengthLabel = '장편';
+    if (combined.includes('단편')) {
+        lengthLabel = '단편';
+    } else if (combined.includes('장편') || combined.includes('10+')) {
+        lengthLabel = '장편';
+    }
+
+    // 하위 장르 추출
+    const genreLabel = String(item.genre || '판타지').trim() || '판타지';
+
+    return { formatLabel, lengthLabel, genreLabel };
+}
+
+function renderCreatorListViewContent() {
+    const container = document.getElementById('creator-card-container');
+    const selectedNation = document.getElementById('creatorCountrySelect') ? document.getElementById('creatorCountrySelect').value : 'ALL';
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+    const now = Date.now();
+    let listChanged = false;
+
+    // 완결 후 3일(72시간)이 지난 작품은 자동으로 블루 아카이브로 이관
+    creatorMockList = creatorMockList.filter(item => {
+        if (item.isCompleted && item.completedAt) {
+            if (now - item.completedAt >= THREE_DAYS_MS) {
+                const totalChCount = item.chapters ? item.chapters.length : item.currentCh;
+                archiveDataList.unshift({
+                    id: 'arc_' + item.id,
+                    title: item.title,
+                    type: 'creator',
+                    format: item.format || '소설',
+                    genre: item.genre || '오리지널 완결작',
+                    flag: item.nation || '🇰🇷',
+                    nation: item.nation || 'KR',
+                    totalCh: totalChCount,
+                    isLong: totalChCount >= 11,
+                    views: 0,
+                    ratingSum: 0,
+                    ratingCount: 0,
+                    timestamp: now,
+                    desc: item.desc,
+                    creatorName: item.author,
+                    chapters: item.chapters || [{ ch: 1, title: '제 1화', author: item.author, content: item.desc, comments: [] }],
+                    reviews: []
+                });
+                listChanged = true;
+                return false;
             }
+        }
+        return true;
+    });
 
-            let filteredList = creatorMockList.filter(item => {
-                if (item.isBlind) return false;
-                if (selectedNation !== 'ALL' && item.nation !== selectedNation) return false;
-                return true;
-            });
+    if (listChanged) {
+        localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
+        updateCreatorHubBadges();
+    }
 
-            if (filteredList.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 오리지널 시리즈가 없습니다.</p>`;
-                return;
-            }
+    let filteredList = creatorMockList.filter(item => {
+        if (item.isBlind) return false;
+        if (selectedNation !== 'ALL' && item.nation !== selectedNation) return false;
+        return true;
+    });
 
-            let html = '';
-            const isListMode = container.classList.contains('board-list-container');
+    if (filteredList.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 오리지널 시리즈가 없습니다.</p>`;
+        return;
+    }
 
-            filteredList.forEach(item => {
-                // 💡 완결 상태에 따른 뱃지 및 3일 카운트다운 계산
-                let statusBadgeHtml = `<span class="tag tag-creator">🟢 연재중</span>`;
-                let countdownHtml = '';
+    let html = '';
+    const isListMode = container.classList.contains('board-list-container');
 
-                if (item.isCompleted && item.completedAt) {
-                    statusBadgeHtml = `<span class="tag" style="background:rgba(251,191,36,0.2); color:var(--warning-orange); border:1px solid var(--warning-orange);">🏁 완결됨</span>`;
-                    const remain = (item.completedAt + THREE_DAYS_MS) - now;
-                    const d = Math.floor(remain / (1000 * 60 * 60 * 24));
-                    const h = Math.floor((remain % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                    const m = Math.floor((remain % (1000 * 60 * 60)) / (1000 * 60));
-                    countdownHtml = `<div style="font-size: 0.78rem; color: var(--warning-orange); font-weight: 700; margin-bottom: 10px;">⏳ ${d}일 ${h}시간 ${m}분 뒤 블루 아카이브로 이동됩니다</div>`;
-                }
+    filteredList.forEach(item => {
+        const { formatLabel, lengthLabel, genreLabel } = parseCreatorMeta(item);
 
-                if (isListMode) {
-                    html += `
-                        <div class="board-list-row" onclick="openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">
-                            <span class="board-col-num">${item.nation || 'KR'}</span>
-                            <span class="board-col-title">${item.isCompleted ? '[완결] ' : ''}${item.title}</span>
-                            <span class="board-col-meta">작가: ${item.author}</span>
-                            <span class="board-col-action"><button class="board-mini-btn">작품 보기</button></span>
-                        </div>
-                    `;
-                } else {
-                    html += `
-                        <div class="card" onclick="openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">
-                            <div class="tag-group">${statusBadgeHtml}</div>
-                            <div class="title-with-flag"><span class="flag-badge">${item.nation || 'KR'}</span><h3>${item.title}</h3></div>
-                            <div style="font-size: 0.82rem; color: var(--success-green); font-weight: 700; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center;">
-                                <span>작가 : ${item.author}</span>
-                                <button class="page-btn" style="padding:4px 10px; font-size:0.75rem; border-color:var(--success-green); color:var(--success-green);" onclick="event.stopPropagation(); toggleFollow('${item.author}')">+ 팔로우</button>
-                            </div>
-                            <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
-                            ${countdownHtml}
-                            <button class="btn btn-primary" onclick="event.stopPropagation(); openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">작품 보기</button>
-                        </div>
-                    `;
-                }
-            });
-            container.innerHTML = html;
+        let statusBadgeHtml = `<span class="tag tag-creator">🟢 연재중 (${item.currentCh || 1}화)</span>`;
+        let countdownHtml = '';
+
+        if (item.isCompleted && item.completedAt) {
+            statusBadgeHtml = `<span class="tag" style="background:rgba(251,191,36,0.2); color:var(--warning-orange); border:1px solid var(--warning-orange);">🏁 완결됨</span>`;
+            const remain = (item.completedAt + THREE_DAYS_MS) - now;
+            const d = Math.floor(remain / (1000 * 60 * 60 * 24));
+            const h = Math.floor((remain % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((remain % (1000 * 60 * 60)) / (1000 * 60));
+            countdownHtml = `<div style="font-size: 0.78rem; color: var(--warning-orange); font-weight: 700; margin-bottom: 10px;">⏳ ${d}일 ${h}시간 ${m}분 뒤 블루 아카이브로 이동됩니다</div>`;
         }
 
+        if (isListMode) {
+            const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연재중`;
+            html += `
+                <div class="creator-list-row-v2" onclick="openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">
+                    <div class="creator-list-left">
+                        <div class="creator-list-line1">
+                            <span class="relay-list-nation">${item.nation || 'KR'}</span>
+                            <span class="relay-list-title">${item.isCompleted ? '[완결] ' : ''}${item.title}</span>
+                        </div>
+                        <div class="creator-list-line2">
+                            <span style="color: var(--primary-cyan); font-weight: 700;">${lengthLabel}</span>
+                            <span>·</span>
+                            <span>${formatLabel}</span>
+                            <span>·</span>
+                            <span style="color: var(--warning-orange); font-weight: 700;">${genreLabel}</span>
+                            <span>·</span>
+                            <span style="color: var(--success-green); font-weight: 700;">${stateText}</span>
+                            <span>·</span>
+                            <span>작가: ${item.author}</span>
+                        </div>
+                    </div>
+                    <span class="board-col-action"><button class="board-mini-btn">작품 보기</button></span>
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="card" onclick="openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">
+                    <div class="tag-group" style="justify-content: space-between; align-items: center;">
+                        <div>${statusBadgeHtml}</div>
+                        <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+                            <span class="tag tag-relay">${lengthLabel}</span>
+                            <span class="tag tag-meta">${formatLabel}</span>
+                            <span class="tag tag-vote">${genreLabel}</span>
+                        </div>
+                    </div>
+                    <div class="title-with-flag"><span class="flag-badge">${item.nation || 'KR'}</span><h3>${item.title}</h3></div>
+                    <div style="font-size: 0.82rem; color: var(--success-green); font-weight: 700; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center;">
+                        <span>작가 : ${item.author}</span>
+                        <button class="page-btn" style="padding:4px 10px; font-size:0.75rem; border-color:var(--success-green); color:var(--success-green);" onclick="event.stopPropagation(); toggleFollow('${item.author}')">+ 팔로우</button>
+                    </div>
+                    <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
+                    ${countdownHtml}
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">작품 보기</button>
+                </div>
+            `;
+        }
+    });
+    container.innerHTML = html;
+}
         function renderArchiveHubHero() {
             const heroShowcase = document.getElementById('archiveHeroShowcase');
             if (!heroShowcase) return;
