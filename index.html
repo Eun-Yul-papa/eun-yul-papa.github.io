@@ -5586,39 +5586,104 @@ function requestChapterPaymentPi(metadata = {}) {
     });
 }
         
-        // 📖 오리지널 시리즈 회차 읽기 (DB 저장된 실제 본문 연동 완료)
-        async function readCreatorChapter(title, chNum) {
-            const targetCreator = creatorMockList.find(item => item.title === title);
-            const isMyWork = Boolean(targetCreator && targetCreator.author === currentUserId);
-            const isFreeChapter = Number(chNum) === 1 || isMyWork;
+       //구매 확인 헬퍼
+    function getPurchasedStorageKey(userId) {
+    return `dbs_purchased_episodes_${userId || 'guest'}`;
+}
 
-            if (!isFreeChapter) {
-                try {
-                    if (typeof piAccessToken === 'undefined' || !piAccessToken) {
-                        if (typeof authenticatePiWithPayments === 'function') {
-                            await authenticatePiWithPayments();
-                        }
-                    }
-                    await requestChapterPaymentPi({
-                        type: 'original_episode',
-                        purpose: 'original_episode',
-                        seriesId: targetCreator ? (targetCreator.id || '') : '',
-                        seriesTitle: title,
-                        title: title,
-                        author: targetCreator ? (targetCreator.author || '') : '',
-                        chapterNum: chNum,
-                        episodeNumber: chNum,
-                        userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
-                    });                    
-                } catch (err) {
-                    if (err && err.message === 'PAYMENT_CANCELLED') {
-                        alert("결제가 취소되었습니다.");
-                        return;
-                    }
-                    alert("0.1 PI 결제 중 문제가 발생했습니다. 다시 시도해 주세요.");
-                    return;
+function markEpisodePurchasedLocal({ seriesId, seriesTitle, episodeNumber, userId }) {
+    const key = getPurchasedStorageKey(userId);
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    const exists = list.some(item =>
+        Number(item.episodeNumber) === Number(episodeNumber) &&
+        ((seriesId && item.seriesId === seriesId) || item.seriesTitle === seriesTitle)
+    );
+    if (!exists) {
+        list.push({ seriesId: seriesId || '', seriesTitle: seriesTitle || '', episodeNumber: Number(episodeNumber) });
+        localStorage.setItem(key, JSON.stringify(list));
+    }
+}
+
+async function checkEpisodePurchased({ seriesId, seriesTitle, episodeNumber, userId }) {
+    const key = getPurchasedStorageKey(userId);
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    const localHit = list.some(item =>
+        Number(item.episodeNumber) === Number(episodeNumber) &&
+        ((seriesId && item.seriesId === seriesId) || item.seriesTitle === seriesTitle)
+    );
+    if (localHit) return true;
+
+    if (userId && typeof BACKEND_URL !== 'undefined' && BACKEND_URL) {
+        try {
+            const params = new URLSearchParams({
+                userId,
+                seriesId: seriesId || '',
+                seriesTitle: seriesTitle || '',
+                episodeNumber: String(episodeNumber)
+            });
+            const res = await fetch(`${BACKEND_URL}/api/episodes/purchased?${params.toString()}`);
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.purchased) {
+                    markEpisodePurchasedLocal({ seriesId, seriesTitle, episodeNumber, userId });
+                    return true;
                 }
             }
+        } catch (_) {
+            // 네트워크 조회 실패 시 로컬 기록 기준으로 진행
+        }
+    }
+    return false;
+}
+        
+        // 📖 오리지널 시리즈 회차 읽기 (DB 저장된 실제 본문 연동 완료)
+        async function readCreatorChapter(title, chNum) {
+    const targetCreator = creatorMockList.find(item => item.title === title);
+    const isMyWork = Boolean(targetCreator && targetCreator.author === currentUserId);
+    const isFreeChapter = Number(chNum) === 1 || isMyWork;
+
+    if (!isFreeChapter) {
+        const alreadyPurchased = await checkEpisodePurchased({
+            seriesId: targetCreator ? (targetCreator.id || '') : '',
+            seriesTitle: title,
+            episodeNumber: Number(chNum),
+            userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
+        });
+
+        if (!alreadyPurchased) {
+            try {
+                if (typeof piAccessToken === 'undefined' || !piAccessToken) {
+                    if (typeof authenticatePiWithPayments === 'function') {
+                        await authenticatePiWithPayments();
+                    }
+                }
+                await requestChapterPaymentPi({
+                    type: 'original_episode',
+                    purpose: 'original_episode',
+                    seriesId: targetCreator ? (targetCreator.id || '') : '',
+                    seriesTitle: title,
+                    title: title,
+                    author: targetCreator ? (targetCreator.author || '') : '',
+                    chapterNum: chNum,
+                    episodeNumber: chNum,
+                    userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
+                });
+                markEpisodePurchasedLocal({
+                    seriesId: targetCreator ? (targetCreator.id || '') : '',
+                    seriesTitle: title,
+                    episodeNumber: Number(chNum),
+                    userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
+                });
+            } catch (err) {
+                if (err && err.message === 'PAYMENT_CANCELLED') {
+                    alert("결제가 취소되었습니다.");
+                    return;
+                }
+                alert("0.1 PI 결제 중 문제가 발생했습니다. 다시 시도해 주세요.");
+                return;
+            }
+        }
+    }
 
             closeModal('creatorReadModal');
             const reportCreatorBtn = document.getElementById('btnReportCreatorSingle');
