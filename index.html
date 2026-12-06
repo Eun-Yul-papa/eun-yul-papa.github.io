@@ -5605,35 +5605,45 @@ function markEpisodePurchasedLocal({ seriesId, seriesTitle, episodeNumber, userI
 }
 
 async function checkEpisodePurchased({ seriesId, seriesTitle, episodeNumber, userId }) {
-    const key = getPurchasedStorageKey(userId);
-    const list = JSON.parse(localStorage.getItem(key) || '[]');
-    const localHit = list.some(item =>
-        Number(item.episodeNumber) === Number(episodeNumber) &&
-        ((seriesId && item.seriesId === seriesId) || item.seriesTitle === seriesTitle)
-    );
-    if (localHit) return true;
+    const cleanUserId = String(userId || '').trim();
+    const cleanEp = Number(episodeNumber);
 
-    if (userId && typeof BACKEND_URL !== 'undefined' && BACKEND_URL) {
+    if (cleanUserId && typeof BACKEND_URL !== 'undefined' && BACKEND_URL && Number.isFinite(cleanEp)) {
         try {
+            const baseUrl = String(BACKEND_URL).replace(/\/+$/, '');
             const params = new URLSearchParams({
-                userId,
+                userId: cleanUserId,
                 seriesId: seriesId || '',
                 seriesTitle: seriesTitle || '',
-                episodeNumber: String(episodeNumber)
+                episodeNumber: String(cleanEp)
             });
-            const res = await fetch(`${BACKEND_URL}/api/episodes/purchased?${params.toString()}`);
+            const res = await fetch(`${baseUrl}/api/episodes/purchased?${params.toString()}`, {
+                cache: 'no-store'
+            });
             if (res.ok) {
                 const data = await res.json();
                 if (data && data.purchased) {
-                    markEpisodePurchasedLocal({ seriesId, seriesTitle, episodeNumber, userId });
+                    markEpisodePurchasedLocal({
+                        seriesId,
+                        seriesTitle,
+                        episodeNumber: cleanEp,
+                        userId: cleanUserId
+                    });
                     return true;
                 }
+                return false;
             }
         } catch (_) {
-            // 네트워크 조회 실패 시 로컬 기록 기준으로 진행
+            // 서버 연결 실패 시에만 로컬 캐시로 폴백
         }
     }
-    return false;
+
+    const key = getPurchasedStorageKey(cleanUserId);
+    const list = JSON.parse(localStorage.getItem(key) || '[]');
+    return list.some(item =>
+        Number(item.episodeNumber) === cleanEp &&
+        ((seriesId && item.seriesId === seriesId) || item.seriesTitle === seriesTitle)
+    );
 }
         
         // 📖 오리지널 시리즈 회차 읽기 (DB 저장된 실제 본문 연동 완료)
