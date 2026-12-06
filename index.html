@@ -5498,76 +5498,84 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
         }
 
         
-        function requestChapterPaymentPi(metadata = {}) {
-            return new Promise((resolve, reject) => {
-                if (typeof window.Pi === 'undefined' || !window.Pi.createPayment) {
-                    reject(new Error('Pi 브라우저 또는 Pi SDK가 로드되지 않았습니다.'));
-                    return;
-                }
+function requestChapterPaymentPi(metadata = {}) {
+    return new Promise((resolve, reject) => {
+        console.log('▶ requestChapterPaymentPi 시작:', metadata);
 
-                const paymentData = {
-                    amount: 0.1,
-                    memo: metadata.memo || `회차 열람 (${metadata.relayId || metadata.title || ''} - ${metadata.chapterNum || ''}화)`,
-                    metadata: {
-                        ...metadata,
-                        amount: 0.1,
-                        requestedAt: new Date().toISOString()
-                    }
-                };
-
-                const paymentCallbacks = {
-                    onReadyForServerApproval: async function (paymentId) {
-                        try {
-                            const res = await fetch(`${BACKEND_URL}/api/pi/approve`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                    paymentId,
-                                    metadata: paymentData.metadata
-                                })
-                            });
-                            if (!res.ok) throw new Error('서버 결제 승인 실패');
-                        } catch (err) {
-                            console.error('❌ onReadyForServerApproval 오류:', err);
-                            reject(err);
-                        }
-                    },
-
-                    onReadyForServerCompletion: async function (paymentId, txid) {
-                        try {
-                            const res = await fetch(`${BACKEND_URL}/api/pi/complete`, {
-                                method: 'POST',
-                                headers: { 'Content-Type': 'application/json' },
-                                body: JSON.stringify({
-                                    paymentId,
-                                    txid,
-                                    metadata: paymentData.metadata
-                                })
-                            });
-                            if (!res.ok) throw new Error('서버 결제 완료 처리 실패');
-                            const data = await res.json();
-                            resolve({ paymentId, txid, data });
-                        } catch (err) {
-                            console.error('❌ onReadyForServerCompletion 오류:', err);
-                            reject(err);
-                        }
-                    },
-
-                    onCancel: function (paymentId) {
-                        console.warn('⚠️ 결제가 취소되었습니다:', paymentId);
-                        reject(new Error('PAYMENT_CANCELLED'));
-                    },
-
-                    onError: function (error, payment) {
-                        console.error('❌ Pi 결제 오류:', error, payment);
-                        reject(error || new Error('PAYMENT_ERROR'));
-                    }
-                };
-
-                window.Pi.createPayment(paymentData, paymentCallbacks);
-            });
+        if (typeof window.Pi === 'undefined' || !window.Pi.createPayment) {
+            console.error('❌ Pi 브라우저 또는 Pi SDK가 로드되지 않았습니다.');
+            reject(new Error('Pi 브라우저 또는 Pi SDK가 로드되지 않았습니다.'));
+            return;
         }
 
+        const paymentData = {
+            amount: 0.1,
+            memo: metadata.memo || `회차 열람 (${metadata.relayId || metadata.title || ''} - ${metadata.chapterNum || ''}화)`,
+            metadata: {
+                ...metadata,
+                amount: 0.1,
+                requestedAt: new Date().toISOString()
+            }
+        };
+
+        const paymentCallbacks = {
+            onReadyForServerApproval: async function (paymentId) {
+                console.log('▶ 서버 승인 요청(approve):', paymentId);
+                try {
+                    const res = await fetch(`${BACKEND_URL}/api/pi/approve`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            paymentId,
+                            metadata: paymentData.metadata
+                        })
+                    });
+                    if (!res.ok) throw new Error(`서버 결제 승인 실패 (status: ${res.status})`);
+                    console.log('✅ 서버 승인 완료:', paymentId);
+                } catch (err) {
+                    console.error('❌ onReadyForServerApproval 오류:', err);
+                    reject(err);
+                }
+            },
+
+            onReadyForServerCompletion: async function (paymentId, txid) {
+                console.log('▶ 서버 완료 요청(complete):', { paymentId, txid });
+                try {
+                    const res = await fetch(`${BACKEND_URL}/api/pi/complete`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            paymentId,
+                            txid,
+                            metadata: paymentData.metadata
+                        })
+                    });
+                    if (!res.ok) throw new Error(`서버 결제 완료 처리 실패 (status: ${res.status})`);
+                    const data = await res.json();
+                    console.log('✅ 서버 완료 처리 성공:', data);
+                    resolve({ paymentId, txid, data });
+                } catch (err) {
+                    console.error('❌ onReadyForServerCompletion 오류:', err);
+                    reject(err);
+                }
+            },
+
+            onCancel: function (paymentId) {
+                console.warn('⚠️ 결제가 취소되었습니다:', paymentId);
+                reject(new Error('PAYMENT_CANCELLED'));
+            },
+
+            onError: function (error, payment) {
+                console.error('❌ Pi 결제 오류:', error, payment);
+                reject(error || new Error('PAYMENT_ERROR'));
+            }
+        };
+
+        console.log('▶ window.Pi.createPayment 호출 직전:', paymentData);
+        window.Pi.createPayment(paymentData, paymentCallbacks);
+    });
+}
+        
         // 📖 오리지널 시리즈 회차 읽기 (DB 저장된 실제 본문 연동 완료)
         async function readCreatorChapter(title, chNum) {
             const targetCreator = creatorMockList.find(item => item.title === title);
@@ -5575,6 +5583,9 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
             const isFreeChapter = Number(chNum) === 1 || isMyWork;
 
             if (!isFreeChapter) {
+                if (typeof debugLog === 'function') {
+                    debugLog('[2화 결제 시작] seriesId=' + (targetCreator ? targetCreator.id : '') + ', ch=' + chNum);
+                }
                 try {
                     await requestChapterPaymentPi({
                         type: 'original_episode',
@@ -5587,6 +5598,9 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
                         episodeNumber: chNum,
                         userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
                     });
+                    if (typeof debugLog === 'function') {
+                        debugLog('[2화 결제 완료]');
+                    }
                 } catch (err) {
                     if (err && err.message === 'PAYMENT_CANCELLED') {
                         alert("결제가 취소되었습니다.");
