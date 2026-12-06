@@ -5264,6 +5264,7 @@ async function submitWriterContentWithPiPayment() {
         { amount, memo, metadata },
         {
             onReadyForServerApproval: async (paymentId) => {
+                console.log('➡️ approve 진입:', paymentId, 'URL:', `${BACKEND_URL}/api/pi/approve`);
                 const res = await fetch(`${BACKEND_URL}/api/payments/approve`, {
                     method: "POST",
                     headers: {
