@@ -643,20 +643,7 @@ div[id$="-card-container"] p {
     </style>
 </head>
 
-<body class="landing-mode">
-<!-- 임시 디버그용 -->
-<pre id="debug-log-box" style="font-size:11px; background:#111; color:#0f0; padding:8px; max-height:180px; overflow:auto;"></pre>
-<script>
-function debugLog(...args) {
-    console.log(...args);
-    const el = document.getElementById("debug-log-box");
-    if (el) {
-        const line = args.map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" ");
-        el.textContent += line + "\n";
-    }
-}
-</script>
-    
+<body class="landing-mode">  
 <div class="ios-fixed-landing-bg" id="iosFixedLandingBg" aria-hidden="true"></div>
     <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
     <div class="side-drawer" id="sideDrawer">
@@ -3509,7 +3496,7 @@ async function forceSettleRelayNow(relayId) {
                     item.winnerAuthor = winner.author;
                     syncCompletedRelayToArchive(item, now, THREE_DAYS_MS);
                 } else {
-                    const nextCh = currentTargetCh ? currentTargetCh + 1 : targetCh + 1;
+                    const nextCh = targetCh + 1;
                     item.phase = 'write';
                     item.currentCh = nextCh;
                     item.writeStartedAt = now;
@@ -3658,6 +3645,7 @@ function renderCreatorListViewContent() {
     const selectedNation = document.getElementById('creatorCountrySelect') ? document.getElementById('creatorCountrySelect').value : 'ALL';
     const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
     const now = Date.now();
+    let listChanged = false;
     let movedToArchiveAny = false;
 
     // 완결 후 3일(72시간)이 지난 작품은 자동으로 블루 아카이브로 이관
@@ -5589,10 +5577,14 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
             if (!isFreeChapter) {
                 try {
                     await requestChapterPaymentPi({
-                        type: 'creator_chapter_read',
-                        relayId: targetCreator ? (targetCreator.id || '') : '',
+                        type: 'original_episode',
+                        purpose: 'original_episode',
+                        seriesId: targetCreator ? (targetCreator.id || '') : '',
+                        seriesTitle: title,
                         title: title,
+                        author: targetCreator ? (targetCreator.author || '') : '',
                         chapterNum: chNum,
+                        episodeNumber: chNum,
                         userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
                     });
                 } catch (err) {
