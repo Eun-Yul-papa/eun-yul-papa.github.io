@@ -2702,12 +2702,31 @@ function parseArchiveMeta(item) {
     }
 }
 
+        async function ensurePiUidForClaim() {
+            let resolvedPiUid = currentPiUid || localStorage.getItem('deep_blue_pi_uid') || '';
+            if (!resolvedPiUid && window.Pi && typeof window.Pi.authenticate === 'function') {
+                try {
+                    const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
+                    if (auth?.accessToken) piAccessToken = auth.accessToken;
+                    if (auth?.user?.username) currentUserId = auth.user.username;
+                    if (auth?.user?.uid) {
+                        resolvedPiUid = String(auth.user.uid).trim();
+                        currentPiUid = resolvedPiUid;
+                        localStorage.setItem('deep_blue_pi_uid', resolvedPiUid);
+                    }
+                } catch (authErr) {
+                    console.warn("Pi UID 자동 조회 실패:", authErr);
+                }
+            }
+            return resolvedPiUid;
+        }
+
         async function initPiAuth() {
          try {
         const auth = await window.Pi.authenticate(['username', 'payments', 'wallet_address'], onIncompletePaymentFound);
         piAccessToken = auth.accessToken;
         currentUserId = auth.user.username;
-        currentPiUid = auth?.user?.uid || '';
+        currentPiUid = String(auth?.user?.uid || '').trim();
         if (currentPiUid) {
             localStorage.setItem('deep_blue_pi_uid', currentPiUid);
         }
@@ -3161,17 +3180,36 @@ async function clearAllAlarms() {
         const appliedFee = Number(data.networkFeePi ?? NETWORK_FEE_PI) || 0;
         const netReceived = (data.netClaimedAmount !== undefined && data.netClaimedAmount !== null)
             ? Number(data.netClaimedAmount)
-            : Math.max(0, Number((grossAmount - appliedFee).toFixed(2)));
+            : Math.max(0, Number((grossAmount - appliedFee).toFixed(4)));
 
-        creatorClaimablePi = 0.0;
-        syncRewardedEarningsState(0.0);
+        const nextClaimable = Math.max(0, Number(data.claimablePi ?? 0) || 0);
+        creatorClaimablePi = nextClaimable;
+        syncRewardedEarningsState(nextClaimable);
         const studioBalEl = document.getElementById('studioClaimableBalance');
-        if (studioBalEl) studioBalEl.innerText = '0.0 PI';
+        if (studioBalEl) studioBalEl.innerText = `${nextClaimable.toFixed(1)} PI`;
+
+        if (Array.isArray(data.history)) {
+            creatorStudioHistory = data.history.map(h => ({
+                id: h.relayId || h.paymentId || '',
+                title: h.relayTitle || (h.type === 'claim' ? '크리에이터 수익 출금 (Pi A2U)' : '릴레이 우승작'),
+                type: h.type === 'claim' ? 'claim' : 'relay',
+                status: h.type === 'claim'
+                    ? `출금 완료 (실수령 ${Number(h.netAmount ?? h.amount ?? 0).toFixed(4)} PI)`
+                    : `제 ${h.chapter || 0}화 우승`,
+                share: h.type === 'claim'
+                    ? `-${Number(h.grossAmount ?? h.amount ?? 0).toFixed(2)} PI`
+                    : `+${Number(h.amount || 0).toFixed(1)} PI`,
+                ch: Number(h.chapter) || 0,
+                txid: h.txid || ''
+            }));
+        }
 
         const txInfo = data.txid ? `\nTXID: ${data.txid}` : (data.paymentId ? `\nPayment ID: ${data.paymentId}` : '');
-        alert(`🎉 지갑으로 Pi 전송이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(2)} PI${txInfo}`);
+        alert(`🎉 지갑으로 Pi 전송이 완료되었습니다!\n총 정산액: ${grossAmount.toFixed(2)} PI\n전송 수수료: -${appliedFee.toFixed(2)} PI\n실수령액: ${netReceived.toFixed(4)} PI${txInfo}`);
         updateWalletDisplay();
-        renderStudioHistoryList();
+        if (typeof renderStudioHistoryList === 'function') {
+            renderStudioHistoryList();
+        }
     } catch (error) {
         console.error("❌ 서버 출금 처리 실패:", error);
         alert("❌ 서버 통신 오류로 출금에 실패했습니다. 잠시 후 다시 시도해주세요.");
@@ -4615,8 +4653,9 @@ function renderAdminContentList() {
                 memo: `Deep Blue Sea - ${targetRelay.title} 제 ${targetCh}화 참가 슬롯 (1.0 PI)`,
                 metadata: { relayId, chapter: targetCh, type: 'relay_slot_reserve' },
                 onPaymentSuccess: async (_, paymentInfo) => {
+                    let serverRelayData = null;
                     try {
-                        await fetch(`${BACKEND_URL}/api/relay/join`, {
+                        const joinRes = await fetch(`${BACKEND_URL}/api/relay/join`, {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({
@@ -4626,6 +4665,10 @@ function renderAdminContentList() {
                                 paymentId: paymentInfo?.paymentId || ''
                             })
                         });
+                        const joinJson = await joinRes.json().catch(() => ({}));
+                        if (joinRes.ok && joinJson?.success && joinJson?.data) {
+                            serverRelayData = joinJson.data;
+                        }
                     } catch (err) {
                         console.warn('슬롯 선점 서버 동기화 보류:', err);
                     }
@@ -4636,14 +4679,22 @@ function renderAdminContentList() {
                         targetRelay.slots.push({ ch: targetCh, author: currentUserId, status: 'reserved' });
                     }
 
+                    if (serverRelayData) {
+                        if (Array.isArray(serverRelayData.slots)) targetRelay.slots = serverRelayData.slots;
+                        if (serverRelayData.phase) targetRelay.phase = serverRelayData.phase;
+                        if (serverRelayData.progress) targetRelay.progress = serverRelayData.progress;
+                        if (serverRelayData.deadlineAt) targetRelay.deadlineAt = serverRelayData.deadlineAt;
+                    }
                     const updatedCount = Math.max(
                         activeCandidates.length,
-                        targetRelay.slots.filter(s => Number(s.ch) === targetCh).length
+                        (targetRelay.slots || []).filter(s => Number(s.ch) === targetCh).length
                     );
-                    targetRelay.progress = `${updatedCount}/${maxSlots} 참여중`;
-                    if (updatedCount >= maxSlots) {
+                    if (!serverRelayData?.progress) {
+                        targetRelay.progress = `${updatedCount}/${maxSlots} 참여중`;
+                    }
+                    if (updatedCount >= maxSlots || serverRelayData?.phase === 'vote') {
                         targetRelay.phase = 'vote';
-                        targetRelay.voteStartedAt = Date.now();
+                        targetRelay.voteStartedAt = targetRelay.voteStartedAt || Date.now();
                     }
 
                     userSpentPi += 1.0;
@@ -5523,6 +5574,7 @@ function requestChapterPaymentPi(metadata = {}) {
             memo: metadata.memo || `회차 열람 (${metadata.relayId || metadata.title || ''} - ${metadata.chapterNum || ''}화)`,
             metadata: {
                 ...metadata,
+                readerUid: metadata.readerUid || currentPiUid || localStorage.getItem('deep_blue_pi_uid') || '',
                 amount: 0.1,
                 requestedAt: new Date().toISOString()
             }
