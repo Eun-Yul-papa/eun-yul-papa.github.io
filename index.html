@@ -2223,6 +2223,31 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
                     chapters: normalizedChapters
                 };
             });
+
+            // 서버 slots에 저장된 내 미제출 임시저장 원고를 relayDrafts와 동기화
+            if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
+                relayMockList.forEach(relay => {
+                    (relay.slots || []).forEach(slot => {
+                        if (slot.author === currentUserId && slot.status !== 'submitted' && (slot.draftSubtitle || slot.draftContent)) {
+                            const targetCh = Number(slot.ch) || getRelayActiveChapter(relay);
+                            const existsLocal = relayDrafts.some(
+                                d => d.relayId === relay.id && Number(d.ch || targetCh) === targetCh && (d.author || currentUserId) === currentUserId
+                            );
+                            if (!existsLocal) {
+                                relayDrafts.unshift({
+                                    relayId: relay.id,
+                                    ch: targetCh,
+                                    author: currentUserId,
+                                    subtitle: slot.draftSubtitle || '무제 소제목',
+                                    content: slot.draftContent || '',
+                                    time: slot.updatedAt ? new Date(slot.updatedAt).toLocaleString() : new Date().toLocaleString()
+                                });
+                            }
+                        }
+                    });
+                });
+                localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+            }
         }
     } catch (error) {
         let savedLocalList = JSON.parse(localStorage.getItem('saved_relay_list'));
@@ -3002,8 +3027,12 @@ async function clearAllAlarms() {
                 }
             });
 
+            const myDraftEntries = (relayDrafts || [])
+                .map((draft, idx) => ({ draft, idx }))
+                .filter(({ draft }) => !draft.author || draft.author === currentUserId);
+
             let html = '';
-            if (mergedHistory.length === 0 && relayDrafts.length === 0) {
+            if (mergedHistory.length === 0 && myDraftEntries.length === 0) {
                 html = `<div class="modal-sub-item"><span>• 아직 참여한 릴레이나 연재 중인 오리지널 작품이 없습니다.</span></div>`;
             } else {
                 mergedHistory.forEach(item => {
@@ -3017,12 +3046,13 @@ async function clearAllAlarms() {
             }
 
             // 임시저장된 원고 목록 아코디언 하단에 추가
-            if (relayDrafts.length > 0) {
-                html += `<div style="font-size: 0.8rem; font-weight: 700; color: var(--warning-orange); margin: 10px 0 4px 0;">📝 임시저장된 이어쓰기 원고 (${relayDrafts.length}건)</div>`;
-                relayDrafts.forEach((draft, idx) => {
+            if (myDraftEntries.length > 0) {
+                html += `<div style="font-size: 0.8rem; font-weight: 700; color: var(--warning-orange); margin: 10px 0 4px 0;">📝 임시저장된 이어쓰기 원고 (${myDraftEntries.length}건)</div>`;
+                myDraftEntries.forEach(({ draft, idx }) => {
+                    const chBadge = draft.ch ? `제 ${draft.ch}화 · ` : '';
                     html += `
                         <div class="modal-sub-item" onclick="loadDraftToWriter(${idx})" style="background: rgba(251,191,36,0.08); border-radius: 6px; margin-bottom: 4px;">
-                            <span>📝 [임시저장] ${draft.subtitle} (${draft.time})</span>
+                            <span>📝 [임시저장] ${chBadge}${draft.subtitle} (${draft.time})</span>
                             <span style="color:var(--primary-cyan); font-size:0.75rem;">불러오기 ➔</span>
                         </div>
                     `;
@@ -4730,11 +4760,24 @@ function renderAdminContentList() {
                 updatedAt: Date.now()
             }));
 
+            if (Array.isArray(targetRelay.slots)) {
+                const localSlot = targetRelay.slots.find(s => Number(s.ch) === Number(targetCh) && s.author === currentUserId);
+                if (localSlot) {
+                    localSlot.draftSubtitle = subtitle;
+                    localSlot.draftContent = content;
+                    localSlot.updatedAt = new Date().toISOString();
+                    localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
+                }
+            }
+
             if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
-                relayDrafts = relayDrafts.filter(d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh)));
+                relayDrafts = relayDrafts.filter(
+                    d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh) && (d.author || currentUserId) === currentUserId)
+                );
                 relayDrafts.unshift({
                     relayId,
                     ch: targetCh,
+                    author: currentUserId,
                     subtitle: subtitle || '무제 소제목',
                     content,
                     time: new Date().toLocaleString()
@@ -4822,7 +4865,9 @@ function renderAdminContentList() {
             localStorage.removeItem(getRelayDraftKey(relayId, targetCh, currentUserId));
             localStorage.removeItem(`relay_draft_${relayId}`);
             if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
-                relayDrafts = relayDrafts.filter(d => d.relayId !== relayId);
+                relayDrafts = relayDrafts.filter(
+                    d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh) && (d.author || currentUserId) === currentUserId)
+                );
                 localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
                 if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
             }
@@ -5191,16 +5236,31 @@ function renderAdminContentList() {
              
         function saveRelayDraft() {
             const relayId = document.getElementById('activeRelayId').value;
-            const subtitle = document.getElementById('writerSubtitleInput').value;
+            const subtitle = document.getElementById('writerSubtitleInput').value.trim();
             const content = document.getElementById('writerInputContent').value;
+            const targetRelay = relayMockList.find(r => r.id === relayId);
+            const targetCh = targetRelay ? getRelayActiveChapter(targetRelay) : 2;
             
             if (!content.trim()) {
                 alert("저장할 본문 내용이 없습니다.");
                 return;
             }
 
-            relayDrafts.push({
+            localStorage.setItem(getRelayDraftKey(relayId, targetCh, currentUserId), JSON.stringify({
                 relayId,
+                ch: targetCh,
+                subtitle,
+                content,
+                updatedAt: Date.now()
+            }));
+
+            relayDrafts = relayDrafts.filter(
+                d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh) && (d.author || currentUserId) === currentUserId)
+            );
+            relayDrafts.unshift({
+                relayId,
+                ch: targetCh,
+                author: currentUserId,
                 subtitle: subtitle || '무제 소제목',
                 content,
                 time: new Date().toLocaleString()
@@ -5214,7 +5274,7 @@ function renderAdminContentList() {
             renderStudioHistoryList();
         }
         
-        // 📝 임시저장된 원고를 다시 작업실로 불러오기
+        // 📝 임시저장된 원고를 다시 작업실(인라인 에디터)로 불러오기
         function loadDraftToWriter(draftIdx) {
     const draft = relayDrafts[draftIdx];
     if (!draft) return;
@@ -5223,32 +5283,31 @@ function renderAdminContentList() {
 
     const targetRelay = relayMockList.find(r => r.id === draft.relayId);
     if (targetRelay) {
-        const chapters = targetRelay.chapters || [];
-        const latestConfirmedCh = getRelayLatestConfirmedChapter(targetRelay);
-        const targetWritingCh = getRelayActiveChapter(targetRelay);
+        const targetCh = Number(draft.ch) || getRelayActiveChapter(targetRelay);
+        localStorage.setItem(getRelayDraftKey(targetRelay.id, targetCh, currentUserId), JSON.stringify({
+            relayId: targetRelay.id,
+            ch: targetCh,
+            subtitle: draft.subtitle === '무제 소제목' ? '' : (draft.subtitle || ''),
+            content: draft.content || '',
+            updatedAt: Date.now()
+        }));
 
-        document.getElementById('activeRelayId').value = targetRelay.id;
-        document.getElementById('writerFlag').innerText = targetRelay.nation || 'KR';
-        document.getElementById('writerTitle').innerText = `${targetRelay.title} - 제 ${targetWritingCh}화 이어쓰기`;
+        handleListCardClick(targetRelay.id);
 
-        const bodyEl = document.getElementById('writerBody');
-        if (bodyEl && latestConfirmedCh) {
-            bodyEl.innerText = `[제 ${latestConfirmedCh.ch}화 : ${latestConfirmedCh.title || targetRelay.title}]\n\n${latestConfirmedCh.content}`;
+        const subInput = document.getElementById('inlineWriterSubtitle');
+        const bodyInput = document.getElementById('inlineWriterContent');
+        const editorBox = document.getElementById('integratedInlineEditor');
+        if (editorBox && subInput && bodyInput && editorBox.style.display !== 'none') {
+            subInput.value = draft.subtitle === '무제 소제목' ? '' : (draft.subtitle || '');
+            bodyInput.value = draft.content || '';
+            handleByteCheckRelay(bodyInput, 'inline-writer-byte', 'btn-inline-submit');
         }
-    } else {
-        document.getElementById('activeRelayId').value = draft.relayId || '';
+
+        alert("📝 임시저장된 원고를 불러왔습니다.");
+        return;
     }
 
-    document.getElementById('writerSubtitleInput').value = draft.subtitle || '';
-    document.getElementById('writerInputContent').value = draft.content || '';
-
-    const textarea = document.getElementById('writerInputContent');
-    if (textarea && typeof handleByteCheckRelay === 'function') {
-        handleByteCheckRelay(textarea, 'writer-byte-count', 'btn-submit-write');
-    }
-
-    openModal('writerModal');
-    alert("📝 임시저장된 원고를 불러왔습니다.");
+    alert("⚠️ 해당 릴레이 작품을 찾을 수 없습니다.");
 }
 
         function updateCreatorLengthGuideText() {
@@ -5516,7 +5575,9 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
         }
     }
     if (typeof relayDrafts !== 'undefined') {
-        relayDrafts = relayDrafts.filter(d => d.relayId !== relayId);
+        relayDrafts = relayDrafts.filter(
+            d => !(d.relayId === relayId && Number(d.ch || targetWritingCh) === Number(targetWritingCh) && (d.author || currentUserId) === currentUserId)
+        );
         localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
         renderStudioHistoryList();
     }
