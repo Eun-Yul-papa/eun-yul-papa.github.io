@@ -912,7 +912,7 @@ div[id$="-card-container"] p {
 
                 <div class="hub-action-btn-card" onclick="showArchiveFilteredList('relay')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📖 스토리 릴레이 완결작 보기 (<span id="archiveRelayCountBadge">0건</span>)</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📖 스토리 릴레이 완결작 보기</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">집단지성으로 완성된 릴레이 명작들을 모아봅니다.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--primary-cyan);">목록 보기 ➔</div>
@@ -920,7 +920,7 @@ div[id$="-card-container"] p {
 
                 <div class="hub-action-btn-card" onclick="showArchiveFilteredList('creator')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📚 오리지널 시리즈 완결작 보기 (<span id="archiveCreatorCountBadge">0건</span>)</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📚 오리지널 시리즈 완결작 보기</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">작가들의 독창적인 완결 오리지널 명작들을 모아봅니다.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--success-green);">목록 보기 ➔</div>
@@ -2665,7 +2665,6 @@ async function fetchArchiveListFromServer() {
                 }
             });
             renderArchiveList();
-            updateArchiveHubBadges();
         }
     } catch (err) {
         console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
@@ -2709,7 +2708,6 @@ function parseArchiveMeta(item) {
             }
             renderStudioHistoryList();
             renderArchiveHubHero();
-            updateArchiveHubBadges();
             updateWalletDisplay();
             if (typeof refreshUnreadAlarmBadge === 'function') {
                 refreshUnreadAlarmBadge();
@@ -3456,16 +3454,6 @@ async function forceSettleRelayNow(relayId) {
 
         let currentArchiveFilterType = 'relay';
 
-        function updateArchiveHubBadges() {
-            const relayCount = (archiveDataList || []).filter(item => (item.type || 'relay') === 'relay').length;
-            const creatorCount = (archiveDataList || []).filter(item => item.type === 'creator').length;
-
-            const relayBadge = document.getElementById('archiveRelayCountBadge');
-            const creatorBadge = document.getElementById('archiveCreatorCountBadge');
-            if (relayBadge) relayBadge.innerText = `${relayCount}건`;
-            if (creatorBadge) creatorBadge.innerText = `${creatorCount}건`;
-        }
-
         function showArchiveFilteredList(type) {
             currentArchiveFilterType = (type === 'creator') ? 'creator' : 'relay';
 
@@ -3492,7 +3480,6 @@ async function forceSettleRelayNow(relayId) {
             document.getElementById('archiveHubView').style.display = 'flex';
             document.getElementById('archive-card-container').innerHTML = '';
             renderArchiveHubHero();
-            updateArchiveHubBadges();
         }
 
         function toggleViewMode(section) {
