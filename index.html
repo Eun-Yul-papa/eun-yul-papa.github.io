@@ -912,7 +912,7 @@ div[id$="-card-container"] p {
 
                 <div class="hub-action-btn-card" onclick="showArchiveFilteredList('relay')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📖 스토리 릴레이 완결작 보기</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📖 스토리 릴레이 완결작 보기 (<span id="archiveRelayCountBadge">0건</span>)</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">집단지성으로 완성된 릴레이 명작들을 모아봅니다.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--primary-cyan);">목록 보기 ➔</div>
@@ -920,7 +920,7 @@ div[id$="-card-container"] p {
 
                 <div class="hub-action-btn-card" onclick="showArchiveFilteredList('creator')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📚 오리지널 시리즈 완결작 보기</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📚 오리지널 시리즈 완결작 보기 (<span id="archiveCreatorCountBadge">0건</span>)</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">작가들의 독창적인 완결 오리지널 명작들을 모아봅니다.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--success-green);">목록 보기 ➔</div>
@@ -2665,6 +2665,7 @@ async function fetchArchiveListFromServer() {
                 }
             });
             renderArchiveList();
+            updateArchiveHubBadges();
         }
     } catch (err) {
         console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
@@ -2708,6 +2709,7 @@ function parseArchiveMeta(item) {
             }
             renderStudioHistoryList();
             renderArchiveHubHero();
+            updateArchiveHubBadges();
             updateWalletDisplay();
             if (typeof refreshUnreadAlarmBadge === 'function') {
                 refreshUnreadAlarmBadge();
@@ -3452,9 +3454,35 @@ async function forceSettleRelayNow(relayId) {
             document.getElementById('creator-card-container').innerHTML = '';
         }
 
+        let currentArchiveFilterType = 'relay';
+
+        function updateArchiveHubBadges() {
+            const relayCount = (archiveDataList || []).filter(item => (item.type || 'relay') === 'relay').length;
+            const creatorCount = (archiveDataList || []).filter(item => item.type === 'creator').length;
+
+            const relayBadge = document.getElementById('archiveRelayCountBadge');
+            const creatorBadge = document.getElementById('archiveCreatorCountBadge');
+            if (relayBadge) relayBadge.innerText = `${relayCount}건`;
+            if (creatorBadge) creatorBadge.innerText = `${creatorCount}건`;
+        }
+
         function showArchiveFilteredList(type) {
+            currentArchiveFilterType = (type === 'creator') ? 'creator' : 'relay';
+
             document.getElementById('archiveHubView').style.display = 'none';
             document.getElementById('archiveListViewContainer').style.display = 'block';
+
+            const headerTitle = document.getElementById('archiveListHeaderTitle');
+            if (headerTitle) {
+                if (currentArchiveFilterType === 'creator') {
+                    headerTitle.innerText = '📚 오리지널 시리즈 완결작 목록';
+                    headerTitle.style.color = 'var(--success-green)';
+                } else {
+                    headerTitle.innerText = '📖 스토리 릴레이 완결작 목록';
+                    headerTitle.style.color = 'var(--primary-cyan)';
+                }
+            }
+
             setDefaultListViewMode('archive');
             renderArchiveList();
         }
@@ -3464,6 +3492,7 @@ async function forceSettleRelayNow(relayId) {
             document.getElementById('archiveHubView').style.display = 'flex';
             document.getElementById('archive-card-container').innerHTML = '';
             renderArchiveHubHero();
+            updateArchiveHubBadges();
         }
 
         function toggleViewMode(section) {
@@ -3909,15 +3938,43 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
 function renderArchiveList() {
     const container = document.getElementById('archive-card-container');
     if (!container) return;
-    const selectedNation = document.getElementById('archiveCountrySelect') ? document.getElementById('archiveCountrySelect').value : 'all';
 
-    let filteredList = archiveDataList.filter(item => {
+    const selectedNation = document.getElementById('archiveCountrySelect')
+        ? document.getElementById('archiveCountrySelect').value
+        : 'all';
+    const sortBy = document.getElementById('archiveSortSelect')
+        ? document.getElementById('archiveSortSelect').value
+        : 'rating';
+
+    let filteredList = (archiveDataList || []).filter(item => {
+        const itemType = item.type || 'relay';
+        if (itemType !== currentArchiveFilterType) return false;
         if (selectedNation !== 'all' && item.nation !== selectedNation) return false;
         return true;
     });
 
+    filteredList.sort((a, b) => {
+        if (sortBy === 'time') {
+            return (b.timestamp || 0) - (a.timestamp || 0);
+        }
+        if (sortBy === 'views') {
+            return (b.views || 0) - (a.views || 0);
+        }
+        if (sortBy === 'length') {
+            const chA = Number(a.totalCh) || (a.chapters ? a.chapters.length : 1);
+            const chB = Number(b.totalCh) || (b.chapters ? b.chapters.length : 1);
+            return chA - chB;
+        }
+        const avgA = a.ratingCount ? (a.ratingSum / a.ratingCount) : 0;
+        const avgB = b.ratingCount ? (b.ratingSum / b.ratingCount) : 0;
+        return avgB - avgA;
+    });
+
     if (filteredList.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 완결작이 없습니다.</p>`;
+        const emptyLabel = currentArchiveFilterType === 'creator'
+            ? '등록된 오리지널 시리즈 완결작이 없습니다.'
+            : '등록된 스토리 릴레이 완결작이 없습니다.';
+        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${emptyLabel}</p>`;
         return;
     }
 
@@ -3926,7 +3983,11 @@ function renderArchiveList() {
 
     filteredList.forEach(item => {
         const { formatLabel, lengthLabel, genreLabel } = parseArchiveMeta(item);
-        const safeTitle = String(item.title || '').replace(/'/g, "\\'");
+        const safeTitle = String(item.title || '').replace(/'/g, "\'");
+        const isCreatorType = (item.type === 'creator');
+        const typeBadgeHtml = isCreatorType
+            ? `<span style="background:rgba(74,222,128,0.16); color:var(--success-green); border:1px solid rgba(74,222,128,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">오리지널</span>`
+            : `<span style="background:rgba(56,189,248,0.16); color:var(--primary-cyan); border:1px solid rgba(56,189,248,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">릴레이</span>`;
 
         if (isListMode) {
             html += `
@@ -3934,6 +3995,7 @@ function renderArchiveList() {
                     <div class="creator-list-left">
                         <div class="creator-list-line1">
                             <span class="relay-list-nation">${item.nation || 'KR'}</span>
+                            ${typeBadgeHtml}
                             <span class="relay-list-title">${item.title}</span>
                         </div>
                         <div class="creator-list-line2">
@@ -3953,8 +4015,8 @@ function renderArchiveList() {
             html += `
                 <div class="archive-book-shelf-card" onclick="buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">
                     <div class="tag-group" style="justify-content: space-between; align-items: center;">
-                        <div>
-                            <span class="tag tag-archive">📚 도서관 소장품</span>
+                        <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                            ${typeBadgeHtml}
                             <span class="tag tag-meta">총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
                         </div>
                         <div style="display: flex; gap: 4px; flex-wrap: wrap;">
@@ -3972,7 +4034,6 @@ function renderArchiveList() {
     });
     container.innerHTML = html;
 }
-
         function buyAndReadArchive(id, title, price) {
             const item = archiveDataList.find(a => a.id === id) || archiveDataList[0];
             openArchiveChapterReader(item, 1, false);
