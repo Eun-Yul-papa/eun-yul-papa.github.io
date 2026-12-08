@@ -957,6 +957,15 @@ div[id$="-card-container"] p {
                 </div>
 
                 <div id="archive-card-container" class="board-list-container"></div>
+                <div id="archive-pagination-container" style="margin-top: 16px;"></div>
+                <div id="archive-bottom-search-container" style="margin-top: 14px; background: rgba(13, 33, 66, 0.85); border: 1px solid var(--border-glow); border-radius: 12px; padding: 12px;">
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <input type="text" class="form-control" id="archiveSearchInput" placeholder="제목, 작가, 장르, 키워드 검색..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); executeArchiveSearch(); }" style="flex: 1; padding: 9px 12px; font-size: 0.82rem;">
+                        <button type="button" class="btn btn-primary" style="width: auto; margin: 0; padding: 9px 14px; font-size: 0.8rem; white-space: nowrap;" onclick="executeArchiveSearch()">🔍 검색</button>
+                        <button type="button" id="archiveSearchResetBtn" class="btn btn-outline" style="display: none; width: auto; margin: 0; padding: 9px 10px; font-size: 0.78rem; white-space: nowrap;" onclick="resetArchiveSearch()">초기화</button>
+                    </div>
+                    <div id="archiveSearchStatusBar" style="display: none; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 0.75rem; color: var(--text-sub);"></div>
+                </div>
             </div>
         </div>
 
@@ -3454,8 +3463,21 @@ async function forceSettleRelayNow(relayId) {
 
         let currentArchiveFilterType = 'relay';
 
+        let archiveCurrentPageByType = { relay: 1, creator: 1 };
+        let archiveSearchQueryByType = { relay: '', creator: '' };
+        const ARCHIVE_PER_PAGE = 20;
+
+        function syncArchiveSearchInputWithCurrentType() {
+            const input = document.getElementById('archiveSearchInput');
+            const resetBtn = document.getElementById('archiveSearchResetBtn');
+            const currentQuery = archiveSearchQueryByType[currentArchiveFilterType] || '';
+            if (input) input.value = currentQuery;
+            if (resetBtn) resetBtn.style.display = currentQuery ? 'inline-block' : 'none';
+        }
+
         function showArchiveFilteredList(type) {
             currentArchiveFilterType = (type === 'creator') ? 'creator' : 'relay';
+            archiveCurrentPageByType[currentArchiveFilterType] = 1;
 
             document.getElementById('archiveHubView').style.display = 'none';
             document.getElementById('archiveListViewContainer').style.display = 'block';
@@ -3471,15 +3493,48 @@ async function forceSettleRelayNow(relayId) {
                 }
             }
 
+            syncArchiveSearchInputWithCurrentType();
             setDefaultListViewMode('archive');
-            renderArchiveList();
+            renderArchiveList(1);
         }
 
         function backToArchiveHub() {
             document.getElementById('archiveListViewContainer').style.display = 'none';
             document.getElementById('archiveHubView').style.display = 'flex';
             document.getElementById('archive-card-container').innerHTML = '';
+            const pagEl = document.getElementById('archive-pagination-container');
+            if (pagEl) pagEl.innerHTML = '';
             renderArchiveHubHero();
+        }
+
+        function executeArchiveSearch() {
+            const input = document.getElementById('archiveSearchInput');
+            const query = input ? input.value.trim() : '';
+            archiveSearchQueryByType[currentArchiveFilterType] = query;
+            archiveCurrentPageByType[currentArchiveFilterType] = 1;
+            const resetBtn = document.getElementById('archiveSearchResetBtn');
+            if (resetBtn) resetBtn.style.display = query ? 'inline-block' : 'none';
+            renderArchiveList(1);
+        }
+
+        function resetArchiveSearch() {
+            archiveSearchQueryByType[currentArchiveFilterType] = '';
+            archiveCurrentPageByType[currentArchiveFilterType] = 1;
+            const input = document.getElementById('archiveSearchInput');
+            const resetBtn = document.getElementById('archiveSearchResetBtn');
+            if (input) input.value = '';
+            if (resetBtn) resetBtn.style.display = 'none';
+            renderArchiveList(1);
+        }
+
+        function goToArchivePage(targetPage) {
+            const safePage = Math.max(1, Number(targetPage) || 1);
+            archiveCurrentPageByType[currentArchiveFilterType] = safePage;
+            renderArchiveList(safePage);
+            const listSec = document.getElementById('archiveListViewContainer');
+            if (listSec) {
+                listSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         function toggleViewMode(section) {
@@ -3922,9 +3977,16 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
             `;
         }
 
-function renderArchiveList() {
+function renderArchiveList(page) {
     const container = document.getElementById('archive-card-container');
+    const paginationContainer = document.getElementById('archive-pagination-container');
+    const searchStatusBar = document.getElementById('archiveSearchStatusBar');
     if (!container) return;
+
+    const listType = (currentArchiveFilterType === 'creator') ? 'creator' : 'relay';
+    if (typeof page === 'number' && page >= 1) {
+        archiveCurrentPageByType[listType] = page;
+    }
 
     const selectedNation = document.getElementById('archiveCountrySelect')
         ? document.getElementById('archiveCountrySelect').value
@@ -3932,11 +3994,20 @@ function renderArchiveList() {
     const sortBy = document.getElementById('archiveSortSelect')
         ? document.getElementById('archiveSortSelect').value
         : 'rating';
+    const searchQuery = (archiveSearchQueryByType[listType] || '').trim().toLowerCase();
 
     let filteredList = (archiveDataList || []).filter(item => {
         const itemType = item.type || 'relay';
-        if (itemType !== currentArchiveFilterType) return false;
+        if (itemType !== listType) return false;
         if (selectedNation !== 'all' && item.nation !== selectedNation) return false;
+        if (searchQuery) {
+            const { formatLabel, lengthLabel, genreLabel } = parseArchiveMeta(item);
+            const chapterText = Array.isArray(item.chapters)
+                ? item.chapters.map(c => `${c.title || ''} ${c.author || ''} ${c.content || ''}`).join(' ')
+                : '';
+            const haystack = `${item.title || ''} ${item.creatorName || ''} ${item.desc || ''} ${formatLabel} ${lengthLabel} ${genreLabel} ${chapterText}`.toLowerCase();
+            if (!haystack.includes(searchQuery)) return false;
+        }
         return true;
     });
 
@@ -3957,18 +4028,45 @@ function renderArchiveList() {
         return avgB - avgA;
     });
 
+    if (searchStatusBar) {
+        if (searchQuery) {
+            searchStatusBar.style.display = 'flex';
+            searchStatusBar.innerHTML = `<span>🔎 "<b>${archiveSearchQueryByType[listType]}</b>" 검색 결과: <b>${filteredList.length}건</b></span><span>페이지당 20건</span>`;
+        } else {
+            searchStatusBar.style.display = 'none';
+            searchStatusBar.innerHTML = '';
+        }
+    }
+
     if (filteredList.length === 0) {
-        const emptyLabel = currentArchiveFilterType === 'creator'
-            ? '등록된 오리지널 시리즈 완결작이 없습니다.'
-            : '등록된 스토리 릴레이 완결작이 없습니다.';
-        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${emptyLabel}</p>`;
+        if (searchQuery) {
+            container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">"${archiveSearchQueryByType[listType]}"에 대한 검색 결과가 없습니다.</p>`;
+        } else {
+            const emptyLabel = listType === 'creator'
+                ? '등록된 오리지널 시리즈 완결작이 없습니다.'
+                : '등록된 스토리 릴레이 완결작이 없습니다.';
+            container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${emptyLabel}</p>`;
+        }
+        if (paginationContainer) paginationContainer.innerHTML = '';
         return;
     }
+
+    const totalItems = filteredList.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / ARCHIVE_PER_PAGE));
+    let currentPage = archiveCurrentPageByType[listType] || 1;
+    if (currentPage > totalPages) {
+        currentPage = totalPages;
+        archiveCurrentPageByType[listType] = currentPage;
+    }
+
+    const startIdx = (currentPage - 1) * ARCHIVE_PER_PAGE;
+    const pagedList = filteredList.slice(startIdx, startIdx + ARCHIVE_PER_PAGE);
 
     let html = '';
     const isListMode = container.classList.contains('board-list-container');
 
-    filteredList.forEach(item => {
+    pagedList.forEach((item, offsetIdx) => {
+        const boardNumber = totalItems - (startIdx + offsetIdx);
         const { formatLabel, lengthLabel, genreLabel } = parseArchiveMeta(item);
         const safeTitle = String(item.title || '').replace(/'/g, "\'");
         const isCreatorType = (item.type === 'creator');
@@ -3979,6 +4077,7 @@ function renderArchiveList() {
         if (isListMode) {
             html += `
                 <div class="archive-list-row-v2" onclick="buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">
+                    <span class="board-col-num">${boardNumber}</span>
                     <div class="creator-list-left">
                         <div class="creator-list-line1">
                             <span class="relay-list-nation">${item.nation || 'KR'}</span>
@@ -4003,6 +4102,7 @@ function renderArchiveList() {
                 <div class="archive-book-shelf-card" onclick="buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">
                     <div class="tag-group" style="justify-content: space-between; align-items: center;">
                         <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
+                            <span class="tag tag-meta">#${boardNumber}</span>
                             ${typeBadgeHtml}
                             <span class="tag tag-meta">총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
                         </div>
@@ -4020,6 +4120,38 @@ function renderArchiveList() {
         }
     });
     container.innerHTML = html;
+
+    if (paginationContainer) {
+        let pagHtml = `<div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">`;
+        pagHtml += `<div style="display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;">`;
+
+        if (currentPage > 1) {
+            pagHtml += `<button type="button" class="page-btn" onclick="goToArchivePage(1)">≪</button>`;
+            pagHtml += `<button type="button" class="page-btn" onclick="goToArchivePage(${currentPage - 1})">◀ 이전</button>`;
+        }
+
+        const blockSize = 5;
+        const startPage = Math.floor((currentPage - 1) / blockSize) * blockSize + 1;
+        const endPage = Math.min(totalPages, startPage + blockSize - 1);
+
+        for (let p = startPage; p <= endPage; p++) {
+            const isActive = (p === currentPage);
+            const activeStyle = isActive
+                ? 'border-color: var(--primary-cyan) !important; color: #020916 !important; background: var(--primary-cyan) !important; font-weight: 800;'
+                : '';
+            pagHtml += `<button type="button" class="page-btn" style="${activeStyle}" onclick="goToArchivePage(${p})">${p}</button>`;
+        }
+
+        if (currentPage < totalPages) {
+            pagHtml += `<button type="button" class="page-btn" onclick="goToArchivePage(${currentPage + 1})">다음 ▶</button>`;
+            pagHtml += `<button type="button" class="page-btn" onclick="goToArchivePage(${totalPages})">≫</button>`;
+        }
+
+        pagHtml += `</div>`;
+        pagHtml += `<div style="font-size: 0.74rem; color: var(--text-sub);">총 ${totalItems}건 · ${currentPage} / ${totalPages} 페이지 (20개 단위)</div>`;
+        pagHtml += `</div>`;
+        paginationContainer.innerHTML = pagHtml;
+    }
 }
         function buyAndReadArchive(id, title, price) {
             const item = archiveDataList.find(a => a.id === id) || archiveDataList[0];
