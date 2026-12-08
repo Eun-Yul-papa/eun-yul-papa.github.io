@@ -985,6 +985,12 @@ div[id$="-card-container"] p {
                     <span id="studioIntegratedArrow">▼</span>
                 </div>
                 <div class="modal-accordion-body" id="studioIntegratedAccordion"></div>
+
+                <div class="modal-accordion-header" onclick="toggleModalAccordion('studioDraftAccordion')">
+                    <span>📝 임시 저장된 글 (0건)</span>
+                    <span id="studioDraftArrow">▼</span>
+                </div>
+                <div class="modal-accordion-body" id="studioDraftAccordion"></div>
             </div>
             <button class="btn btn-outline" onclick="closeModal('creatorStudioModal')">닫기</button>
         </div>
@@ -3027,12 +3033,8 @@ async function clearAllAlarms() {
                 }
             });
 
-            const myDraftEntries = (relayDrafts || [])
-                .map((draft, idx) => ({ draft, idx }))
-                .filter(({ draft }) => !draft.author || draft.author === currentUserId);
-
             let html = '';
-            if (mergedHistory.length === 0 && myDraftEntries.length === 0) {
+            if (mergedHistory.length === 0) {
                 html = `<div class="modal-sub-item"><span>• 아직 참여한 릴레이나 연재 중인 오리지널 작품이 없습니다.</span></div>`;
             } else {
                 mergedHistory.forEach(item => {
@@ -3044,21 +3046,34 @@ async function clearAllAlarms() {
                     `;
                 });
             }
-
-            // 임시저장된 원고 목록 아코디언 하단에 추가
-            if (myDraftEntries.length > 0) {
-                html += `<div style="font-size: 0.8rem; font-weight: 700; color: var(--warning-orange); margin: 10px 0 4px 0;">📝 임시저장된 이어쓰기 원고 (${myDraftEntries.length}건)</div>`;
-                myDraftEntries.forEach(({ draft, idx }) => {
-                    const chBadge = draft.ch ? `제 ${draft.ch}화 · ` : '';
-                    html += `
-                        <div class="modal-sub-item" onclick="loadDraftToWriter(${idx})" style="background: rgba(251,191,36,0.08); border-radius: 6px; margin-bottom: 4px;">
-                            <span>📝 [임시저장] ${chBadge}${draft.subtitle} (${draft.time})</span>
-                            <span style="color:var(--primary-cyan); font-size:0.75rem;">불러오기 ➔</span>
-                        </div>
-                    `;
-                });
-            }
             container.innerHTML = html;
+
+            // 임시 저장된 글 별도 아코디언 렌더링
+            const draftContainer = document.getElementById('studioDraftAccordion');
+            const draftHeader = document.querySelector('[onclick="toggleModalAccordion(\'studioDraftAccordion\')"] span');
+            const myDraftEntries = (relayDrafts || [])
+                .map((draft, idx) => ({ draft, idx }))
+                .filter(({ draft }) => !draft.author || draft.author === currentUserId);
+
+            if (draftHeader) {
+                draftHeader.innerText = `📝 임시 저장된 글 (${myDraftEntries.length}건)`;
+            }
+            if (draftContainer) {
+                if (myDraftEntries.length === 0) {
+                    draftContainer.innerHTML = `<div class="modal-sub-item"><span>• 임시 저장된 원고가 없습니다.</span></div>`;
+                } else {
+                    draftContainer.innerHTML = myDraftEntries.map(({ draft, idx }) => {
+                        const chBadge = draft.ch ? `제 ${draft.ch}화 · ` : '';
+                        const relayTitle = draft.relayTitle ? `[${draft.relayTitle}] ` : '';
+                        return `
+                            <div class="modal-sub-item" onclick="loadDraftToWriter(${idx})" style="background: rgba(251,191,36,0.08); border-radius: 6px; margin-bottom: 4px;">
+                                <span>📝 ${relayTitle}${chBadge}${draft.subtitle || '제목 없음'} (${draft.time})</span>
+                                <span style="color:var(--primary-cyan); font-size:0.75rem;">불러오기 ➔</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         // 📌 2. 나의 구독 활동 4개 아코디언 전체 실시간 동기화 함수
