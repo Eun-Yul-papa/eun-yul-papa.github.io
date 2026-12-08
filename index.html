@@ -4730,6 +4730,19 @@ function renderAdminContentList() {
                 updatedAt: Date.now()
             }));
 
+            if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
+                relayDrafts = relayDrafts.filter(d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh)));
+                relayDrafts.unshift({
+                    relayId,
+                    ch: targetCh,
+                    subtitle: subtitle || '무제 소제목',
+                    content,
+                    time: new Date().toLocaleString()
+                });
+                localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+                if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
+            }
+
             try {
                 await fetch(`${BACKEND_URL}/api/relay/draft`, {
                     method: 'POST',
@@ -4807,6 +4820,21 @@ function renderAdminContentList() {
             targetRelay.progress = `${totalParticipants}/${maxSlots} 참여중`;
 
             localStorage.removeItem(getRelayDraftKey(relayId, targetCh, currentUserId));
+            localStorage.removeItem(`relay_draft_${relayId}`);
+            if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
+                relayDrafts = relayDrafts.filter(d => d.relayId !== relayId);
+                localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+                if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
+            }
+            if (Array.isArray(targetRelay.slots)) {
+                const mySlot = targetRelay.slots.find(s => Number(s.ch) === Number(targetCh) && s.author === currentUserId);
+                if (mySlot) {
+                    mySlot.status = 'submitted';
+                    mySlot.draftSubtitle = '';
+                    mySlot.draftContent = '';
+                    mySlot.draftFinalProposal = false;
+                }
+            }
             localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
             if (!creatorStudioHistory.some(h => h.id === relayId && h.ch === targetCh)) {
@@ -5476,6 +5504,17 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
 
     targetRelay.progress = `${candidates.length}/${MAX_RELAY_SLOTS} 참여중`;
 
+    localStorage.removeItem(getRelayDraftKey(relayId, targetWritingCh, currentUserId));
+    localStorage.removeItem(`relay_draft_${relayId}`);
+    if (Array.isArray(targetRelay.slots)) {
+        const mySlot = targetRelay.slots.find(s => Number(s.ch) === Number(targetWritingCh) && s.author === currentUserId);
+        if (mySlot) {
+            mySlot.status = 'submitted';
+            mySlot.draftSubtitle = '';
+            mySlot.draftContent = '';
+            mySlot.draftFinalProposal = false;
+        }
+    }
     if (typeof relayDrafts !== 'undefined') {
         relayDrafts = relayDrafts.filter(d => d.relayId !== relayId);
         localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
