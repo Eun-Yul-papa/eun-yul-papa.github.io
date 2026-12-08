@@ -4068,7 +4068,7 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
                     <h2 style="font-size: 1.25rem; font-weight: 900; color: #fff;">${heroTitle}</h2>
                     <div style="font-size: 0.82rem; color: var(--primary-cyan); font-weight: 700;">${heroCredit}</div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5;">"${heroDesc}"</p>
-                    <button class="btn btn-primary" style="margin-top: 8px;" onclick="buyAndReadArchive('${heroId}', '${safeHeroTitle}', 0.5)">📖 베스트셀러 작품 읽기 (0.5 PI)</button>
+                    <button class="btn btn-primary" style="margin-top: 8px;" onclick="buyAndReadArchive('${heroId}', '${safeHeroTitle}', ${getArchiveBookPrice(heroItem)})">📖 베스트셀러 작품 읽기 (${getArchiveBookPrice(heroItem).toFixed(1)} PI)</button>
                 </div>
             `;
         }
@@ -4215,7 +4215,7 @@ function renderArchiveList(page) {
                     <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)}</div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
                     ${formatArchiveCompletedDate(item) ? `<div style="font-size: 0.76rem; color: var(--text-sub); margin-bottom: 8px;">📅 완결일: ${formatArchiveCompletedDate(item)}</div>` : ''}
-                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">📖 도서 읽기 (0.5 PI)</button>
+                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${item.id}', '${safeTitle}', ${getArchiveBookPrice(item)})">📖 도서 읽기 (${getArchiveBookPrice(item).toFixed(1)} PI)</button>
                 </div>
             `;
         }
@@ -4254,13 +4254,122 @@ function renderArchiveList(page) {
         paginationContainer.innerHTML = pagHtml;
     }
 }
-        function buyAndReadArchive(id, title, price) {
-            const item = archiveDataList.find(a => a.id === id) || archiveDataList[0];
-            openArchiveChapterReader(item, 1, false);
-            if (!ownedArchives.some(a => a.id === id)) {
-        ownedArchives.push({ id, title });
-        renderAllSubscriptionActivities();
+        function getArchiveBookPrice(item) {
+            if (!item) return 0.5;
+            const totalCh = Number(item.totalCh) || (Array.isArray(item.chapters) ? item.chapters.length : 1);
+            const metaText = `${item.format || ''} ${item.length || ''}`;
+            const isLong = Boolean(item.isLong) || totalCh >= 11 || metaText.includes('장편') || metaText.includes('10+');
+            return isLong ? 1.0 : 0.5;
+        }
+
+        function getOwnedArchiveStorageKey(userId) {
+            return `dbs_owned_archives_${userId || 'guest'}`;
+        }
+
+        function markArchiveOwnedLocal({ archiveId, title, userId }) {
+            const key = getOwnedArchiveStorageKey(userId);
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            if (!list.some(a => a.id === archiveId || (title && a.title === title))) {
+                list.push({ id: archiveId, title: title || '' });
+                localStorage.setItem(key, JSON.stringify(list));
             }
+            if (!ownedArchives.some(a => a.id === archiveId)) {
+                ownedArchives.push({ id: archiveId, title: title || '' });
+                if (typeof renderAllSubscriptionActivities === 'function') {
+                    renderAllSubscriptionActivities();
+                }
+            }
+        }
+
+        async function checkArchiveBookPurchased({ archiveId, bookTitle, userId }) {
+            const cleanUserId = String(userId || '').trim();
+            const localKey = getOwnedArchiveStorageKey(cleanUserId);
+            const localList = JSON.parse(localStorage.getItem(localKey) || '[]');
+            if (localList.some(a => a.id === archiveId || (bookTitle && a.title === bookTitle))) {
+                return true;
+            }
+            if (ownedArchives.some(a => a.id === archiveId)) {
+                return true;
+            }
+
+            if (cleanUserId && typeof BACKEND_URL !== 'undefined' && BACKEND_URL) {
+                try {
+                    const baseUrl = String(BACKEND_URL).replace(/\/+$/, '');
+                    const params = new URLSearchParams({
+                        userId: cleanUserId,
+                        archiveId: archiveId || '',
+                        bookTitle: bookTitle || ''
+                    });
+                    const res = await fetch(`${baseUrl}/api/archive/purchased?${params.toString()}`, {
+                        cache: 'no-store'
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && data.purchased) {
+                            markArchiveOwnedLocal({ archiveId, title: bookTitle, userId: cleanUserId });
+                            return true;
+                        }
+                    }
+                } catch (_) {}
+            }
+            return false;
+        }
+
+        async function buyAndReadArchive(id, title, price) {
+            const item = archiveDataList.find(a => a.id === id) || archiveDataList[0];
+            if (!item) return;
+
+            const bookId = item.id || id;
+            const bookTitle = item.title || title || '블루 아카이브 도서';
+            const finalPrice = Number.isFinite(Number(price)) && Number(price) > 0
+                ? Number(price)
+                : getArchiveBookPrice(item);
+
+            const isAuthorOfBook = Boolean(
+                currentUserId && (
+                    item.creatorName === currentUserId ||
+                    (Array.isArray(item.chapters) && item.chapters.some(c => c.author === currentUserId))
+                )
+            );
+
+            if (isAuthorOfBook) {
+                markArchiveOwnedLocal({ archiveId: bookId, title: bookTitle, userId: currentUserId });
+                openArchiveChapterReader(item, 1, false);
+                return;
+            }
+
+            const alreadyOwned = await checkArchiveBookPurchased({
+                archiveId: bookId,
+                bookTitle,
+                userId: currentUserId
+            });
+            if (alreadyOwned) {
+                openArchiveChapterReader(item, 1, false);
+                return;
+            }
+
+            const lengthTag = finalPrice >= 1.0 ? '장편' : '단편';
+            await createPiU2APayment({
+                amount: finalPrice,
+                memo: `Deep Blue Sea 블루 아카이브 (${lengthTag}) - ${bookTitle} (${finalPrice} PI)`,
+                metadata: {
+                    purpose: 'archive_book',
+                    type: 'archive_book',
+                    archiveId: bookId,
+                    bookTitle,
+                    bookType: item.type || 'relay',
+                    userId: currentUserId || '',
+                    readerUid: currentPiUid || localStorage.getItem('deep_blue_pi_uid') || currentUserId || '',
+                    grossPi: finalPrice
+                },
+                onPaymentSuccess: async () => {
+                    userSpentPi = Number((userSpentPi + finalPrice).toFixed(4));
+                    updateWalletDisplay();
+                    markArchiveOwnedLocal({ archiveId: bookId, title: bookTitle, userId: currentUserId });
+                    alert(`🎉 '${bookTitle}' 영구 소장 결제가 완료되었습니다! (${finalPrice} PI)\n결제 금액의 95%는 참여 작가진에게 지분율에 따라 정산됩니다.`);
+                    openArchiveChapterReader(item, 1, false);
+                }
+            });
         }
 
         function openArchiveChapterReader(item, chIdx, viewAll = false) {
