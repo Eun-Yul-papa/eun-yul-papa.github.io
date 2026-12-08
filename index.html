@@ -675,7 +675,7 @@ div[id$="-card-container"] p {
             <li class="drawer-menu-item" onclick="openNavModal('freeBoardModal')"><span>💬</span> 자유게시판</li>
             <li class="drawer-menu-item" onclick="openNavModal('termsModal')"><span>📜</span> 서비스 이용약관</li>
             <li class="drawer-menu-item" onclick="openNavModal('privacyModal')"><span>🔒</span> 개인정보 처리방침</li>
-            <li class="drawer-menu-item" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; color: var(--warning-orange);" onclick="openAdminDashboardModal()"><span>⚙️</span> 관리자 대시보드</li>
+            <li class="drawer-menu-item" id="adminMenuButton" style="display: none; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 10px; color: var(--warning-orange);" onclick="openAdminDashboardModal()"><span>⚙️</span> 관리자 대시보드</li>
         </ul>
     </div>
 
@@ -1060,6 +1060,24 @@ div[id$="-card-container"] p {
             <div style="font-size: 0.85rem; color: var(--text-bright); line-height: 1.6;">
                 <div style="background: rgba(251,191,36,0.1); border: 1px dashed var(--warning-orange); padding: 12px; border-radius: 10px; margin-bottom: 14px;">
                     👑 <b>접속 관리자 계정:</b> <span id="adminCurrentUserId" style="color:var(--warning-orange); font-weight:800;">wnalsdud88</span> (마스터 권한)
+                </div>
+
+                <div id="adminPlatformEarningsCard" style="display: none; background: rgba(56,189,248,0.08); border: 1px solid var(--primary-cyan); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+                    <div style="font-size: 0.92rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 8px;">
+                        🏦 플랫폼 수익 관리 (오리지널 시리즈 수수료 5%)
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; margin-bottom: 8px;">
+                        <div>💰 <b>출금 가능 플랫폼 수익:</b> <span id="adminPlatformClaimablePi" style="color: var(--success-green); font-weight: 800;">0.0000 PI</span></div>
+                        <div>📈 <b>누적 플랫폼 총 수익:</b> <span id="adminPlatformTotalEarnedPi" style="color: var(--text-bright); font-weight: 700;">0.0000 PI</span></div>
+                        <div>📤 <b>누적 출금 완료 금액:</b> <span id="adminPlatformTotalWithdrawnPi" style="color: var(--text-sub); font-weight: 700;">0.0000 PI</span></div>
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 8px;">
+                        💡 출금 시 파이 네트워크 전송 수수료 0.01 PI가 차감되며, 마스터 관리자(wnalsdud88) 지갑으로 A2U 전송됩니다.
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnClaimPlatformEarnings" style="margin: 0; padding: 9px; font-size: 0.82rem;" onclick="claimPlatformEarnings()">
+                        🏦 플랫폼 수익 지갑으로 출금하기 (Claim)
+                    </button>
+                    <div id="adminPlatformHistoryList" style="margin-top: 10px; max-height: 120px; overflow-y: auto; font-size: 0.76rem; color: var(--text-sub);"></div>
                 </div>
 
                 <div class="form-group">
@@ -1899,7 +1917,60 @@ function getRelayConfirmedStoryText(item) {
     return parts.join('\n\n--------------------------------------------------\n\n');
 }
 
-function syncCompletedRelayToArchive(item, now, threeDaysMs) {
+function formatArchiveAuthorCredit(item) {
+            if (!item || typeof item !== 'object') return '';
+            const totalCh = Number(item.totalCh) || (Array.isArray(item.chapters) ? item.chapters.length : 1);
+            const isCreator = item.type === 'creator';
+            const singleAuthor = String(item.creatorName || item.author || '').trim() || 'Pioneer';
+
+            if (isCreator) {
+                return `총 ${totalCh}화 · ${singleAuthor}`;
+            }
+
+            const chapters = Array.isArray(item.chapters) ? item.chapters : [];
+            const ch1 = chapters.find(c => Number(c.ch) === 1);
+            const firstAuthor = String((ch1 && ch1.author) || item.firstAuthor || item.creatorName || item.author || 'Pioneer').trim() || 'Pioneer';
+
+            const participantSet = new Set();
+            if (firstAuthor) participantSet.add(firstAuthor);
+            chapters.forEach(c => {
+                const a = String(c.author || '').trim();
+                if (a) participantSet.add(a);
+            });
+            if (Array.isArray(item.contributors)) {
+                item.contributors.forEach(a => {
+                    const name = String(a || '').trim();
+                    if (name) participantSet.add(name);
+                });
+            }
+
+            let extraCount = 0;
+            if (typeof item.otherAuthorsCount === 'number' && Number.isFinite(item.otherAuthorsCount)) {
+                extraCount = Math.max(0, item.otherAuthorsCount);
+            } else if (typeof item.totalParticipants === 'number' && Number.isFinite(item.totalParticipants)) {
+                extraCount = Math.max(0, item.totalParticipants - 1);
+            } else {
+                extraCount = Math.max(0, participantSet.size - 1);
+            }
+
+            if (extraCount <= 0) {
+                return `총 ${totalCh}화 · ${firstAuthor}`;
+            }
+            return `총 ${totalCh}화 · ${firstAuthor} 외 ${extraCount}명`;
+        }
+
+        function updateArchiveReaderCreditDisplay(item, chObj = null) {
+            const authorIndicator = document.getElementById('archiveChapterAuthorIndicator');
+            if (!authorIndicator || !item) return;
+            const summaryLine = formatArchiveAuthorCredit(item);
+            if (chObj && chObj.author) {
+                authorIndicator.innerText = `${summaryLine} (이 회차 작가: ${chObj.author})`;
+            } else {
+                authorIndicator.innerText = summaryLine;
+            }
+        }
+
+        function syncCompletedRelayToArchive(item, now, threeDaysMs) {
     if (!item || item.phase !== 'completed') return false;
     if (!item.completedAt) item.completedAt = now;
 
@@ -2806,7 +2877,7 @@ function parseArchiveMeta(item) {
             const adminMenuBtn = document.getElementById('adminMenuButton'); // 햄버거 메뉴 안의 관리자 버튼 ID (또는 해당 버튼의 부모/클래스)
             if (adminMenuBtn) {
                 if (subAdminList.includes(currentUserId)) {
-                    adminMenuBtn.style.display = 'block'; // 관리자면 보이기
+                    adminMenuBtn.style.display = 'flex'; // 관리자면 보이기
                 } else {
                     adminMenuBtn.style.display = 'none';  // 일반 유저면 숨기기!
                 }
@@ -3963,16 +4034,26 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
         function renderArchiveHubHero() {
             const heroShowcase = document.getElementById('archiveHeroShowcase');
             if (!heroShowcase) return;
+            const heroItem = (typeof archiveDataList !== 'undefined' && Array.isArray(archiveDataList) && archiveDataList.length > 0)
+                ? (archiveDataList.find(a => a.id === 'arc_01') || archiveDataList[0])
+                : null;
+            const heroId = heroItem ? heroItem.id : 'arc_01';
+            const heroTitle = heroItem ? heroItem.title : '심해의 소용돌이 속에서';
+            const heroNation = heroItem ? (heroItem.flag || heroItem.nation || '🇰🇷') : '🇰🇷';
+            const heroGenre = heroItem ? (heroItem.genre || '공상 과학') : '공상 과학';
+            const heroDesc = heroItem ? (heroItem.desc || '심해 10,000m 바닥에서 발견된 정체불명의 외계 구조물...') : '심해 10,000m 바닥에서 발견된 정체불명의 외계 구조물...';
+            const heroCredit = heroItem ? formatArchiveAuthorCredit(heroItem) : '총 1화 · OceanMaster';
+            const safeHeroTitle = String(heroTitle).replace(/'/g, "\\'");
             heroShowcase.innerHTML = `
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; gap: 6px; align-items: center;">
                         <span class="tag" style="background:rgba(245,158,11,0.2); color:var(--gold-star); border:1px solid rgba(245,158,11,0.4);">⭐ BESTSELLER DISPLAY</span>
-                        <span class="tag tag-meta">🇰🇷 공상 과학</span>
+                        <span class="tag tag-meta">${heroNation} ${heroGenre}</span>
                     </div>
-                    <h2 style="font-size: 1.25rem; font-weight: 900; color: #fff;">심해의 소용돌이 속에서</h2>
-                    <div style="font-size: 0.82rem; color: var(--primary-cyan); font-weight: 700;">작가 : OceanMaster 외</div>
-                    <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5;">"심해 10,000m 바닥에서 발견된 정체불명의 외계 구조물..."</p>
-                    <button class="btn btn-primary" style="margin-top: 8px;" onclick="buyAndReadArchive('arc_01', '심해의 소용돌이 속에서', 0.5)">📖 베스트셀러 작품 읽기 (0.5 PI)</button>
+                    <h2 style="font-size: 1.25rem; font-weight: 900; color: #fff;">${heroTitle}</h2>
+                    <div style="font-size: 0.82rem; color: var(--primary-cyan); font-weight: 700;">${heroCredit}</div>
+                    <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5;">"${heroDesc}"</p>
+                    <button class="btn btn-primary" style="margin-top: 8px;" onclick="buyAndReadArchive('${heroId}', '${safeHeroTitle}', 0.5)">📖 베스트셀러 작품 읽기 (0.5 PI)</button>
                 </div>
             `;
         }
@@ -4091,7 +4172,7 @@ function renderArchiveList(page) {
                             <span>·</span>
                             <span style="color: var(--warning-orange); font-weight: 700;">${genreLabel}</span>
                             <span>·</span>
-                            <span>총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
+                            <span style="color: var(--text-bright); font-weight: 600;">${formatArchiveAuthorCredit(item)}</span>
                         </div>
                     </div>
                     <span class="board-col-action"><button type="button" class="board-mini-btn">도서 읽기</button></span>
@@ -4113,6 +4194,7 @@ function renderArchiveList(page) {
                         </div>
                     </div>
                     <div class="title-with-flag"><span class="flag-badge">${item.flag || '🇰🇷'}</span><h3>${item.title}</h3></div>
+                    <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)}</div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
                     <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${item.id}', '${safeTitle}', 0.5)">📖 도서 읽기 (0.5 PI)</button>
                 </div>
@@ -4179,7 +4261,7 @@ function renderArchiveList(page) {
 
     if (currentChObj) {
         if (chIndicator) chIndicator.innerText = `제 ${currentChObj.ch}화 : ${currentChObj.title}`;
-        if (authorIndicator) authorIndicator.innerText = `작가 : ${currentChObj.author}`;
+        updateArchiveReaderCreditDisplay(item, currentChObj);
         
         if (viewAll) {
             let fullText = '';
@@ -4328,10 +4410,126 @@ function applyBlindToLocalContent(contentId, parentId = null, targetCh = null, s
             const adminIdElem = document.getElementById('adminCurrentUserId');
             if (adminIdElem) adminIdElem.innerText = currentUserId;
 
+            // 마스터 관리자(wnalsdud88) 전용 플랫폼 수익 카드 노출 및 잔액 조회
+            const platformCard = document.getElementById('adminPlatformEarningsCard');
+            if (platformCard) {
+                if (currentUserId === 'wnalsdud88') {
+                    platformCard.style.display = 'block';
+                    fetchPlatformEarningsFromServer();
+                } else {
+                    platformCard.style.display = 'none';
+                }
+            }
+
             // 관리자 대시보드 내 통합 콘텐츠 관리 리스트 렌더링
             renderAdminContentList();
             
             openModal('adminDashboardModal');
+        }
+
+        async function fetchPlatformEarningsFromServer() {
+            if (currentUserId !== 'wnalsdud88') return;
+            const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                ? BACKEND_URL
+                : 'https://deep-blue-server.onrender.com';
+
+            try {
+                const res = await fetch(`${baseUrl}/api/admin/platform-earnings?author=${encodeURIComponent(currentUserId)}`, {
+                    headers: { 'x-author': currentUserId },
+                    cache: 'no-store'
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    console.warn('⚠️ 플랫폼 수익 조회 실패:', data.message || res.status);
+                    return;
+                }
+
+                const claimableEl = document.getElementById('adminPlatformClaimablePi');
+                const earnedEl = document.getElementById('adminPlatformTotalEarnedPi');
+                const withdrawnEl = document.getElementById('adminPlatformTotalWithdrawnPi');
+                const histEl = document.getElementById('adminPlatformHistoryList');
+
+                if (claimableEl) claimableEl.innerText = `${Number(data.platformClaimablePi || 0).toFixed(4)} PI`;
+                if (earnedEl) earnedEl.innerText = `${Number(data.totalEarnedPi || 0).toFixed(4)} PI`;
+                if (withdrawnEl) withdrawnEl.innerText = `${Number(data.totalWithdrawnPi || 0).toFixed(4)} PI`;
+
+                if (histEl) {
+                    const list = Array.isArray(data.history) ? [...data.history].reverse().slice(0, 10) : [];
+                    if (list.length === 0) {
+                        histEl.innerHTML = `<div style="padding: 4px 0; color: var(--text-sub);">• 아직 플랫폼 수익 적립/출금 내역이 없습니다.</div>`;
+                    } else {
+                        histEl.innerHTML = list.map(h => {
+                            const isClaim = h.type === 'platform_claim';
+                            const label = isClaim
+                                ? `📤 플랫폼 수익 출금 (실수령 ${Number(h.netAmount || 0).toFixed(4)} PI)`
+                                : `💰 ${h.seriesTitle || '오리지널'} ${h.episodeNumber || ''}화 수수료 (+${Number(h.amount || 0).toFixed(4)} PI)`;
+                            return `<div style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.06);">${label}</div>`;
+                        }).join('');
+                    }
+                }
+            } catch (err) {
+                console.warn('⚠️ 플랫폼 수익 조회 통신 오류:', err);
+            }
+        }
+
+        async function claimPlatformEarnings() {
+            if (currentUserId !== 'wnalsdud88') {
+                alert("❌ 마스터 관리자(wnalsdud88)만 플랫폼 수익을 출금할 수 있습니다.");
+                return;
+            }
+
+            const NETWORK_FEE_PI = 0.01;
+            const resolvedPiUid = await ensurePiUidForClaim();
+            if (!resolvedPiUid) {
+                alert("⚠️ Pi 지갑 UID가 확인되지 않았습니다. Pi 브라우저에서 지갑 연동을 먼저 진행해 주세요.");
+                return;
+            }
+
+            const btn = document.getElementById('btnClaimPlatformEarnings');
+            if (btn) btn.disabled = true;
+
+            const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                ? BACKEND_URL
+                : 'https://deep-blue-server.onrender.com';
+
+            try {
+                const res = await fetch(`${baseUrl}/api/admin/platform-earnings/claim`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-author': currentUserId
+                    },
+                    body: JSON.stringify({
+                        author: currentUserId,
+                        piUid: resolvedPiUid,
+                        networkFeePi: NETWORK_FEE_PI
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || !data.success) {
+                    alert(data.message || '플랫폼 수익 출금에 실패했습니다.');
+                    await fetchPlatformEarningsFromServer();
+                    return;
+                }
+
+                const grossAmount = Number(data.grossAmount || 0);
+                const feeAmount = Number(data.feeAmount ?? NETWORK_FEE_PI);
+                const netAmount = Number(data.netAmount || 0);
+                const txInfo = data.txid ? `
+TXID: ${data.txid}` : (data.paymentId ? `
+Payment ID: ${data.paymentId}` : '');
+
+                alert(`🎉 플랫폼 수익 Pi A2U 전송이 완료되었습니다!
+총 출금 요청액: ${grossAmount.toFixed(4)} PI
+전송 수수료: -${feeAmount.toFixed(2)} PI
+실수령액: ${netAmount.toFixed(4)} PI${txInfo}`);
+                await fetchPlatformEarningsFromServer();
+            } catch (err) {
+                console.error('❌ 플랫폼 수익 출금 오류:', err);
+                alert("❌ 서버 통신 오류로 플랫폼 수익 출금에 실패했습니다.");
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
 
         // 📋 관리자용 신고/블라인드 목록 렌더링 (누적 20회 신고 시 자동 블라인드 처리, 수동 삭제 없음)
@@ -5879,7 +6077,7 @@ function requestChapterPaymentPi(metadata = {}) {
             onReadyForServerApproval: async function (paymentId) {
                 console.log('▶ 서버 승인 요청(approve):', paymentId);
                 try {
-                    const res = await fetch(`${BACKEND_URL}/api/pi/approve`, {
+                    const res = await fetch(`${BACKEND_URL}/api/payments/approve`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -5898,7 +6096,7 @@ function requestChapterPaymentPi(metadata = {}) {
             onReadyForServerCompletion: async function (paymentId, txid) {
                 console.log('▶ 서버 완료 요청(complete):', { paymentId, txid });
                 try {
-                    const res = await fetch(`${BACKEND_URL}/api/pi/complete`, {
+                    const res = await fetch(`${BACKEND_URL}/api/payments/complete`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -6014,6 +6212,8 @@ async function checkEpisodePurchased({ seriesId, seriesTitle, episodeNumber, use
                         await authenticatePiWithPayments();
                     }
                 }
+                const activeUser = typeof currentUserId !== 'undefined' ? currentUserId : '';
+                const activePiUid = currentPiUid || localStorage.getItem('deep_blue_pi_uid') || '';
                 await requestChapterPaymentPi({
                     type: 'original_episode',
                     purpose: 'original_episode',
@@ -6023,7 +6223,8 @@ async function checkEpisodePurchased({ seriesId, seriesTitle, episodeNumber, use
                     author: targetCreator ? (targetCreator.author || '') : '',
                     chapterNum: chNum,
                     episodeNumber: chNum,
-                    userId: typeof currentUserId !== 'undefined' ? currentUserId : ''
+                    userId: activeUser,
+                    readerUid: activePiUid || activeUser
                 });
                 markEpisodePurchasedLocal({
                     seriesId: targetCreator ? (targetCreator.id || '') : '',
