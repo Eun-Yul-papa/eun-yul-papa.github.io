@@ -1699,8 +1699,7 @@ div[id$="-card-container"] p {
             const nonSpaceLen = Array.from(str.replace(/\s+/g, '')).length;
             if (nonSpaceLen === 0) return true;
             // 전체 문자 중 공백 비율이 60% 초과이거나 한 칸에 10연속 이상 공백/줄바꿈이 있으면 도배로 판정
-            if (/ {10,}|
-{6,}/.test(str)) return true;
+            if (/ {10,}|\n{6,}/.test(str)) return true;
             if (rawLen >= 20 && (nonSpaceLen / rawLen) < 0.4) return true;
             return false;
         }
