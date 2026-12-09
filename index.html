@@ -1677,23 +1677,17 @@ div[id$="-card-container"] p {
         function sanitizeInputText(str, options = {}) {
             if (typeof str !== 'string') return '';
             const preserveNewlines = Boolean(options.preserveNewlines);
-            let normalized = str.replace(/
-/g, '
-');
+            let normalized = str.replace(/\r\n/g, '\n');
             if (preserveNewlines) {
                 normalized = normalized
-                    .replace(/[ 	]+/g, ' ')
-                    .replace(/
-{3,}/g, '
-
-')
+                    .replace(/[^\S\n]+/g, ' ')
+                    .replace(/\n{3,}/g, '\n\n')
                     .trim();
             } else {
                 normalized = normalized.replace(/\s+/g, ' ').trim();
             }
             return normalized;
         }
-
         function getEffectiveLength(str, options = {}) {
             return Array.from(sanitizeInputText(str, options)).length;
         }
