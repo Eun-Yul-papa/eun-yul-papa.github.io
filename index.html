@@ -4334,9 +4334,7 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
     });
     container.innerHTML = html;
 }
-            buyAndReadArchive(heroItem.id, heroItem.title, getArchiveBookPrice(heroItem));
-        }
-
+            
 function renderArchiveList(page) {
     const container = document.getElementById('archive-card-container');
     const paginationContainer = document.getElementById('archive-pagination-container');
