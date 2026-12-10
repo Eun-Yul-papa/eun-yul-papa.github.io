@@ -3443,7 +3443,7 @@ async function clearAllAlarms() {
         function renderAllSubscriptionActivities() {
             // (1) 팔로잉 작가
             const writerBody = document.getElementById('subWriterAccordion');
-            const writerHeader = document.querySelector('[onclick="toggleModalAccordion('subWriterAccordion')"] span');
+            const writerHeader = document.querySelector("[onclick=\"toggleModalAccordion('subWriterAccordion')\"] span");
             if (writerHeader) writerHeader.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
             if (writerBody) {
                 writerBody.innerHTML = followingWriters.length === 0
