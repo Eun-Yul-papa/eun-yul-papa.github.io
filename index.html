@@ -769,34 +769,30 @@ div[id$="-card-container"] p {
                 <div class="hub-guide-card">
                     <div style="font-size: 1.15rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 10px;">✍️ 스토리 릴레이 참여 가이드</div>
                     <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;">
-                        <div style="margin-bottom: 12px;">독자와 작가가 집단지성을 모아 하나의 완결작을 함께 만들어가는 Web3 릴레이 창작 공간입니다.</div>
-                        <div style="font-weight: 800; color: var(--primary-cyan); margin-bottom: 8px;">🚀 스토리 참여 방법</div>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <div><b>STEP0 : 누구나 첫 스토리 개설 (무료)</b></div>
-                            <div><b>STEP1 :집필 경쟁 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 참여 (참가보증금 1.0 PI)</span></div>
-                            <div><b>STEP2 :열람 및 투표 (3일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">누구나 열람 및 투표 (무료)</span></div>
-                            <div><b>STEP3 :우승글 다음회차 확정 및 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">우승 작가 보증금풀 전액수여</span></div>
-                            <div><b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
-                        </div>
+                        스토리 릴레이는 독자와 작가가 집단지성을 모아 하나의 완결작을 만들어가는 웹3 창작 공간입니다.<br>
+                        • <b>0단계 (스토리 개설)</b>: 누구나 첫 스토리 개설 (0 PI 무료)<br>
+                        • <b>1단계 (집필 경쟁 - 5일)</b>: 회차당 최대 10명 작가 경쟁 (보증금 1.0 PI)<br>
+                        • <b>2단계 (열람 & 투표 - 3일)</b>: 모든 독자 자유로운 열람 및 투표 (무료)<br>
+                        • <b>3단계 (우승 정산)</b>: 채택 작가 보증금 풀 전액(100%) 획득! 완결 시 지분 자동 분배.
                     </div>
                 </div>
                 <div class="hub-action-btn-card" onclick="openModal('createModal')">
                     <div>
                         <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">+ 새 스토리 릴레이 개설하기 (무료)</div>
-                        <div style="font-size: 0.78rem; color: var(--text-sub);">흥미진진한 릴레이를 시작하세요.</div>
+                        <div style="font-size: 0.78rem; color: var(--text-sub);">나만의 첫 화와 소제목으로 새로운 릴레이를 시작하세요.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--primary-cyan);">개설 ➔</div>
                 </div>
                 <div class="hub-action-btn-card" onclick="showRelayListView('write')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📖릴레이 참여 가능한 글목록 보기 <br>(<span id="relayWriteCountBadge">1건</span> 진행 중)</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📖 이어쓰기 참여 가능한 글 목록 보기 (<span id="relayWriteCountBadge">1건</span> 진행 중)</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">집필 경쟁이 진행 중인 릴레이에 도전하세요.</div>
                     </div>
-                    <div style="font-weight: 700; color: var(--success-green);">목록보기 ➔</div>
+                    <div style="font-weight: 700; color: var(--success-green);">목록 보기 ➔</div>
                 </div>
                 <div class="hub-action-btn-card" onclick="showRelayListView('vote')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--warning-orange); margin-bottom: 2px;">🗳️릴레이 후보에 투표하기 <br>(<span id="relayVoteCountBadge">1건</span> 진행 중)</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--warning-orange); margin-bottom: 2px;">🗳️ 투표 가능한 릴레이 후보 글목록 (<span id="relayVoteCountBadge">1건</span> 진행 중)</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">독자로 참여하여 마음에 드는 후보작에 투표하세요.</div>
                     </div>
                     <div style="font-weight: 700; color: var(--warning-orange);">투표소 ➔</div>
@@ -843,30 +839,25 @@ div[id$="-card-container"] p {
                 <div class="hub-guide-card">
                     <div style="font-size: 1.15rem; font-weight: 800; color: var(--success-green); margin-bottom: 10px;">🎨 오리지널 시리즈 연재 가이드</div>
                     <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;">
-                        <div style="margin-bottom: 12px;">한 명의 작가가 이야기의 중심이 되어 끝까지 이끌어가는 나만의 연재 소설 공간입니다.</div>
-                        <div style="font-weight: 800; color: var(--success-green); margin-bottom: 8px;">🚀 연재 및 이용 방법</div>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            <div><b>STEP 0. 누구나 무료로 창작</b></div>
-                            <div><b>STEP 1. 첫 화 무료 공개</b></div>
-                            <div><b>STEP 2. 유료 연재(2화부터)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">구독료 : 챕터당 0.1 PI</span></div>
-                            <div><b>STEP 3. 작가 수익 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">작가 배분 : 결제 수익의 95%<br>플랫폼 배분 : 결제 수익의 5%</span></div>
-                            <div><b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span></div>
-                        </div>
+                        <b>한 사람의 작가가 한 스토리의 주인공이 되어 끝까지 끌고 가는 나만의 연재 소설 공간입니다!</b><br>
+                        • <b>첫 회 무료 공개</b>: 독자 누구나 부담 없이 작품을 무료로 감상할 수 있습니다.<br>
+                        • <b>2화부터 유료 연재</b>: 챕터당 0.1 PI로 작가를 후원하며 몰입감 있게 즐깁니다.<br>
+                        • <b>창작자 정산</b>: 독자 결제 수익 투명 분배(작가 95% / 플랫폼 5%) + 완결 시 RWA/NFT 지분 획득.
                     </div>
                 </div>
                 <div class="hub-action-btn-card" onclick="openModal('createCreatorModal')">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">★오리지널 작품 연재 시작하기(무료)</div>
-                        <div style="font-size: 0.78rem; color: var(--text-sub);">상상력 가득한 작가로 데뷔하세요.</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">+ 새로운 오리지널 작품 연재 시작하기 (무료)</div>
+                        <div style="font-size: 0.78rem; color: var(--text-sub);">작품 제목과 1화 소제목을 입력하고 작가로 데뷔하세요.</div>
                     </div>
-                    <div style="font-weight: 700; color: var(--success-green);">연재시작 ➔</div>
+                    <div style="font-weight: 700; color: var(--success-green);">연재 시작 ➔</div>
                 </div>
                 <div class="hub-action-btn-card" onclick="showCreatorListView()">
                     <div>
-                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📚오리지널 작품 연재중 목록보기<br>(현재 <span id="creatorListCountBadge">1건</span> 연재 중)</div>
+                        <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📚 전체 오리지널 시리즈 목록 보기 (<span id="creatorListCountBadge">1건</span> 연재 중)</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">크리에이터들이 연재 중인 명작들을 탐색하세요.</div>
                     </div>
-                    <div style="font-weight: 700; color: var(--primary-cyan);">목록보기 ➔</div>
+                    <div style="font-weight: 700; color: var(--primary-cyan);">목록 보기 ➔</div>
                 </div>
             </div>
 
@@ -905,15 +896,15 @@ div[id$="-card-container"] p {
         </div>
 
         <!-- 블루 아카이브 허브 & 목록 섹션 -->
-         <div id="archive-section" style="display: none;">
+        <div id="archive-section" style="display: none;">
             <div id="archiveHubView" class="hub-container">
                 <div class="hub-guide-card">
-                    <div style="font-size: 1.15rem; font-weight: 800; color: #7dd3fc; margin-bottom: 10px;">🏛️블루 아카이브(Digital Library) 안내</div>
+                    <div style="font-size: 1.15rem; font-weight: 800; color: #7dd3fc; margin-bottom: 10px;">🏛️ 블루 아카이브 (Digital Library) 열람 안내</div>
                     <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;">
-                        <div style="margin-bottom: 10px;">릴레이와 오리지널에서 완결된 작품을 소장하고 평가하는 디지털 도서관입니다.</div>
-                        • <b>분량 구분:</b> 단편 (5~10화) / 장편 (11화 이상)<br>
-                        • <b>소장 요금:</b> 단편 0.5 PI / 장편 1.0 PI<br>
-                        • <b>수익 분배:</b> 참여 작가(진) 95% 지분 분배 / 플랫폼 5%
+                        릴레이와 오리지널에서 완결된 작품은 자동으로 아카이브에 진열됩니다.<br>
+                        • <b>분량 구분</b>: 단편 (5~10화) / 장편 (11화 이상)<br>
+                        • <b>구독료</b>: 단편 0.5 / 장편 1.0 PI<br>
+                        • 💎 <b>지분 수익 분배 안내</b>: 완결작 결제 금액의 95%는 참여 작가 혹은 작가진에게 지분율에 따라 자동 분배되며, 5%는 플랫폼에 기여됩니다.
                     </div>
                 </div>
 
@@ -924,15 +915,15 @@ div[id$="-card-container"] p {
                         <div style="font-size: 0.98rem; font-weight: 800; color: var(--primary-cyan); margin-bottom: 2px;">📖 스토리 릴레이 완결작 보기</div>
                         <div style="font-size: 0.78rem; color: var(--text-sub);">집단지성으로 완성된 릴레이 명작들을 모아봅니다.</div>
                     </div>
-                    <div style="font-weight: 700; color: var(--primary-cyan);">목록보기 ➔</div>
+                    <div style="font-weight: 700; color: var(--primary-cyan);">목록 보기 ➔</div>
                 </div>
 
                 <div class="hub-action-btn-card" onclick="showArchiveFilteredList('creator')">
                     <div>
                         <div style="font-size: 0.98rem; font-weight: 800; color: var(--success-green); margin-bottom: 2px;">📚 오리지널 시리즈 완결작 보기</div>
-                        <div style="font-size: 0.78rem; color: var(--text-sub);">작가들의 독창적인 오리지널 명작들을 모아봅니다.</div>
+                        <div style="font-size: 0.78rem; color: var(--text-sub);">작가들의 독창적인 완결 오리지널 명작들을 모아봅니다.</div>
                     </div>
-                    <div style="font-weight: 700; color: var(--success-green);">목록보기 ➔</div>
+                    <div style="font-weight: 700; color: var(--success-green);">목록 보기 ➔</div>
                 </div>
             </div>
 
@@ -1139,6 +1130,9 @@ div[id$="-card-container"] p {
                 <button class="btn btn-primary" id="btnVoteThisCandidate" style="flex:2;">🗳️ 이 글에 투표하기</button>
                 <button class="btn btn-outline" id="btnReportCandidate" style="flex:1; border-color:var(--danger-red); color:var(--danger-red);" onclick="triggerReportAction('cand_active', '릴레이 후보작')">🚨 신고</button>
             </div>
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 8px;" onclick="openActiveRelayCommentModal()">
+                💬 댓글 소통방 입장하기
+            </button>
             <button class="btn btn-outline" id="btnBackFromCandidateReader" style="margin-top: 8px;" onclick="closeModal('candidateReaderModal'); openModal('readVoteModal');">목록으로 돌아가기</button>
         </div>
     </div>
@@ -1186,10 +1180,7 @@ div[id$="-card-container"] p {
                 <button class="close-btn" onclick="closeModal('noticeModal')">✕</button>
             </div>
             <div id="adminNoticeWriteBox" style="display: none; background: rgba(251,191,36,0.08); border: 1px dashed var(--warning-orange); padding: 12px; border-radius: 12px; margin-bottom: 14px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
-                    <div id="adminNoticeFormLabel" style="font-size: 0.8rem; font-weight: 800; color: var(--warning-orange);">👑 관리자 공지사항 등록 (wnalsdud88)</div>
-                    <button type="button" id="btnCancelNoticeEdit" style="display:none; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:var(--text-sub); padding:3px 8px; border-radius:6px; font-size:0.72rem; cursor:pointer;" onclick="cancelNoticeEdit()">수정 취소</button>
-                </div>
+                <div id="adminNoticeFormHeader" style="font-size: 0.8rem; font-weight: 800; color: var(--warning-orange); margin-bottom: 8px;">👑 관리자 공지사항 등록 (wnalsdud88 전용)</div>
                 <input type="hidden" id="editingNoticeId" value="">
                 <div class="form-group" style="margin-bottom: 8px;">
                     <input type="text" class="form-control" id="inputNoticeTitle" maxlength="150" oninput="updateCharCounterUI(this, 'notice-title-count', 0, 150)" placeholder="공지사항 제목 (최대 150자)...">
@@ -1199,7 +1190,10 @@ div[id$="-card-container"] p {
                     <textarea class="form-control" id="inputNoticeContent" maxlength="10000" style="min-height: 110px;" oninput="updateCharCounterUI(this, 'notice-content-count', 0, 10000, 'btn-submit-notice')" placeholder="공지사항 본문 (최대 10,000자)..."></textarea>
                     <div class="byte-counter-info"><span class="guide-text">최대 10,000자 (실질 내용 1자 이상)</span><span class="byte-status" id="notice-content-count">0 / 10,000자</span></div>
                 </div>
-                <button class="btn btn-primary" id="btn-submit-notice" style="margin: 0; padding: 8px;" disabled onclick="submitNoticePost()">📢 공지사항 등록</button>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn btn-primary" id="btn-submit-notice" style="margin: 0; padding: 8px; flex:1;" disabled onclick="submitNoticePost()">📢 공지사항 등록</button>
+                    <button type="button" class="btn btn-outline" id="btn-cancel-edit-notice" style="margin: 0; padding: 8px; width: auto; display: none;" onclick="cancelEditNoticePost()">취소</button>
+                </div>
             </div>
             <div id="noticeListContainer" style="max-height: 300px; overflow-y: auto; font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;">
                 <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
@@ -1305,6 +1299,7 @@ div[id$="-card-container"] p {
                     <button class="page-btn" onclick="adjustFontSize(1)">A+</button>
                 </div>
             </div>
+
 
             <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;" id="archiveReaderTopNav">
                 <button class="page-btn" onclick="moveArchiveChapter(-1)">◀ 이전화</button>
@@ -1533,9 +1528,6 @@ div[id$="-card-container"] p {
             
             <!-- 3. 하단 액션 버튼 영역 (이어쓰기 참가하기 1.0 PI / 투표 버튼 동적 생성) -->
             <div class="button-group" style="flex-direction: column;" id="integratedButtonContainer"></div>
-            <button type="button" class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 8px;" onclick="openActiveRelayCommentRoom()">
-                💬 작품 댓글 소통방 입장하기
-            </button>
 
             <!-- 3-1. 슬롯 확보 시 바로 열리는 작성 창 -->
             <div id="integratedInlineEditor" style="display: none; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(56,189,248,0.22);">
@@ -1562,6 +1554,10 @@ div[id$="-card-container"] p {
                 </div>
             </div>
             
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 10px;" onclick="openActiveRelayCommentModal()">
+                💬 댓글 소통방 입장하기
+            </button>
+
             <!-- 고정 하단 버튼 (중복 제거 완료) -->
             <button class="btn btn-outline" style="margin-top: 8px;" onclick="closeRelayDetailModal()">닫기</button>
         </div>
@@ -1589,11 +1585,12 @@ div[id$="-card-container"] p {
             </div>
             <div id="creatorChapterListContainer"></div>
             
-            <button type="button" class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 12px;" onclick="openActiveCreatorCommentRoom()">
-                💬 작품 댓글 소통방 입장하기
-            </button>
-            <button class="btn btn-primary" id="btnContinueCreatorWrite" style="margin-top: 10px; background: var(--success-green); color: #020916; display: none;" onclick="openCreatorContinueWriteModal()">
+            <button class="btn btn-primary" id="btnContinueCreatorWrite" style="margin-top: 14px; background: var(--success-green); color: #020916; display: none;" onclick="openCreatorContinueWriteModal()">
                 ✍️ 다음 회차 연재하기 
+            </button>
+
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 10px;" onclick="openActiveCreatorCommentModal()">
+                💬 댓글 소통방 입장하기
             </button>
             
             <button class="btn btn-outline" style="margin-top: 8px;" onclick="closeModal('creatorReadModal')">닫기</button>
@@ -1650,7 +1647,11 @@ div[id$="-card-container"] p {
             </div>
             <div class="reader-body theme-dark notranslate" id="singleReaderBody"></div>
             
-            <div class="button-group" style="margin-top: 14px;">
+            <button class="btn btn-outline" style="border-color: var(--success-green); color: var(--success-green); margin-top: 12px;" onclick="openActiveCreatorCommentModal()">
+                💬 댓글 소통방 입장하기
+            </button>
+
+            <div class="button-group" style="margin-top: 8px;">
                 <button class="btn btn-outline" style="flex:2;" onclick="openCreatorReadModalFromReader()">목록으로</button>
                 <button class="btn btn-outline" id="btnReportCreatorSingle" style="flex:1; border-color:var(--danger-red); color:var(--danger-red);" onclick="triggerReportAction('creator_single', '오리지널 회차')">🚨 신고</button>
             </div>
@@ -1800,7 +1801,7 @@ div[id$="-card-container"] p {
                 nation: 'KR',
                 totalCh: 8,
                 isLong: false,
-                views: 0,
+                views: 142,
                 ratingSum: 0,
                 ratingCount: 0,
                 timestamp: Date.now() - 100000000,
@@ -2062,41 +2063,161 @@ function formatArchiveAuthorCredit(item) {
             return `총 ${totalCh}화 · ${firstAuthor} 외 ${extraCount}명`;
         }
 
-        function updateArchiveReaderCreditDisplay(item, chObj = null) {
-            const authorIndicator = document.getElementById('archiveChapterAuthorIndicator');
-            if (!authorIndicator || !item) return;
-            const summaryLine = formatArchiveAuthorCredit(item);
-            if (chObj && chObj.author) {
-                authorIndicator.innerText = `${summaryLine} (이 회차 작가: ${chObj.author})`;
+        function getRelayFirstAuthorAndExtraCount(item) {
+            const chapters = Array.isArray(item?.chapters) ? item.chapters : [];
+            const ch1 = chapters.find(c => Number(c.ch) === 1);
+            const firstAuthor = String((ch1 && ch1.author) || item?.firstAuthor || item?.creatorName || item?.author || 'Pioneer').trim() || 'Pioneer';
+            const participantSet = new Set();
+            if (firstAuthor) participantSet.add(firstAuthor);
+            chapters.forEach(c => {
+                const a = String(c.author || '').trim();
+                if (a) participantSet.add(a);
+            });
+            if (Array.isArray(item?.contributors)) {
+                item.contributors.forEach(a => {
+                    const name = String(a || '').trim();
+                    if (name) participantSet.add(name);
+                });
+            }
+            let extraCount = 0;
+            if (typeof item?.otherAuthorsCount === 'number' && Number.isFinite(item.otherAuthorsCount)) {
+                extraCount = Math.max(0, item.otherAuthorsCount);
+            } else if (typeof item?.totalParticipants === 'number' && Number.isFinite(item.totalParticipants)) {
+                extraCount = Math.max(0, item.totalParticipants - 1);
             } else {
-                authorIndicator.innerText = summaryLine;
+                extraCount = Math.max(0, participantSet.size - 1);
+            }
+            return { firstAuthor, extraCount };
+        }
+
+        function updateArchiveReaderCreditDisplay(item, chObj = null, viewAll = false) {
+            const chIndicator = document.getElementById('archiveChapterIndicator');
+            const authorIndicator = document.getElementById('archiveChapterAuthorIndicator');
+            if (!item) return;
+
+            const isCreatorBook = (item.type === 'creator');
+
+            if (isCreatorBook) {
+                // 8번: 오리지널 완결 본문읽기 모달
+                if (viewAll) {
+                    // 한번에 전체회차 표기: 상단에 소제목 및 작가이름 표기 없음
+                    if (chIndicator) {
+                        chIndicator.style.display = 'none';
+                        chIndicator.innerText = '';
+                    }
+                    if (authorIndicator) {
+                        authorIndicator.style.display = 'none';
+                        authorIndicator.innerText = '';
+                    }
+                } else {
+                    // 단일 회차별 보기: 각 회차 소제목만 보기
+                    if (chIndicator) {
+                        chIndicator.style.display = 'block';
+                        chIndicator.innerText = chObj
+                            ? `제 ${chObj.ch}화 : ${chObj.title || ''}`
+                            : '';
+                    }
+                    if (authorIndicator) {
+                        authorIndicator.style.display = 'none';
+                        authorIndicator.innerText = '';
+                    }
+                }
+                return;
+            }
+
+            // 7번: 아카이브 릴레이 완결 본문읽기 모달
+            if (viewAll) {
+                // 한번에 전체회차 보기: 소제목은 없애고, 상단에 '1화 작가 외 O명'만 표기
+                if (chIndicator) {
+                    chIndicator.style.display = 'none';
+                    chIndicator.innerText = '';
+                }
+                if (authorIndicator) {
+                    const { firstAuthor, extraCount } = getRelayFirstAuthorAndExtraCount(item);
+                    authorIndicator.style.display = 'block';
+                    authorIndicator.innerText = extraCount > 0
+                        ? `${firstAuthor} 외 ${extraCount}명`
+                        : `${firstAuthor}`;
+                }
+            } else {
+                // 단일 회차별 보기: 각 회차 소제목, 작가 이름만 표기
+                if (chIndicator) {
+                    chIndicator.style.display = 'block';
+                    chIndicator.innerText = chObj
+                        ? `제 ${chObj.ch}화 : ${chObj.title || ''}`
+                        : '';
+                }
+                if (authorIndicator) {
+                    const chAuthor = (chObj && chObj.author) ? chObj.author : (item.creatorName || 'Pioneer');
+                    authorIndicator.style.display = 'block';
+                    authorIndicator.innerText = `작가 : ${chAuthor}`;
+                }
+            }
+        }
+
+        function purgeRelayDraftsForWork(relayId) {
+            if (!relayId) return;
+            try {
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const k = localStorage.key(i);
+                    if (k && (k === `relay_draft_${relayId}` || k.startsWith(`relay_draft_${relayId}_`))) {
+                        keysToRemove.push(k);
+                    }
+                }
+                keysToRemove.forEach(k => localStorage.removeItem(k));
+            } catch (_) {}
+
+            if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
+                const beforeLen = relayDrafts.length;
+                relayDrafts = relayDrafts.filter(
+                    d => !(String(d.relayId) === String(relayId) && (!d.author || d.author === currentUserId))
+                );
+                if (relayDrafts.length !== beforeLen) {
+                    localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+                    if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
+                }
             }
         }
 
         function syncCompletedRelayToArchive(item, now, threeDaysMs) {
     if (!item || item.phase !== 'completed') return false;
+    purgeRelayDraftsForWork(item.id);
     if (!item.completedAt) item.completedAt = now;
 
     if (now - item.completedAt >= threeDaysMs) {
-        const archiveId = 'arc_' + item.id;
-        if (typeof archiveDataList !== 'undefined' && !archiveDataList.some(a => a.id === archiveId)) {
+        const archiveId = String(item.id).startsWith('arc_') ? String(item.id) : ('arc_' + item.id);
+        const rawRelayId = String(item.id).replace(/^arc_/, '');
+        if (typeof archiveDataList !== 'undefined' && !archiveDataList.some(a => a.id === archiveId || a.id === rawRelayId || a.id === 'arc_' + rawRelayId)) {
+            const confirmedChs = (item.chapters || [])
+                .filter(c => !c.isBlind && (Number(c.ch) === 1 || c.isWinner))
+                .sort((a, b) => Number(a.ch) - Number(b.ch))
+                .map(c => ({
+                    ch: Number(c.ch) || 1,
+                    title: c.subtitle || c.title || `제 ${c.ch}화`,
+                    author: c.author || item.creatorName || 'Pioneer',
+                    content: c.content || ''
+                }));
             archiveDataList.unshift({
                 id: archiveId,
                 title: item.title,
                 type: 'relay',
                 format: item.format || '소설',
                 genre: item.genre || '릴레이 완결작',
-                flag: item.nation || 'KR',
+                flag: item.flag || (item.nation === 'US' ? '🇺🇸' : '🇰🇷'),
                 nation: item.nation || 'KR',
-                totalCh: (item.chapters || []).length,
-                isLong: (item.chapters || []).length >= 11,
+                totalCh: confirmedChs.length || (item.chapters || []).length,
+                isLong: (confirmedChs.length || (item.chapters || []).length) >= 11,
                 views: 0,
+                subscriptionCount: 0,
                 ratingSum: 0,
                 ratingCount: 0,
-                timestamp: now,
-                desc: item.content || '',
+                completedAt: item.completedAt || now,
+                timestamp: item.completedAt || now,
+                desc: item.subtitle || item.content || '',
                 creatorName: item.creatorName || currentUserId,
-                chapters: item.chapters || [],
+                chapters: confirmedChs.length > 0 ? confirmedChs : (item.chapters || []),
+                comments: Array.isArray(item.comments) ? [...item.comments] : [],
                 reviews: []
             });
             return true;
@@ -2410,6 +2531,11 @@ function startRelayCountdown(elementId, deadlineAt, onExpire) {
                     maxSlots: Number(item.maxSlots) || 10,
                     deadlineAt: item.deadlineAt || null,
                     slots: Array.isArray(item.slots) ? item.slots : [],
+                    comments: Array.isArray(item.comments) ? item.comments.map(c => ({
+                        author: c.author || 'Pioneer',
+                        date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                        text: c.text || ''
+                    })) : [],
                     chapters: normalizedChapters
                 };
             });
@@ -2489,6 +2615,11 @@ async function fetchCreatorList() {
                     completedAt: item.completedAt ? new Date(item.completedAt).getTime() : null,
                     reportCount: Number(item.reportCount || 0),
                     isBlind: Boolean(item.isBlind),
+                    comments: Array.isArray(item.comments) ? item.comments.map(c => ({
+                        author: c.author || 'Pioneer',
+                        date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                        text: c.text || ''
+                    })) : [],
                     chapters: rawChapters
                 };
             });
@@ -2881,30 +3012,57 @@ async function fetchArchiveListFromServer() {
                     nation: b.nation || 'KR',
                     totalCh: chLen,
                     isLong: Boolean(b.isLong) || chLen >= 11,
-                    views: Number(b.subscribers ?? b.views ?? 0) || 0,
-                    subscribers: Number(b.subscribers ?? b.views ?? 0) || 0,
-                    ratingSum: Number(b.ratingSum) || 0,
+                    views: 0,
+                    subscriptionCount: Number(b.subscriptionCount) || 0,
+                    ratingSum: 0,
                     ratingCount: 0,
                     completedAt: b.completedAt || b.createdAt || null,
                     createdAt: b.createdAt || null,
                     timestamp: (b.completedAt || b.createdAt) ? new Date(b.completedAt || b.createdAt).getTime() : Date.now(),
                     desc: b.desc || '',
                     creatorName: b.creatorName || 'Pioneer',
-                    chapters: Array.isArray(b.chapters) ? b.chapters : [],
+                    chapters: Array.isArray(b.chapters) && b.chapters.length > 0
+                        ? b.chapters.map(ch => ({
+                            ch: Number(ch.ch) || 1,
+                            title: ch.title || ch.subtitle || `제 ${ch.ch || 1}화`,
+                            author: ch.author || b.creatorName || 'Pioneer',
+                            content: ch.content || ''
+                        }))
+                        : [{
+                            ch: 1,
+                            title: '제 1화',
+                            author: b.creatorName || 'Pioneer',
+                            content: b.desc || ''
+                        }],
+                    comments: Array.isArray(b.comments) ? b.comments.map(c => ({
+                        author: c.author || 'Pioneer',
+                        date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                        text: c.text || ''
+                    })) : [],
                     reviews: []
                 };
             });
-            const existingIds = new Set(archiveDataList.map(a => a.id));
+            const normalizeArcId = (v) => String(v || '').replace(/^arc_/, '');
+            const existingIds = new Set(archiveDataList.map(a => normalizeArcId(a.id)));
             serverBooks.forEach(sb => {
-                if (!existingIds.has(sb.id)) {
+                const normId = normalizeArcId(sb.id);
+                if (!existingIds.has(normId)) {
                     archiveDataList.unshift(sb);
-                    existingIds.add(sb.id);
+                    existingIds.add(normId);
+                } else {
+                    const idx = archiveDataList.findIndex(a => normalizeArcId(a.id) === normId);
+                    if (idx !== -1) {
+                        archiveDataList[idx] = {
+                            ...archiveDataList[idx],
+                            ...sb,
+                            subscriptionCount: Math.max(Number(sb.subscriptionCount) || 0, Number(archiveDataList[idx].subscriptionCount) || 0),
+                            comments: (sb.comments && sb.comments.length > 0) ? sb.comments : (archiveDataList[idx].comments || [])
+                        };
+                    }
                 }
             });
+            if (typeof renderArchiveHubHero === 'function') renderArchiveHubHero();
             renderArchiveList();
-            if (typeof renderArchiveHubHero === 'function') {
-                renderArchiveHubHero();
-            }
         }
     } catch (err) {
         console.warn("⚠️ 아카이브 목록 서버 조회 생략:", err);
@@ -3324,16 +3482,15 @@ async function clearAllAlarms() {
                     draftContainer.innerHTML = `<div class="modal-sub-item"><span>• 임시 저장된 원고가 없습니다.</span></div>`;
                 } else {
                     draftContainer.innerHTML = myDraftEntries.map(({ draft, idx }) => {
+                        const matchedRelay = (relayMockList || []).find(r => String(r.id) === String(draft.relayId));
+                        const resolvedTitle = draft.relayTitle || (matchedRelay ? matchedRelay.title : '');
                         const chBadge = draft.ch ? `제 ${draft.ch}화 · ` : '';
-                        const relayObj = (Array.isArray(relayMockList) ? relayMockList.find(r => r.id === draft.relayId) : null);
-                        const relayTitle = draft.relayTitle ? `[${draft.relayTitle}] ` : (relayObj ? `[${relayObj.title}] ` : '');
+                        const relayTitle = resolvedTitle ? `[${resolvedTitle}] ` : '';
                         return `
-                            <div class="modal-sub-item" onclick="loadDraftToWriter(${idx})" style="background: rgba(251,191,36,0.08); border-radius: 6px; margin-bottom: 4px; gap: 8px;">
-                                <span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📝 ${relayTitle}${chBadge}${draft.subtitle || '제목 없음'} (${draft.time})</span>
-                                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                                    <span style="color:var(--primary-cyan); font-size:0.75rem;">불러오기 ➔</span>
-                                    <button type="button" title="임시저장 삭제" onclick="event.stopPropagation(); deleteRelayDraft(${idx});" style="background:rgba(248,113,113,0.18); border:1px solid var(--danger-red); color:#fca5a5; width:22px; height:22px; border-radius:50%; font-size:0.75rem; font-weight:800; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">✕</button>
-                                </div>
+                            <div class="modal-sub-item" style="background: rgba(251,191,36,0.08); border-radius: 6px; margin-bottom: 4px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                                <span onclick="loadDraftToWriter(${idx})" style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;">📝 ${relayTitle}${chBadge}${draft.subtitle || '제목 없음'} (${draft.time})</span>
+                                <span onclick="loadDraftToWriter(${idx})" style="color:var(--primary-cyan); font-size:0.75rem; cursor:pointer; white-space:nowrap;">불러오기 ➔</span>
+                                <button type="button" onclick="event.stopPropagation(); deleteRelayDraft(${idx})" style="background:none; border:none; color:var(--danger-red); font-weight:900; font-size:0.95rem; cursor:pointer; padding:2px 6px; line-height:1;" title="임시저장 삭제">✕</button>
                             </div>
                         `;
                     }).join('');
@@ -4227,13 +4384,17 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
     container.innerHTML = html;
 }
         function getBestsellerArchiveBook() {
-            if (!Array.isArray(archiveDataList) || archiveDataList.length === 0) return null;
-            return [...archiveDataList].sort((a, b) => {
-                const subA = Number(a.subscribers ?? a.views ?? 0) || 0;
-                const subB = Number(b.subscribers ?? b.views ?? 0) || 0;
-                if (subB !== subA) return subB - subA;
+            const list = Array.isArray(archiveDataList) ? archiveDataList : [];
+            if (list.length === 0) return null;
+            const sorted = [...list].sort((a, b) => {
+                const subDiff = (Number(b.subscriptionCount) || 0) - (Number(a.subscriptionCount) || 0);
+                if (subDiff !== 0) return subDiff;
+                const avgA = a.ratingCount ? (a.ratingSum / a.ratingCount) : 0;
+                const avgB = b.ratingCount ? (b.ratingSum / b.ratingCount) : 0;
+                if (avgB !== avgA) return avgB - avgA;
                 return (Number(b.timestamp) || 0) - (Number(a.timestamp) || 0);
-            })[0];
+            });
+            return sorted[0];
         }
 
         function renderArchiveHubHero() {
@@ -4241,39 +4402,30 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
             if (!heroShowcase) return;
             const heroItem = getBestsellerArchiveBook();
             if (!heroItem) {
-                heroShowcase.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px;">아카이브에 등록된 도서가 없습니다.</div>`;
+                heroShowcase.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:16px;">등록된 아카이브 작품이 없습니다.</p>`;
                 return;
             }
-            const heroId = heroItem.id;
-            const heroTitle = heroItem.title || '무제 도서';
+            const heroId = String(heroItem.id || '').replace(/'/g, "\\'");
+            const heroTitle = heroItem.title || '심해의 소용돌이 속에서';
             const heroNation = heroItem.flag || heroItem.nation || '🇰🇷';
             const heroGenre = heroItem.genre || '공상 과학';
-            const heroDesc = heroItem.desc || '완결된 아카이브 도서입니다.';
+            const heroDesc = heroItem.desc || '';
             const heroCredit = formatArchiveAuthorCredit(heroItem);
-            const heroSubCount = Number(heroItem.subscribers ?? heroItem.views ?? 0) || 0;
-            const heroPrice = getArchiveBookPrice(heroItem);
-            heroShowcase.dataset.bestsellerId = heroId;
+            const subCount = Number(heroItem.subscriptionCount) || 0;
+            const safeHeroTitle = String(heroTitle).replace(/'/g, "\\'");
+            const bookPrice = getArchiveBookPrice(heroItem);
             heroShowcase.innerHTML = `
                 <div style="display: flex; flex-direction: column; gap: 8px;">
                     <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-                        <span class="tag" style="background:rgba(245,158,11,0.2); color:var(--gold-star); border:1px solid rgba(245,158,11,0.4);">⭐ BESTSELLER DISPLAY (구독 ${heroSubCount}명)</span>
+                        <span class="tag" style="background:rgba(245,158,11,0.2); color:var(--gold-star); border:1px solid rgba(245,158,11,0.4);">⭐ BESTSELLER (구독 ${subCount}명)</span>
                         <span class="tag tag-meta">${heroNation} ${heroGenre}</span>
                     </div>
                     <h2 style="font-size: 1.25rem; font-weight: 900; color: #fff;">${heroTitle}</h2>
                     <div style="font-size: 0.82rem; color: var(--primary-cyan); font-weight: 700;">${heroCredit}</div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.5;">"${heroDesc}"</p>
-                    <button type="button" id="btnReadBestsellerArchive" class="btn btn-primary" style="margin-top: 8px;" onclick="openBestsellerArchiveBook()">📖 베스트셀러 작품 읽기 (${heroPrice.toFixed(1)} PI)</button>
+                    <button type="button" class="btn btn-primary" style="margin-top: 8px;" onclick="buyAndReadArchive('${heroId}', '${safeHeroTitle}', ${bookPrice})">📖 베스트셀러 작품 읽기 (${bookPrice.toFixed(1)} PI)</button>
                 </div>
             `;
-        }
-
-        function openBestsellerArchiveBook() {
-            const heroItem = getBestsellerArchiveBook();
-            if (!heroItem) {
-                alert("⚠️ 열람할 베스트셀러 도서가 없습니다.");
-                return;
-            }
-            buyAndReadArchive(heroItem.id, heroItem.title, getArchiveBookPrice(heroItem));
         }
 
 function renderArchiveList(page) {
@@ -4315,9 +4467,7 @@ function renderArchiveList(page) {
             return (b.timestamp || 0) - (a.timestamp || 0);
         }
         if (sortBy === 'views') {
-            const subA = Number(a.subscribers ?? a.views ?? 0) || 0;
-            const subB = Number(b.subscribers ?? b.views ?? 0) || 0;
-            return subB - subA;
+            return (b.views || 0) - (a.views || 0);
         }
         if (sortBy === 'length') {
             const chA = Number(a.totalCh) || (a.chapters ? a.chapters.length : 1);
@@ -4375,13 +4525,15 @@ function renderArchiveList(page) {
             ? `<span style="background:rgba(74,222,128,0.16); color:var(--success-green); border:1px solid rgba(74,222,128,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">오리지널</span>`
             : `<span style="background:rgba(56,189,248,0.16); color:var(--primary-cyan); border:1px solid rgba(56,189,248,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">릴레이</span>`;
 
-        const bookPrice = getArchiveBookPrice(item);
+        const safeItemId = String(item.id || '').replace(/'/g, "\\'");
+        const itemPrice = getArchiveBookPrice(item);
         const completedDateStr = formatArchiveCompletedDate(item);
+
         if (isListMode) {
             html += `
-                <div class="archive-list-row-v2" data-archive-id="${item.id}" onclick="openArchiveItemById('${item.id}')">
+                <div class="archive-list-row-v2" onclick="buyAndReadArchive('${safeItemId}', '${safeTitle}', ${itemPrice})">
                     <span class="board-col-num">${boardNumber}</span>
-                    <div class="creator-list-left">
+                    <div class="creator-list-left" style="flex:1; min-width:0;">
                         <div class="creator-list-line1">
                             <span class="relay-list-nation">${item.nation || 'KR'}</span>
                             ${typeBadgeHtml}
@@ -4394,20 +4546,18 @@ function renderArchiveList(page) {
                             <span>·</span>
                             <span style="color: var(--warning-orange); font-weight: 700;">${genreLabel}</span>
                             <span>·</span>
-                            <span style="color: var(--success-green); font-weight: 700;">구독 ${Number(item.subscribers ?? item.views ?? 0) || 0}명</span>
-                            <span>·</span>
                             <span style="color: var(--text-bright); font-weight: 600;">${formatArchiveAuthorCredit(item)}</span>
                         </div>
                     </div>
-                    <span class="board-col-action" style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                        <button type="button" class="board-mini-btn" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">도서 읽기</button>
-                        ${completedDateStr ? `<span style="font-size:0.7rem; color:var(--text-sub); white-space:nowrap;">${completedDateStr}</span>` : ''}
+                    <span class="board-col-action" style="display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap:4px; flex-shrink:0;">
+                        <button type="button" class="board-mini-btn" onclick="event.stopPropagation(); buyAndReadArchive('${safeItemId}', '${safeTitle}', ${itemPrice})">도서 읽기</button>
+                        ${completedDateStr ? `<span style="font-size:0.68rem; color:var(--text-sub); white-space:nowrap;">${completedDateStr}</span>` : ''}
                     </span>
                 </div>
             `;
         } else {
             html += `
-                <div class="archive-book-shelf-card" data-archive-id="${item.id}" onclick="openArchiveItemById('${item.id}')">
+                <div class="archive-book-shelf-card" onclick="buyAndReadArchive('${safeItemId}', '${safeTitle}', ${itemPrice})">
                     <div class="tag-group" style="justify-content: space-between; align-items: center;">
                         <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                             <span class="tag tag-meta">#${boardNumber}</span>
@@ -4421,10 +4571,10 @@ function renderArchiveList(page) {
                         </div>
                     </div>
                     <div class="title-with-flag"><span class="flag-badge">${item.flag || '🇰🇷'}</span><h3>${item.title}</h3></div>
-                    <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)} · <span style="color: var(--success-green);">구독 ${Number(item.subscribers ?? item.views ?? 0) || 0}명</span></div>
+                    <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)}</div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
-                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">📖 도서 읽기 (${bookPrice.toFixed(1)} PI)</button>
-                    ${completedDateStr ? `<div style="font-size: 0.76rem; color: var(--text-sub); margin-top: 8px; text-align: center;">📅 완결일: ${completedDateStr}</div>` : ''}
+                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); buyAndReadArchive('${safeItemId}', '${safeTitle}', ${itemPrice})">📖 도서 읽기 (${itemPrice.toFixed(1)} PI)</button>
+                    ${completedDateStr ? `<div style="font-size: 0.74rem; color: var(--text-sub); margin-top: 6px; text-align: right;">📅 완결일: ${completedDateStr}</div>` : ''}
                 </div>
             `;
         }
@@ -4524,31 +4674,78 @@ function renderArchiveList(page) {
             return false;
         }
 
-        function openArchiveItemById(id) {
-            const item = (Array.isArray(archiveDataList) ? archiveDataList.find(a => a.id === id) : null)
-                || (Array.isArray(archiveDataList) ? archiveDataList[0] : null);
-            if (!item) {
-                alert("⚠️ 해당 도서를 찾을 수 없습니다.");
-                return;
-            }
-            buyAndReadArchive(item.id, item.title, getArchiveBookPrice(item));
+        function findArchiveItemFlexible(id, title = '') {
+            const rawId = String(id || '').trim();
+            const stripped = rawId.replace(/^arc_/, '');
+            return (archiveDataList || []).find(a => {
+                const aid = String(a.id || '').trim();
+                const aStripped = aid.replace(/^arc_/, '');
+                return (rawId && (aid === rawId || aStripped === stripped)) || (title && a.title === title);
+            }) || null;
+        }
+
+        async function hydrateArchiveItemFromServer(item, fallbackId) {
+            const lookupId = (item && item.id) ? item.id : fallbackId;
+            if (!lookupId) return item;
+            try {
+                const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                    ? String(BACKEND_URL).replace(/\/+$/, '')
+                    : 'https://deep-blue-server.onrender.com';
+                const res = await fetch(`${baseUrl}/api/archive/${encodeURIComponent(lookupId)}`, { cache: 'no-store' });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data && data.success && data.data) {
+                    const b = data.data;
+                    const mappedChapters = Array.isArray(b.chapters) && b.chapters.length > 0
+                        ? b.chapters.map(ch => ({
+                            ch: Number(ch.ch) || 1,
+                            title: ch.title || ch.subtitle || `제 ${ch.ch || 1}화`,
+                            author: ch.author || b.creatorName || 'Pioneer',
+                            content: ch.content || ''
+                        }))
+                        : (item && Array.isArray(item.chapters) && item.chapters.length > 0 ? item.chapters : [{
+                            ch: 1,
+                            title: '제 1화',
+                            author: b.creatorName || 'Pioneer',
+                            content: b.desc || ''
+                        }]);
+                    const merged = {
+                        ...(item || {}),
+                        id: b.archiveId || String(b._id) || lookupId,
+                        title: b.title || (item && item.title) || '블루 아카이브 도서',
+                        type: b.type || (item && item.type) || 'relay',
+                        format: b.format || (item && item.format) || '소설',
+                        genre: b.genre || (item && item.genre) || '공상 과학',
+                        length: b.length || (item && item.length) || '',
+                        nation: b.nation || (item && item.nation) || 'KR',
+                        totalCh: Number(b.totalCh) || mappedChapters.length,
+                        creatorName: b.creatorName || (item && item.creatorName) || 'Pioneer',
+                        desc: b.desc || (item && item.desc) || '',
+                        chapters: mappedChapters,
+                        comments: Array.isArray(b.comments) ? b.comments.map(c => ({
+                            author: c.author || 'Pioneer',
+                            date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                            text: c.text || ''
+                        })) : ((item && item.comments) || [])
+                    };
+                    if (item) Object.assign(item, merged);
+                    return item || merged;
+                }
+            } catch (_) {}
+            return item;
         }
 
         async function buyAndReadArchive(id, title, price) {
-            const item = (Array.isArray(archiveDataList) ? archiveDataList.find(a => a.id === id || (title && a.title === title)) : null)
-                || (Array.isArray(archiveDataList) ? archiveDataList[0] : null);
+            let item = findArchiveItemFlexible(id, title);
+            if (!item && id) {
+                item = await hydrateArchiveItemFromServer(null, id);
+            }
             if (!item) {
-                alert("⚠️ 열람할 도서 데이터를 찾을 수 없습니다.");
+                alert("해당 완결 도서 정보를 불러올 수 없습니다.");
                 return;
             }
 
-            if (!Array.isArray(item.chapters) || item.chapters.length === 0) {
-                item.chapters = [{
-                    ch: 1,
-                    title: item.subtitle || item.title || '제 1화',
-                    author: item.creatorName || item.author || 'Pioneer',
-                    content: item.desc || item.content || '본문 내용이 준비 중입니다.'
-                }];
+            if (!Array.isArray(item.chapters) || item.chapters.length === 0 || !item.chapters[0].content) {
+                item = await hydrateArchiveItemFromServer(item, id);
             }
 
             const bookId = item.id || id;
@@ -4595,13 +4792,11 @@ function renderArchiveList(page) {
                     grossPi: finalPrice
                 },
                 onPaymentSuccess: async () => {
+                    item.subscriptionCount = (Number(item.subscriptionCount) || 0) + 1;
+                    if (typeof renderArchiveHubHero === 'function') renderArchiveHubHero();
                     userSpentPi = Number((userSpentPi + finalPrice).toFixed(4));
                     updateWalletDisplay();
                     markArchiveOwnedLocal({ archiveId: bookId, title: bookTitle, userId: currentUserId });
-                    item.views = (Number(item.views) || 0) + 1;
-                    item.subscribers = (Number(item.subscribers) || item.views || 1);
-                    if (typeof renderArchiveHubHero === 'function') renderArchiveHubHero();
-                    if (typeof renderArchiveList === 'function') renderArchiveList();
                     alert(`🎉 '${bookTitle}' 영구 소장 결제가 완료되었습니다! (${finalPrice} PI)\n결제 금액의 95%는 참여 작가진에게 지분율에 따라 정산됩니다.`);
                     openArchiveChapterReader(item, 1, false);
                 }
@@ -4609,92 +4804,44 @@ function renderArchiveList(page) {
         }
 
         function openArchiveChapterReader(item, chIdx, viewAll = false) {
+    if (!item) return;
+    if (!Array.isArray(item.chapters) || item.chapters.length === 0) {
+        item.chapters = [{
+            ch: 1,
+            title: '제 1화',
+            author: item.creatorName || 'Pioneer',
+            content: item.desc || '저장된 본문 내용이 없습니다.'
+        }];
+    }
     activeArchiveReaderItem = item;
     activeArchiveChapterIdx = chIdx;
     isArchiveViewAllMode = viewAll;
 
     const modalTitle = document.getElementById('archiveReaderTitle');
-    const chIndicator = document.getElementById('archiveChapterIndicator');
-    const authorIndicator = document.getElementById('archiveChapterAuthorIndicator');
     const readerBody = document.getElementById('archiveReaderBody');
     const toggleBtn = document.getElementById('toggleViewAllBtn');
 
     if (modalTitle) modalTitle.innerText = `[완결 도서] ${item.title}`;
     
-    const currentChObj = (item.chapters && item.chapters[chIdx - 1]) ? item.chapters[chIdx - 1] : (item.chapters ? item.chapters[0] : null);
+    const currentChObj = (item.chapters && item.chapters[chIdx - 1]) ? item.chapters[chIdx - 1] : item.chapters[0];
+    const isCreatorBook = (item.type === 'creator');
 
-    const isCreatorBook = item.type === 'creator';
     if (currentChObj) {
-        const subTitleText = currentChObj.title || currentChObj.subtitle || `제 ${currentChObj.ch}화`;
-        const chapterAuthor = currentChObj.author || item.creatorName || 'Pioneer';
-        const chaptersArr = Array.isArray(item.chapters) ? item.chapters : [currentChObj];
-        const ch1Obj = chaptersArr.find(c => Number(c.ch) === 1) || chaptersArr[0] || currentChObj;
-        const firstAuthor = (ch1Obj && ch1Obj.author) || item.creatorName || 'Pioneer';
-        const allAuthors = new Set();
-        chaptersArr.forEach(c => {
-            if (c && c.author) allAuthors.add(String(c.author).trim());
-        });
-        const extraAuthorsCount = Math.max(0, allAuthors.size - 1);
-
+        updateArchiveReaderCreditDisplay(item, currentChObj, viewAll);
+        
         if (viewAll) {
-            if (isCreatorBook) {
-                // 8. 오리지널 완결 - 한번에 전체회차 보기: 상단에 소제목 및 작가이름 표기 없음
-                if (chIndicator) {
-                    chIndicator.innerText = '';
-                    chIndicator.style.display = 'none';
-                }
-                if (authorIndicator) {
-                    authorIndicator.innerText = '';
-                    authorIndicator.style.display = 'none';
-                }
-            } else {
-                // 7. 아카이브 릴레이 완결 - 한번에 전체회차 보기: 소제목 없애고 상단에 '1화 작가 외 O명'만 표기
-                if (chIndicator) {
-                    chIndicator.innerText = '';
-                    chIndicator.style.display = 'none';
-                }
-                if (authorIndicator) {
-                    authorIndicator.innerText = extraAuthorsCount > 0
-                        ? `${firstAuthor} 외 ${extraAuthorsCount}명`
-                        : `${firstAuthor}`;
-                    authorIndicator.style.display = 'block';
-                }
-            }
-
             let fullText = '';
-            chaptersArr.forEach(c => {
-                const cSub = c.title || c.subtitle || `제 ${c.ch}화`;
-                const cAuth = c.author || item.creatorName || 'Pioneer';
+            item.chapters.forEach(c => {
+                const chSub = c.title || c.subtitle || `제 ${c.ch}화`;
                 if (isCreatorBook) {
-                    fullText += `제 ${c.ch}화 : ${cSub}\n\n${c.content || ''}\n\n---------------------------------------\n\n`;
+                    fullText += `📌 [제 ${c.ch}화 - ${chSub}]\n${c.content || ''}\n\n---------------------------------------\n\n`;
                 } else {
-                    fullText += `제 ${c.ch}화 : ${cSub} (작가: ${cAuth})\n\n${c.content || ''}\n\n---------------------------------------\n\n`;
+                    fullText += `📌 [제 ${c.ch}화 - ${chSub}] (작가: ${c.author || item.creatorName || 'Pioneer'})\n${c.content || ''}\n\n---------------------------------------\n\n`;
                 }
             });
-            if (readerBody) readerBody.innerText = fullText.trim();
+            if (readerBody) readerBody.innerText = fullText;
             if (toggleBtn) toggleBtn.innerText = '단일 회차 보기로 전환';
         } else {
-            if (isCreatorBook) {
-                // 8. 오리지널 완결 - 단일 회차별 보기: 각 회차 소제목만 보기
-                if (chIndicator) {
-                    chIndicator.innerText = `제 ${currentChObj.ch}화 : ${subTitleText}`;
-                    chIndicator.style.display = 'block';
-                }
-                if (authorIndicator) {
-                    authorIndicator.innerText = '';
-                    authorIndicator.style.display = 'none';
-                }
-            } else {
-                // 7. 아카이브 릴레이 완결 - 단일 회차별 보기: 각 회차 소제목, 작가 이름만 표기
-                if (chIndicator) {
-                    chIndicator.innerText = `제 ${currentChObj.ch}화 : ${subTitleText}`;
-                    chIndicator.style.display = 'block';
-                }
-                if (authorIndicator) {
-                    authorIndicator.innerText = `작가 : ${chapterAuthor}`;
-                    authorIndicator.style.display = 'block';
-                }
-            }
             if (readerBody) readerBody.innerText = currentChObj.content || '';
             if (toggleBtn) toggleBtn.innerText = '한번에 전체회차 다보기';
         }
@@ -5723,15 +5870,7 @@ function renderAdminContentList() {
             const totalParticipants = Math.max(candidatesCount, slotsCount);
             targetRelay.progress = `${totalParticipants}/${maxSlots} 참여중`;
 
-            localStorage.removeItem(getRelayDraftKey(relayId, targetCh, currentUserId));
-            localStorage.removeItem(`relay_draft_${relayId}`);
-            if (typeof relayDrafts !== 'undefined' && Array.isArray(relayDrafts)) {
-                relayDrafts = relayDrafts.filter(
-                    d => !(d.relayId === relayId && Number(d.ch || targetCh) === Number(targetCh) && (d.author || currentUserId) === currentUserId)
-                );
-                localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
-                if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
-            }
+            purgeRelayDraftsForWork(relayId);
             if (Array.isArray(targetRelay.slots)) {
                 const mySlot = targetRelay.slots.find(s => Number(s.ch) === Number(targetCh) && s.author === currentUserId);
                 if (mySlot) {
@@ -6187,6 +6326,52 @@ function renderAdminContentList() {
             renderStudioHistoryList();
         }
         
+        async function deleteRelayDraft(draftIdx) {
+            const draft = relayDrafts[draftIdx];
+            if (!draft) return;
+            if (!confirm('이 임시저장 원고를 삭제하시겠습니까?')) return;
+
+            const targetRelayId = draft.relayId;
+            const targetCh = Number(draft.ch) || 2;
+            const draftAuthor = draft.author || currentUserId;
+
+            if (targetRelayId) {
+                localStorage.removeItem(getRelayDraftKey(targetRelayId, targetCh, draftAuthor));
+                localStorage.removeItem(`relay_draft_${targetRelayId}`);
+                const targetRelay = (relayMockList || []).find(r => String(r.id) === String(targetRelayId));
+                if (targetRelay && Array.isArray(targetRelay.slots)) {
+                    const slot = targetRelay.slots.find(s => Number(s.ch) === targetCh && s.author === draftAuthor);
+                    if (slot && slot.status !== 'submitted') {
+                        slot.draftSubtitle = '';
+                        slot.draftContent = '';
+                        slot.draftFinalProposal = false;
+                        localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
+                    }
+                }
+                try {
+                    const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                        ? BACKEND_URL
+                        : 'https://deep-blue-server.onrender.com';
+                    await fetch(`${baseUrl}/api/relay/draft`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            relayId: targetRelayId,
+                            ch: targetCh,
+                            author: draftAuthor,
+                            subtitle: '',
+                            content: '',
+                            isFinalProposal: false
+                        })
+                    });
+                } catch (_) {}
+            }
+
+            relayDrafts.splice(draftIdx, 1);
+            localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
+            if (typeof renderStudioHistoryList === 'function') renderStudioHistoryList();
+        }
+
         // 📝 임시저장된 원고를 다시 작업실(인라인 에디터)로 불러오기
         function loadDraftToWriter(draftIdx) {
     const draft = relayDrafts[draftIdx];
@@ -6496,8 +6681,6 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
 
     targetRelay.progress = `${candidates.length}/${MAX_RELAY_SLOTS} 참여중`;
 
-    localStorage.removeItem(getRelayDraftKey(relayId, targetWritingCh, currentUserId));
-    localStorage.removeItem(`relay_draft_${relayId}`);
     if (Array.isArray(targetRelay.slots)) {
         const mySlot = targetRelay.slots.find(s => Number(s.ch) === Number(targetWritingCh) && s.author === currentUserId);
         if (mySlot) {
@@ -6507,13 +6690,7 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
             mySlot.draftFinalProposal = false;
         }
     }
-    if (typeof relayDrafts !== 'undefined') {
-        relayDrafts = relayDrafts.filter(
-            d => !(d.relayId === relayId && Number(d.ch || targetWritingCh) === Number(targetWritingCh) && (d.author || currentUserId) === currentUserId)
-        );
-        localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
-        renderStudioHistoryList();
-    }
+    purgeRelayDraftsForWork(relayId);
 
     localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
@@ -7103,37 +7280,106 @@ async function submitCreatorContinueChapter() {
             openArchiveChapterReader(activeArchiveReaderItem, activeArchiveChapterIdx, isArchiveViewAllMode);
         }
 
-        // 💬 작품 통합 댓글 소통방 열기 (작품 ID 기준으로 댓글 유지)
+        let activeCommentRoomContext = null; // { workType: 'relay'|'creator'|'archive', workId, title, targetObj }
+
+        async function openWorkCommentRoom({ workType, workId, title, targetObj }) {
+            if (!workId) return;
+            if (targetObj && !Array.isArray(targetObj.comments)) {
+                targetObj.comments = [];
+            }
+            activeCommentRoomContext = {
+                workType,
+                workId,
+                title: title || '작품',
+                targetObj: targetObj || null
+            };
+
+            const titleEl = document.getElementById('commentModalTitle');
+            if (titleEl) titleEl.innerText = `💬 [${activeCommentRoomContext.title}] 댓글 소통방`;
+
+            renderArchiveComments();
+
+            const modal = document.getElementById('chapterCommentModal');
+            if (modal) {
+                modal.style.zIndex = '10600';
+                openModal('chapterCommentModal');
+            }
+
+            try {
+                const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+                    ? String(BACKEND_URL).replace(/\/+$/, '')
+                    : 'https://deep-blue-server.onrender.com';
+                const res = await fetch(`${baseUrl}/api/work-comments/${encodeURIComponent(workType)}/${encodeURIComponent(workId)}`, {
+                    cache: 'no-store'
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data && data.success && Array.isArray(data.data)) {
+                    const normalized = data.data.map(c => ({
+                        author: c.author || 'Pioneer',
+                        date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                        text: c.text || ''
+                    }));
+                    if (activeCommentRoomContext && activeCommentRoomContext.targetObj) {
+                        activeCommentRoomContext.targetObj.comments = normalized;
+                    }
+                    renderArchiveComments();
+                }
+            } catch (_) {}
+        }
+
+        function openActiveRelayCommentModal() {
+            const relayId = document.getElementById('activeRelayId')?.value;
+            const targetRelay = (relayMockList || []).find(r => String(r.id) === String(relayId));
+            if (!targetRelay) {
+                alert("대상 릴레이 작품을 찾을 수 없습니다.");
+                return;
+            }
+            openWorkCommentRoom({
+                workType: 'relay',
+                workId: targetRelay.id,
+                title: targetRelay.title,
+                targetObj: targetRelay
+            });
+        }
+
+        function openActiveCreatorCommentModal() {
+            const targetCreator = (creatorMockList || []).find(item => item.title === activeCreatorTitle);
+            if (!targetCreator) {
+                alert("대상 오리지널 작품을 찾을 수 없습니다.");
+                return;
+            }
+            openWorkCommentRoom({
+                workType: 'creator',
+                workId: targetCreator.id,
+                title: targetCreator.title,
+                targetObj: targetCreator
+            });
+        }
+
+        // 💬 작품 통합 댓글 소통방 열기 (아카이브 도서 ID 기준으로 릴레이/오리지널 단계 댓글 그대로 이어받음)
 function openChapterCommentModal() {
     if (!activeArchiveReaderItem) return;
-    if (!activeArchiveReaderItem.comments) {
-        activeArchiveReaderItem.comments = [];
-    }
-
-    const titleEl = document.getElementById('commentModalTitle');
-    if (titleEl) titleEl.innerText = `💬 [${activeArchiveReaderItem.title}] 댓글 소통방`;
-
-    renderArchiveComments();
-
-    const modal = document.getElementById('chapterCommentModal');
-    if (modal) {
-        modal.style.zIndex = '10500';
-        openModal('chapterCommentModal');
-    }
+    openWorkCommentRoom({
+        workType: 'archive',
+        workId: activeArchiveReaderItem.id,
+        title: activeArchiveReaderItem.title,
+        targetObj: activeArchiveReaderItem
+    });
 }
 
         function renderArchiveComments() {
     const commentListContainer = document.getElementById('chapterCommentListContainer');
-    if (!commentListContainer || !activeArchiveReaderItem) return;
+    const targetObj = activeCommentRoomContext ? activeCommentRoomContext.targetObj : activeArchiveReaderItem;
+    if (!commentListContainer || !targetObj) return;
 
-    const list = activeArchiveReaderItem.comments || [];
+    const list = targetObj.comments || [];
         if (list.length === 0) {
         commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!</div>`;
         return;
     }
     commentListContainer.innerHTML = list.map(c => `
         <div class="comment-item">
-            <div class="comment-author"><span>${c.author}</span><span>${c.date}</span></div>
+            <div class="comment-author"><span>${c.author}</span><span>${c.date || ''}</span></div>
             <div>${c.text}</div>
         </div>
     `).join('');
@@ -7151,14 +7397,30 @@ function openChapterCommentModal() {
         alert(check.message);
         return;
     }
-    if (!activeArchiveReaderItem) return;
+    const ctx = activeCommentRoomContext || (activeArchiveReaderItem ? {
+        workType: 'archive',
+        workId: activeArchiveReaderItem.id,
+        title: activeArchiveReaderItem.title,
+        targetObj: activeArchiveReaderItem
+    } : null);
+    if (!ctx || !ctx.targetObj) return;
 
-    if (!activeArchiveReaderItem.comments) activeArchiveReaderItem.comments = [];
-    const isCreator = (activeArchiveReaderItem.creatorName === currentUserId);
-    const authorLabel = isCreator ? `${currentUserId} ⓒ` : currentUserId;
+    if (!Array.isArray(ctx.targetObj.comments)) ctx.targetObj.comments = [];
+
+    const isAuthorOfWork = Boolean(
+        currentUserId && (
+            ctx.targetObj.creatorName === currentUserId ||
+            ctx.targetObj.author === currentUserId ||
+            (Array.isArray(ctx.targetObj.chapters) && ctx.targetObj.chapters.some(ch => ch.author === currentUserId && (Number(ch.ch) === 1 || ch.isWinner || ctx.workType !== 'relay')))
+        )
+    );
+    const authorLabel = isAuthorOfWork ? `${currentUserId} ⓒ` : currentUserId;
 
     try {
-        await fetch(`${BACKEND_URL}/api/archive/${encodeURIComponent(activeArchiveReaderItem.id)}/comments`, {
+        const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
+            ? String(BACKEND_URL).replace(/\/+$/, '')
+            : 'https://deep-blue-server.onrender.com';
+        const res = await fetch(`${baseUrl}/api/work-comments/${encodeURIComponent(ctx.workType)}/${encodeURIComponent(ctx.workId)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -7166,15 +7428,34 @@ function openChapterCommentModal() {
                 text: check.value
             })
         });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.success && Array.isArray(data.data)) {
+            ctx.targetObj.comments = data.data.map(c => ({
+                author: c.author || 'Pioneer',
+                date: c.createdAt ? new Date(c.createdAt).toISOString().split('T')[0] : (c.date || ''),
+                text: c.text || ''
+            }));
+        } else {
+            ctx.targetObj.comments.unshift({
+                author: authorLabel,
+                date: new Date().toISOString().split('T')[0],
+                text: check.value
+            });
+        }
     } catch (err) {
         console.warn('⚠️ 댓글 서버 동기화 생략:', err);
+        ctx.targetObj.comments.unshift({
+            author: authorLabel,
+            date: new Date().toISOString().split('T')[0],
+            text: check.value
+        });
     }
 
-    activeArchiveReaderItem.comments.unshift({
-        author: authorLabel,
-        date: new Date().toISOString().split('T')[0],
-        text: check.value
-    });
+    if (ctx.workType === 'relay') {
+        localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
+    } else if (ctx.workType === 'creator') {
+        localStorage.setItem('saved_creator_list', JSON.stringify(creatorMockList));
+    }
 
     textInput.value = '';
     updateCharCounterUI(textInput, 'comment-char-count', 0, CONTENT_LIMITS.COMMENT_MAX, 'btn-submit-comment');
@@ -7289,6 +7570,10 @@ function openChapterCommentModal() {
             }
         ];
 
+        function isNoticeAdminUser() {
+            return currentUserId === 'wnalsdud88' || (Array.isArray(subAdminList) && subAdminList.includes(currentUserId));
+        }
+
         function renderNoticeList() {
             const container = document.getElementById('noticeListContainer');
             if (!container) return;
@@ -7296,22 +7581,122 @@ function openChapterCommentModal() {
                 container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 공지사항이 없습니다.</p>`;
                 return;
             }
-            container.innerHTML = noticePosts.map(n => `
-                <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <b style="color: var(--primary-cyan);">${n.title}</b>
-                        <span style="font-size:0.74rem; color:var(--text-sub);">${n.date || ''}</span>
+            const canManage = isNoticeAdminUser();
+            container.innerHTML = noticePosts.map(n => {
+                const safeId = String(n.id || '').replace(/'/g, "\\'");
+                const adminActions = canManage ? `
+                    <div style="display:flex; gap:6px; align-items:center; margin-left:8px; flex-shrink:0;">
+                        <button type="button" onclick="startEditNoticePost('${safeId}')" style="background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.4); color:var(--primary-cyan); border-radius:6px; padding:2px 7px; font-size:0.72rem; cursor:pointer;">수정</button>
+                        <button type="button" onclick="deleteNoticePost('${safeId}')" style="background:rgba(248,113,113,0.14); border:1px solid rgba(248,113,113,0.4); color:var(--danger-red); border-radius:6px; padding:2px 7px; font-size:0.72rem; font-weight:800; cursor:pointer;">삭제</button>
                     </div>
-                    <div style="white-space: pre-line; color: var(--text-bright); font-size: 0.85rem;">${n.content}</div>
-                </div>
-            `).join('');
+                ` : '';
+                return `
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+                            <b style="color: var(--primary-cyan); flex:1; min-width:0; word-break:break-word;">${n.title}</b>
+                            <span style="font-size:0.74rem; color:var(--text-sub); white-space:nowrap;">${n.date || ''}</span>
+                            ${adminActions}
+                        </div>
+                        <div style="white-space: pre-line; color: var(--text-bright); font-size: 0.85rem;">${n.content}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startEditNoticePost(noticeId) {
+            if (!isNoticeAdminUser()) {
+                alert("❌ 관리자(wnalsdud88)만 공지사항을 수정할 수 있습니다.");
+                return;
+            }
+            const target = (noticePosts || []).find(n => String(n.id) === String(noticeId));
+            if (!target) return;
+
+            const editIdEl = document.getElementById('editingNoticeId');
+            const headerEl = document.getElementById('adminNoticeFormHeader');
+            const titleInput = document.getElementById('inputNoticeTitle');
+            const contentInput = document.getElementById('inputNoticeContent');
+            const submitBtn = document.getElementById('btn-submit-notice');
+            const cancelBtn = document.getElementById('btn-cancel-edit-notice');
+
+            if (editIdEl) editIdEl.value = String(target.id);
+            if (headerEl) headerEl.innerText = '✏️ 공지사항 수정 모드 (wnalsdud88 전용)';
+            if (titleInput) {
+                titleInput.value = target.title || '';
+                updateCharCounterUI(titleInput, 'notice-title-count', 0, CONTENT_LIMITS.NOTICE_TITLE_MAX);
+            }
+            if (contentInput) {
+                contentInput.value = target.content || '';
+                updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
+            }
+            if (submitBtn) {
+                submitBtn.innerText = '💾 공지사항 수정 저장';
+                submitBtn.disabled = false;
+            }
+            if (cancelBtn) cancelBtn.style.display = 'inline-block';
+        }
+
+        function cancelEditNoticePost() {
+            const editIdEl = document.getElementById('editingNoticeId');
+            const headerEl = document.getElementById('adminNoticeFormHeader');
+            const titleInput = document.getElementById('inputNoticeTitle');
+            const contentInput = document.getElementById('inputNoticeContent');
+            const submitBtn = document.getElementById('btn-submit-notice');
+            const cancelBtn = document.getElementById('btn-cancel-edit-notice');
+
+            if (editIdEl) editIdEl.value = '';
+            if (headerEl) headerEl.innerText = '👑 관리자 공지사항 등록 (wnalsdud88 전용)';
+            if (titleInput) {
+                titleInput.value = '';
+                updateCharCounterUI(titleInput, 'notice-title-count', 0, CONTENT_LIMITS.NOTICE_TITLE_MAX);
+            }
+            if (contentInput) {
+                contentInput.value = '';
+                updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
+            }
+            if (submitBtn) {
+                submitBtn.innerText = '📢 공지사항 등록';
+                submitBtn.disabled = true;
+            }
+            if (cancelBtn) cancelBtn.style.display = 'none';
+        }
+
+        async function deleteNoticePost(noticeId) {
+            if (!isNoticeAdminUser()) {
+                alert("❌ 관리자(wnalsdud88)만 공지사항을 삭제할 수 있습니다.");
+                return;
+            }
+            if (!confirm('이 공지사항을 삭제하시겠습니까?')) return;
+
+            if (String(noticeId) !== 'default_notice_1') {
+                try {
+                    const res = await fetch(`${BACKEND_URL}/api/notices/${encodeURIComponent(noticeId)}?author=${encodeURIComponent(currentUserId)}`, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
+                        body: JSON.stringify({ author: currentUserId })
+                    });
+                    const result = await res.json().catch(() => ({}));
+                    if (!res.ok || !result.success) {
+                        alert(result.message || '공지사항 삭제에 실패했습니다.');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('⚠️ 공지사항 서버 삭제 생략:', err);
+                }
+            }
+
+            noticePosts = (noticePosts || []).filter(n => String(n.id) !== String(noticeId));
+            if (document.getElementById('editingNoticeId')?.value === String(noticeId)) {
+                cancelEditNoticePost();
+            }
+            renderNoticeList();
+            alert("🗑️ 공지사항이 삭제되었습니다.");
         }
 
         async function fetchNoticePosts() {
             try {
                 const res = await fetch(`${BACKEND_URL}/api/notices`);
                 const data = await res.json().catch(() => ({}));
-                if (res.ok && data.success && Array.isArray(data.data) && data.data.length > 0) {
+                if (res.ok && data.success && Array.isArray(data.data)) {
                     noticePosts = data.data.map(item => ({
                         id: item.noticeId || item._id,
                         title: item.title,
@@ -7327,10 +7712,11 @@ function openChapterCommentModal() {
         }
 
         async function submitNoticePost() {
-            if (!subAdminList.includes(currentUserId)) {
-                alert("❌ 관리자만 공지사항을 등록할 수 있습니다.");
+            if (!isNoticeAdminUser()) {
+                alert("❌ 관리자(wnalsdud88)만 공지사항을 등록·수정할 수 있습니다.");
                 return;
             }
+            const editId = document.getElementById('editingNoticeId')?.value || '';
             const titleInput = document.getElementById('inputNoticeTitle');
             const contentInput = document.getElementById('inputNoticeContent');
             const titleCheck = validateTextField(titleInput ? titleInput.value : '', {
@@ -7354,10 +7740,42 @@ function openChapterCommentModal() {
                 return;
             }
 
+            if (editId) {
+                try {
+                    const res = await fetch(`${BACKEND_URL}/api/notices/${encodeURIComponent(editId)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
+                        body: JSON.stringify({
+                            title: titleCheck.value,
+                            content: contentCheck.value,
+                            author: currentUserId
+                        })
+                    });
+                    const result = await res.json().catch(() => ({}));
+                    if (!res.ok || !result.success) {
+                        alert(result.message || '공지사항 수정에 실패했습니다.');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('⚠️ 공지사항 서버 수정 생략:', err);
+                }
+
+                const idx = (noticePosts || []).findIndex(n => String(n.id) === String(editId));
+                if (idx !== -1) {
+                    noticePosts[idx].title = titleCheck.value;
+                    noticePosts[idx].content = contentCheck.value;
+                }
+                cancelEditNoticePost();
+                renderNoticeList();
+                alert("✅ 공지사항이 수정되었습니다!");
+                return;
+            }
+
+            let createdId = 'notice_' + Date.now();
             try {
                 const res = await fetch(`${BACKEND_URL}/api/notices`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
                     body: JSON.stringify({
                         title: titleCheck.value,
                         content: contentCheck.value,
@@ -7369,26 +7787,22 @@ function openChapterCommentModal() {
                     alert(result.message || '공지사항 등록에 실패했습니다.');
                     return;
                 }
+                if (result.data && (result.data.noticeId || result.data._id)) {
+                    createdId = result.data.noticeId || result.data._id;
+                }
             } catch (err) {
                 console.warn('⚠️ 공지사항 서버 저장 생략:', err);
             }
 
             noticePosts.unshift({
-                id: 'notice_' + Date.now(),
+                id: createdId,
                 title: titleCheck.value,
                 author: currentUserId,
                 date: new Date().toISOString().split('T')[0],
                 content: contentCheck.value
             });
 
-            if (titleInput) {
-                titleInput.value = '';
-                updateCharCounterUI(titleInput, 'notice-title-count', 0, CONTENT_LIMITS.NOTICE_TITLE_MAX);
-            }
-            if (contentInput) {
-                contentInput.value = '';
-                updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
-            }
+            cancelEditNoticePost();
             renderNoticeList();
             alert("📢 공지사항이 등록되었습니다!");
         }
@@ -7593,514 +8007,6 @@ function rateArchiveBook(score) {
 }
 
         
-        // ==========================================
-        // 🛠️ 수정사항 1, 4, 5, 6 통합 헬퍼 함수군
-        // ==========================================
-
-        function isMasterNoticeAdmin() {
-            return currentUserId === 'wnalsdud88';
-        }
-
-        function saveNoticesToStorage() {
-            try {
-                localStorage.setItem('deep_blue_notices_v1', JSON.stringify(noticePosts));
-            } catch (e) {}
-        }
-
-        function loadNoticesFromStorage() {
-            try {
-                const raw = localStorage.getItem('deep_blue_notices_v1');
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        noticePosts = parsed;
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function escapeJsSingleQuote(str) {
-            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        }
-
-        function renderNoticeList() {
-            const container = document.getElementById('noticeListContainer');
-            const writeBox = document.getElementById('adminNoticeWriteBox');
-            const canManage = isMasterNoticeAdmin();
-            if (writeBox) {
-                writeBox.style.display = canManage ? 'block' : 'none';
-            }
-            if (!container) return;
-            if (!Array.isArray(noticePosts) || noticePosts.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 공지사항이 없습니다.</p>`;
-                return;
-            }
-            container.innerHTML = noticePosts.map(n => {
-                const safeId = escapeJsSingleQuote(n.id || '');
-                const adminActions = canManage ? `
-                    <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
-                        <button type="button" class="board-mini-btn" onclick="startEditNoticePost('${safeId}')">수정</button>
-                        <button type="button" class="board-mini-btn" style="border-color:var(--danger-red); color:#fca5a5;" onclick="deleteNoticePost('${safeId}')">삭제</button>
-                    </div>
-                ` : '';
-                return `
-                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px; border-radius: 10px; margin-bottom: 10px;">
-                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
-                            <b style="color: var(--primary-cyan);">${n.title}</b>
-                            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
-                                <span style="font-size:0.74rem; color:var(--text-sub);">${n.date || ''}</span>
-                                ${adminActions}
-                            </div>
-                        </div>
-                        <div style="white-space: pre-line; color: var(--text-bright); font-size: 0.85rem;">${n.content}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function fetchNoticePosts() {
-            loadNoticesFromStorage();
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/notices`);
-                const data = await res.json().catch(() => ({}));
-                if (res.ok && data.success && Array.isArray(data.data)) {
-                    const deletedIds = new Set(JSON.parse(localStorage.getItem('deep_blue_deleted_notices_v1') || '[]'));
-                    noticePosts = data.data
-                        .map(item => ({
-                            id: String(item.noticeId || item._id || item.id || ''),
-                            title: item.title,
-                            author: item.author || 'wnalsdud88',
-                            date: item.createdAt ? new Date(item.createdAt).toISOString().split('T')[0] : '',
-                            content: item.content
-                        }))
-                        .filter(item => !deletedIds.has(item.id));
-                    saveNoticesToStorage();
-                }
-            } catch (err) {
-                console.warn('⚠️ 공지사항 목록 조회 생략:', err);
-            }
-            renderNoticeList();
-        }
-
-        function startEditNoticePost(noticeId) {
-            if (!isMasterNoticeAdmin()) {
-                alert("❌ wnalsdud88 관리자만 공지사항을 수정할 수 있습니다.");
-                return;
-            }
-            const target = noticePosts.find(n => String(n.id) === String(noticeId));
-            if (!target) return;
-
-            document.getElementById('editingNoticeId').value = target.id;
-            const titleInput = document.getElementById('inputNoticeTitle');
-            const contentInput = document.getElementById('inputNoticeContent');
-            const formLabel = document.getElementById('adminNoticeFormLabel');
-            const submitBtn = document.getElementById('btn-submit-notice');
-            const cancelBtn = document.getElementById('btnCancelNoticeEdit');
-
-            if (titleInput) {
-                titleInput.value = target.title || '';
-                updateCharCounterUI(titleInput, 'notice-title-count', 0, CONTENT_LIMITS.NOTICE_TITLE_MAX);
-            }
-            if (contentInput) {
-                contentInput.value = target.content || '';
-                updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
-            }
-            if (formLabel) formLabel.innerText = '✏️ 공지사항 수정 중 (wnalsdud88)';
-            if (submitBtn) submitBtn.innerText = '💾 공지사항 수정 저장';
-            if (cancelBtn) cancelBtn.style.display = 'inline-block';
-        }
-
-        function cancelNoticeEdit() {
-            const editIdEl = document.getElementById('editingNoticeId');
-            const titleInput = document.getElementById('inputNoticeTitle');
-            const contentInput = document.getElementById('inputNoticeContent');
-            const formLabel = document.getElementById('adminNoticeFormLabel');
-            const submitBtn = document.getElementById('btn-submit-notice');
-            const cancelBtn = document.getElementById('btnCancelNoticeEdit');
-
-            if (editIdEl) editIdEl.value = '';
-            if (titleInput) {
-                titleInput.value = '';
-                updateCharCounterUI(titleInput, 'notice-title-count', 0, CONTENT_LIMITS.NOTICE_TITLE_MAX);
-            }
-            if (contentInput) {
-                contentInput.value = '';
-                updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
-            }
-            if (formLabel) formLabel.innerText = '👑 관리자 공지사항 등록 (wnalsdud88)';
-            if (submitBtn) submitBtn.innerText = '📢 공지사항 등록';
-            if (cancelBtn) cancelBtn.style.display = 'none';
-        }
-
-        async function submitNoticePost() {
-            if (!isMasterNoticeAdmin()) {
-                alert("❌ 관리자(wnalsdud88)만 공지사항을 등록/수정할 수 있습니다.");
-                return;
-            }
-            const titleInput = document.getElementById('inputNoticeTitle');
-            const contentInput = document.getElementById('inputNoticeContent');
-            const editingId = (document.getElementById('editingNoticeId')?.value || '').trim();
-
-            const titleCheck = validateTextField(titleInput ? titleInput.value : '', {
-                label: '공지사항 제목',
-                min: 1,
-                max: CONTENT_LIMITS.NOTICE_TITLE_MAX,
-                preserveNewlines: false
-            });
-            if (!titleCheck.ok) {
-                alert(titleCheck.message);
-                return;
-            }
-            const contentCheck = validateTextField(contentInput ? contentInput.value : '', {
-                label: '공지사항 본문',
-                min: 1,
-                max: CONTENT_LIMITS.NOTICE_BODY_MAX,
-                preserveNewlines: true
-            });
-            if (!contentCheck.ok) {
-                alert(contentCheck.message);
-                return;
-            }
-
-            if (editingId) {
-                try {
-                    const res = await fetch(`${BACKEND_URL}/api/notices/${encodeURIComponent(editingId)}`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
-                        body: JSON.stringify({
-                            title: titleCheck.value,
-                            content: contentCheck.value,
-                            author: currentUserId
-                        })
-                    });
-                    const result = await res.json().catch(() => ({}));
-                    if (res.ok && result.success === false) {
-                        alert(result.message || '공지사항 수정에 실패했습니다.');
-                        return;
-                    }
-                } catch (err) {
-                    console.warn('⚠️ 공지사항 서버 수정 동기화 보류:', err);
-                }
-
-                noticePosts = noticePosts.map(n => String(n.id) === String(editingId)
-                    ? { ...n, title: titleCheck.value, content: contentCheck.value, author: currentUserId }
-                    : n
-                );
-                saveNoticesToStorage();
-                cancelNoticeEdit();
-                renderNoticeList();
-                alert("✏️ 공지사항이 수정되었습니다!");
-                return;
-            }
-
-            let createdId = 'notice_' + Date.now();
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/notices`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
-                    body: JSON.stringify({
-                        title: titleCheck.value,
-                        content: contentCheck.value,
-                        author: currentUserId
-                    })
-                });
-                const result = await res.json().catch(() => ({}));
-                if (!res.ok || result.success === false) {
-                    alert(result.message || '공지사항 등록에 실패했습니다.');
-                    return;
-                }
-                if (result.data && (result.data.noticeId || result.data._id || result.data.id)) {
-                    createdId = String(result.data.noticeId || result.data._id || result.data.id);
-                }
-            } catch (err) {
-                console.warn('⚠️ 공지사항 서버 저장 생략:', err);
-            }
-
-            noticePosts.unshift({
-                id: createdId,
-                title: titleCheck.value,
-                author: currentUserId,
-                date: new Date().toISOString().split('T')[0],
-                content: contentCheck.value
-            });
-            saveNoticesToStorage();
-            cancelNoticeEdit();
-            renderNoticeList();
-            alert("📢 공지사항이 등록되었습니다!");
-        }
-
-        async function deleteNoticePost(noticeId) {
-            if (!isMasterNoticeAdmin()) {
-                alert("❌ 관리자(wnalsdud88)만 공지사항을 삭제할 수 있습니다.");
-                return;
-            }
-            if (!confirm("해당 공지사항을 삭제하시겠습니까?")) return;
-
-            try {
-                const res = await fetch(`${BACKEND_URL}/api/notices/${encodeURIComponent(noticeId)}`, {
-                    method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json', 'x-author': currentUserId },
-                    body: JSON.stringify({ author: currentUserId })
-                });
-                const result = await res.json().catch(() => ({}));
-                if (res.ok && result.success === false) {
-                    alert(result.message || '공지사항 삭제에 실패했습니다.');
-                    return;
-                }
-            } catch (err) {
-                console.warn('⚠️ 공지사항 서버 삭제 통신 보류:', err);
-            }
-
-            noticePosts = noticePosts.filter(n => String(n.id) !== String(noticeId));
-            saveNoticesToStorage();
-            const deletedIds = new Set(JSON.parse(localStorage.getItem('deep_blue_deleted_notices_v1') || '[]'));
-            deletedIds.add(String(noticeId));
-            localStorage.setItem('deep_blue_deleted_notices_v1', JSON.stringify([...deletedIds]));
-
-            if (document.getElementById('editingNoticeId')?.value === String(noticeId)) {
-                cancelNoticeEdit();
-            }
-            renderNoticeList();
-            alert("🗑️ 공지사항이 삭제되었습니다.");
-        }
-
-        // 임시저장글 삭제('✕') 및 완결 시 전체 임시저장 자동 정리
-        function deleteRelayDraft(draftIdx) {
-            const draft = relayDrafts[draftIdx];
-            if (!draft) return;
-
-            relayDrafts.splice(draftIdx, 1);
-            localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
-
-            if (draft.relayId) {
-                const chNum = Number(draft.ch) || 2;
-                localStorage.removeItem(getRelayDraftKey(draft.relayId, chNum, draft.author || currentUserId));
-                if (Array.isArray(relayMockList)) {
-                    const rel = relayMockList.find(r => r.id === draft.relayId);
-                    if (rel && Array.isArray(rel.slots)) {
-                        const slot = rel.slots.find(s => Number(s.ch) === chNum && s.author === (draft.author || currentUserId));
-                        if (slot) {
-                            slot.draftSubtitle = '';
-                            slot.draftContent = '';
-                        }
-                        localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
-                    }
-                }
-            }
-            renderStudioHistoryList();
-        }
-
-        function purgeDraftsForCompletedWork(workId) {
-            if (!workId) return;
-            const beforeLen = Array.isArray(relayDrafts) ? relayDrafts.length : 0;
-            relayDrafts = (relayDrafts || []).filter(d => String(d.relayId) !== String(workId));
-            if (relayDrafts.length !== beforeLen) {
-                localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
-            }
-            const keysToRemove = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const k = localStorage.key(i);
-                if (k && k.startsWith(`relay_draft_${workId}_`)) {
-                    keysToRemove.push(k);
-                }
-            }
-            keysToRemove.forEach(k => localStorage.removeItem(k));
-            if (Array.isArray(relayMockList)) {
-                const rel = relayMockList.find(r => String(r.id) === String(workId));
-                if (rel && Array.isArray(rel.slots)) {
-                    rel.slots.forEach(s => {
-                        s.draftSubtitle = '';
-                        s.draftContent = '';
-                    });
-                    localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
-                }
-            }
-            if (typeof renderStudioHistoryList === 'function') {
-                renderStudioHistoryList();
-            }
-        }
-
-        // 릴레이, 오리지널, 아카이브 단일 작품 댓글 소통방 이관/연동
-        let activeCommentRoomContext = null;
-
-        function getCanonicalCommentKey(idOrTitle) {
-            const raw = String(idOrTitle || '').trim();
-            if (!raw) return 'default_work';
-            if (raw.startsWith('arc_')) return raw.slice(4);
-            return raw;
-        }
-
-        function getStoredWorkComments(workId, workTitle = '') {
-            const keys = new Set();
-            if (workId) {
-                keys.add(String(workId));
-                keys.add(getCanonicalCommentKey(workId));
-                if (!String(workId).startsWith('arc_')) keys.add(`arc_${workId}`);
-            }
-            if (workTitle) {
-                keys.add(`title_${String(workTitle).trim()}`);
-            }
-
-            const merged = [];
-            const seen = new Set();
-            keys.forEach(k => {
-                try {
-                    const arr = JSON.parse(localStorage.getItem(`dbs_work_comments_${k}`) || '[]');
-                    if (Array.isArray(arr)) {
-                        arr.forEach(c => {
-                            const sig = `${c.author || ''}||${c.date || ''}||${c.text || ''}`;
-                            if (!seen.has(sig)) {
-                                seen.add(sig);
-                                merged.push(c);
-                            }
-                        });
-                    }
-                } catch (e) {}
-            });
-
-            merged.sort((a, b) => (Number(b.ts) || 0) - (Number(a.ts) || 0));
-            return merged;
-        }
-
-        function saveStoredWorkComment(workId, workTitle, commentObj) {
-            const keys = new Set();
-            if (workId) {
-                keys.add(String(workId));
-                keys.add(getCanonicalCommentKey(workId));
-                if (!String(workId).startsWith('arc_')) keys.add(`arc_${workId}`);
-            }
-            if (workTitle) {
-                keys.add(`title_${String(workTitle).trim()}`);
-            }
-            keys.forEach(k => {
-                try {
-                    const storageKey = `dbs_work_comments_${k}`;
-                    const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
-                    const list = Array.isArray(existing) ? existing : [];
-                    list.unshift(commentObj);
-                    localStorage.setItem(storageKey, JSON.stringify(list));
-                } catch (e) {}
-            });
-        }
-
-        function openWorkCommentModal(context) {
-            const workId = context.workId || activeArchiveReaderItem?.id || 'work';
-            const workTitle = context.workTitle || activeArchiveReaderItem?.title || '작품';
-            const creatorAuthor = context.creatorAuthor || activeArchiveReaderItem?.creatorName || '';
-            activeCommentRoomContext = { workId, workTitle, creatorAuthor };
-
-            const titleEl = document.getElementById('commentModalTitle');
-            if (titleEl) titleEl.innerText = `💬 [${workTitle}] 댓글 소통방`;
-
-            renderWorkCommentsList();
-            const modal = document.getElementById('chapterCommentModal');
-            if (modal) {
-                modal.style.zIndex = '10550';
-                openModal('chapterCommentModal');
-            }
-        }
-
-        function openActiveRelayCommentRoom() {
-            const relayId = document.getElementById('activeRelayId')?.value || '';
-            const rel = relayMockList.find(r => r.id === relayId);
-            if (!rel) return;
-            openWorkCommentModal({
-                workId: rel.id,
-                workTitle: rel.title,
-                creatorAuthor: rel.creatorName || ''
-            });
-        }
-
-        function openActiveCreatorCommentRoom() {
-            const title = activeCreatorTitle || document.getElementById('creatorModalTitle')?.innerText || '오리지널 시리즈';
-            const series = creatorMockList.find(c => c.title === title);
-            openWorkCommentModal({
-                workId: series?.id || title,
-                workTitle: series?.title || title,
-                creatorAuthor: series?.author || ''
-            });
-        }
-
-        function openChapterCommentModal() {
-            if (!activeArchiveReaderItem) return;
-            openWorkCommentModal({
-                workId: activeArchiveReaderItem.id,
-                workTitle: activeArchiveReaderItem.title,
-                creatorAuthor: activeArchiveReaderItem.creatorName || activeArchiveReaderItem.author || ''
-            });
-        }
-
-        function renderWorkCommentsList() {
-            const commentListContainer = document.getElementById('chapterCommentListContainer');
-            if (!commentListContainer || !activeCommentRoomContext) return;
-
-            const list = getStoredWorkComments(activeCommentRoomContext.workId, activeCommentRoomContext.workTitle);
-            if (list.length === 0) {
-                commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!</div>`;
-                return;
-            }
-            commentListContainer.innerHTML = list.map(c => `
-                <div class="comment-item">
-                    <div class="comment-author"><span>${c.author}</span><span>${c.date || ''}</span></div>
-                    <div>${c.text}</div>
-                </div>
-            `).join('');
-        }
-
-        async function submitChapterComment() {
-            const textInput = document.getElementById('inputCommentText');
-            const check = validateTextField(textInput ? textInput.value : '', {
-                label: '댓글',
-                min: 1,
-                max: CONTENT_LIMITS.COMMENT_MAX,
-                preserveNewlines: true
-            });
-            if (!check.ok) {
-                alert(check.message);
-                return;
-            }
-            if (!activeCommentRoomContext && !activeArchiveReaderItem) return;
-
-            const ctx = activeCommentRoomContext || {
-                workId: activeArchiveReaderItem.id,
-                workTitle: activeArchiveReaderItem.title,
-                creatorAuthor: activeArchiveReaderItem.creatorName || ''
-            };
-
-            const isCreator = Boolean(ctx.creatorAuthor && ctx.creatorAuthor === currentUserId);
-            const authorLabel = isCreator ? `${currentUserId} ⓒ` : currentUserId;
-            const commentObj = {
-                id: 'cmt_' + Date.now(),
-                author: authorLabel,
-                date: new Date().toISOString().split('T')[0],
-                ts: Date.now(),
-                text: check.value
-            };
-
-            saveStoredWorkComment(ctx.workId, ctx.workTitle, commentObj);
-
-            const archiveTargetId = String(ctx.workId).startsWith('arc_') ? ctx.workId : `arc_${ctx.workId}`;
-            try {
-                await fetch(`${BACKEND_URL}/api/archive/${encodeURIComponent(archiveTargetId)}/comments`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        workId: getCanonicalCommentKey(ctx.workId),
-                        workTitle: ctx.workTitle,
-                        author: authorLabel,
-                        text: check.value
-                    })
-                });
-            } catch (err) {
-                console.warn('⚠️ 댓글 서버 동기화 생략:', err);
-            }
-
-            textInput.value = '';
-            updateCharCounterUI(textInput, 'comment-char-count', 0, CONTENT_LIMITS.COMMENT_MAX, 'btn-submit-comment');
-            renderWorkCommentsList();
-            alert("💬 댓글이 등록되었습니다!");
-        }
-
     </script>
 </body>
 </html>
