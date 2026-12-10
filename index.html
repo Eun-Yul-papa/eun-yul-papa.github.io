@@ -764,7 +764,6 @@ div[id$="-card-container"] p {
         <button class="tab-btn" id="tabCreatorBtn" onclick="switchTab('creator')">오리지널 시리즈</button>
         <button class="tab-btn" id="tabArchiveBtn" onclick="switchTab('archive')">블루 아카이브</button>
     </div>
-
     <div class="container">
         <!-- 홈 메인 섹션 -->
         <div id="home-section" class="landing-container">
@@ -3443,7 +3442,7 @@ async function clearAllAlarms() {
         function renderAllSubscriptionActivities() {
             // (1) 팔로잉 작가
             const writerBody = document.getElementById('subWriterAccordion');
-            const writerHeader = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
+            const writerHeader = document.querySelector("[onclick=\"toggleModalAccordion('subWriterAccordion')\"] span");
             if (writerHeader) writerHeader.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
             if (writerBody) {
                 writerBody.innerHTML = followingWriters.length === 0
@@ -3456,7 +3455,7 @@ async function clearAllAlarms() {
 
             // (2) 투표에 참여중인 글
             const voteBody = document.getElementById('subVoteAccordion');
-            const voteHeader = document.querySelector('[onclick="toggleModalAccordion(\'subVoteAccordion\')"] span');
+            const voteHeader = document.querySelector('[onclick="toggleModalAccordion('subVoteAccordion')"] span');
             if (voteHeader) voteHeader.innerHTML = `🗳️ 투표에 참여중인 글 (${userVotedRelays.length}건)`;
             if (voteBody) {
                 voteBody.innerHTML = userVotedRelays.length === 0
@@ -3469,7 +3468,7 @@ async function clearAllAlarms() {
 
             // (3) 구독중인 오리지널 시리즈
             const creatorBody = document.getElementById('subCreatorAccordion');
-            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion(\'subCreatorAccordion\')"] span');
+            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion('subCreatorAccordion')"] span');
             if (creatorHeader) creatorHeader.innerHTML = `📚 구독중인 오리지널 시리즈 (${subscribedCreators.length}개)`;
             if (creatorBody) {
                 creatorBody.innerHTML = subscribedCreators.length === 0
@@ -3482,7 +3481,7 @@ async function clearAllAlarms() {
 
             // (4) 소장한 아카이브 도서
             const archiveBody = document.getElementById('subArchiveAccordion');
-            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion(\'subArchiveAccordion\')"] span');
+            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion('subArchiveAccordion')"] span');
             if (archiveHeader) archiveHeader.innerHTML = `🏛️ 소장한 아카이브 도서 (${ownedArchives.length}권)`;
             if (archiveBody) {
                 archiveBody.innerHTML = ownedArchives.length === 0
@@ -4334,7 +4333,8 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
     });
     container.innerHTML = html;
 }
-            
+          
+
 function renderArchiveList(page) {
     const container = document.getElementById('archive-card-container');
     const paginationContainer = document.getElementById('archive-pagination-container');
@@ -8128,7 +8128,7 @@ function renderStudioHistoryList() {
 
     // 임시 저장된 글 별도 아코디언 렌더링
     const draftContainer = document.getElementById('studioDraftAccordion');
-    const draftHeader = document.querySelector(`[onclick="toggleModalAccordion('studioDraftAccordion')"] span`);
+    const draftHeader = document.querySelector('[onclick="toggleModalAccordion('studioDraftAccordion')"] span');
     const myDraftEntries = (relayDrafts || [])
         .map((draft, idx) => ({ draft, idx }))
         .filter(({ draft }) => !draft.author || draft.author === currentUserId);
@@ -8405,48 +8405,7 @@ function renderStudioHistoryList() {
     }
 }
 
-        // 💰 서버 정산 결과 반영 및 크리에이터 스튜디오 잔액 동기화
-async function fetchCreatorEarningsFromServer() {
-    if (!currentUserId) return;
-    try {
-        const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
-            ? BACKEND_URL
-            : 'https://deep-blue-server.onrender.com';
-        const res = await fetch(`${baseUrl}/api/creator/earnings/${encodeURIComponent(currentUserId)}`);
-        const data = await res.json();
-        if (res.ok && data.success) {
-            creatorClaimablePi = Math.max(0, Number(data.claimablePi) || 0);
-            syncRewardedEarningsState(creatorClaimablePi);
-            updateWalletDisplay();
-            if (Array.isArray(data.history)) {
-                data.history.filter(h => h.type === 'relay_win').forEach(h => {
-                    const exists = creatorStudioHistory.some(
-                        item => item.id === h.relayId && Number(item.ch) === Number(h.chapter)
-                    );
-                    if (!exists) {
-                        creatorStudioHistory.unshift({
-                            id: h.relayId || '',
-                            title: h.relayTitle || '릴레이 우승작',
-                            type: 'relay',
-                            status: `제 ${h.chapter}화 우승`,
-                            share: `+${Number(h.amount || 0).toFixed(1)} PI`,
-                            ch: Number(h.chapter) || 0
-                        });
-                    }
-                });
-            }
-            const balanceEl = document.getElementById('studioClaimableBalance');
-            if (balanceEl) {
-                balanceEl.innerText = `${creatorClaimablePi.toFixed(1)} PI`;
-            }
-            if (typeof renderStudioHistoryList === 'function') {
-                renderStudioHistoryList();
-            }
-        }
-    } catch (err) {
-        console.warn("⚠️ 정산 잔액 조회 생략(로컬 유지):", err);
-    }
-}
+
 
 // 🏆 릴레이 투표 마감 시 서버 정산 API 호출 (자동 마감 및 테스트 공용)
 async function settleRelayChapterWithServer(relayId, targetCh) {
