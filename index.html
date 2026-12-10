@@ -3510,7 +3510,7 @@ async function clearAllAlarms() {
         function renderAllSubscriptionActivities() {
             // (1) 팔로잉 작가
             const writerBody = document.getElementById('subWriterAccordion');
-            const writerHeader = document.querySelector('[onclick="toggleModalAccordion('subWriterAccordion')"] span');
+            const writerHeader = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
             if (writerHeader) writerHeader.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
             if (writerBody) {
                 writerBody.innerHTML = followingWriters.length === 0
@@ -3523,7 +3523,7 @@ async function clearAllAlarms() {
 
             // (2) 투표에 참여중인 글
             const voteBody = document.getElementById('subVoteAccordion');
-            const voteHeader = document.querySelector('[onclick="toggleModalAccordion('subVoteAccordion')"] span');
+            const voteHeader = document.querySelector('[onclick="toggleModalAccordion(\'subVoteAccordion\')"] span');
             if (voteHeader) voteHeader.innerHTML = `🗳️ 투표에 참여중인 글 (${userVotedRelays.length}건)`;
             if (voteBody) {
                 voteBody.innerHTML = userVotedRelays.length === 0
@@ -3536,7 +3536,7 @@ async function clearAllAlarms() {
 
             // (3) 구독중인 오리지널 시리즈
             const creatorBody = document.getElementById('subCreatorAccordion');
-            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion('subCreatorAccordion')"] span');
+            const creatorHeader = document.querySelector('[onclick="toggleModalAccordion(\'subCreatorAccordion\')"] span');
             if (creatorHeader) creatorHeader.innerHTML = `📚 구독중인 오리지널 시리즈 (${subscribedCreators.length}개)`;
             if (creatorBody) {
                 creatorBody.innerHTML = subscribedCreators.length === 0
@@ -3549,7 +3549,7 @@ async function clearAllAlarms() {
 
             // (4) 소장한 아카이브 도서
             const archiveBody = document.getElementById('subArchiveAccordion');
-            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion('subArchiveAccordion')"] span');
+            const archiveHeader = document.querySelector('[onclick="toggleModalAccordion(\'subArchiveAccordion\')"] span');
             if (archiveHeader) archiveHeader.innerHTML = `🏛️ 소장한 아카이브 도서 (${ownedArchives.length}권)`;
             if (archiveBody) {
                 archiveBody.innerHTML = ownedArchives.length === 0
@@ -4409,8 +4409,7 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
     });
     container.innerHTML = html;
 }
-            buyAndReadArchive(heroItem.id, heroItem.title, getArchiveBookPrice(heroItem));
-        }
+       
 
 function renderArchiveList(page) {
     const container = document.getElementById('archive-card-container');
