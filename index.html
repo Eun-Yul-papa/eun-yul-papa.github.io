@@ -8128,7 +8128,7 @@ function renderStudioHistoryList() {
 
     // 임시 저장된 글 별도 아코디언 렌더링
     const draftContainer = document.getElementById('studioDraftAccordion');
-    const draftHeader = document.querySelector('[onclick="toggleModalAccordion('studioDraftAccordion')"] span');
+    const draftHeader = document.querySelector(`[onclick="toggleModalAccordion('studioDraftAccordion')"] span`);
     const myDraftEntries = (relayDrafts || [])
         .map((draft, idx) => ({ draft, idx }))
         .filter(({ draft }) => !draft.author || draft.author === currentUserId);
