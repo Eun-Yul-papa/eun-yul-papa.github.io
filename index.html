@@ -4856,8 +4856,7 @@ html, body {
                 val_max_chars: '⚠️ {label} tối đa {max} ký tự. (Hiện tại: {cur})',
                 val_empty_space: '⚠️ {label} không được chỉ nhập khoảng trắng. Vui lòng nhập nội dung.',
                 val_spam_space: '⚠️ Phát hiện quá nhiều khoảng trắng hoặc xuống dòng liên tiếp trong {label}.',
-                val_min_chars: '⚠️ {label} cần tối thiểu {min} ký tự hợp lệ. (Hiện tại: {cur})'
-            },
+                val_min_chars: '⚠️ {label} cần tối thiểu {min} ký tự hợp lệ. (Hiện tại: {cur})',
                 alert_series_create_fail: 'Đăng ký series gốc thất bại. ({status})',
                 alert_series_comm_err: '❌ Lỗi kết nối máy chủ khi đăng truyện. Vui lòng thử lại sau.',
                 alert_series_created: '🎉 Series gốc \'{title}\' đã được đăng tải!',
@@ -5503,8 +5502,8 @@ function getNationCode(selectElementId) {
 
     const isLong = lengthSelect.value.includes('장편') || lengthSelect.value.includes('10+');
     guideBox.innerText = isLong
-        ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
-        : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다. (10화 도달 시 자동 종결)';
+        ? t('guide_long_rule')
+        : t('guide_short_rule_auto');
 }
 
 function getRelayCurrentTargetChapter(item) {
@@ -9728,20 +9727,20 @@ function renderAdminContentList() {
         } else if (!isLongFormat && targetWritingCh >= 6 && targetWritingCh <= 9) {
             if (checkRow) checkRow.style.display = 'flex';
             if (mandatoryRow) mandatoryRow.style.display = 'none';
-            if (subText) subText.innerText = 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+            if (subText) subText.innerText = t('guide_short_rule');
             if (chkBox) chkBox.checked = false;
         } else if (isLongFormat && targetWritingCh >= 11) {
             if (checkRow) checkRow.style.display = 'flex';
             if (mandatoryRow) mandatoryRow.style.display = 'none';
-            if (subText) subText.innerText = 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.';
+            if (subText) subText.innerText = t('guide_long_rule');
             if (chkBox) chkBox.checked = false;
         } else {
             if (checkRow) checkRow.style.display = 'none';
             if (mandatoryRow) mandatoryRow.style.display = 'none';
             if (subText) {
                 subText.innerText = isLongFormat
-                    ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
-                    : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+                    ? t('guide_long_rule')
+                    : t('guide_short_rule');
             }
             if (chkBox) chkBox.checked = false;
         }
@@ -9862,8 +9861,8 @@ function renderAdminContentList() {
 
     const isLong = lengthSelect.value.includes('장편') || lengthSelect.value.includes('10+');
     guideBox.innerText = isLong
-        ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
-        : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다. (10화 도달 시 자동 종결)';
+        ? t('guide_long_rule')
+        : t('guide_short_rule_auto');
 }
 
 function setupCreatorContinueFinalRules(seriesItem, nextCh) {
@@ -9887,20 +9886,20 @@ function setupCreatorContinueFinalRules(seriesItem, nextCh) {
     } else if (!isLongFormat && nextCh >= 6 && nextCh <= 9) {
         if (checkRow) checkRow.style.display = 'flex';
         if (mandatoryRow) mandatoryRow.style.display = 'none';
-        if (subText) subText.innerText = 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+        if (subText) subText.innerText = t('guide_short_rule');
         if (chkBox) chkBox.checked = false;
     } else if (isLongFormat && nextCh >= 11) {
         if (checkRow) checkRow.style.display = 'flex';
         if (mandatoryRow) mandatoryRow.style.display = 'none';
-        if (subText) subText.innerText = 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.';
+        if (subText) subText.innerText = t('guide_long_rule');
         if (chkBox) chkBox.checked = false;
     } else {
         if (checkRow) checkRow.style.display = 'none';
         if (mandatoryRow) mandatoryRow.style.display = 'none';
         if (subText) {
             subText.innerText = isLongFormat
-                ? 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.'
-                : 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.';
+                ? t('guide_long_rule')
+                : t('guide_short_rule');
         }
         if (chkBox) chkBox.checked = false;
     }
