@@ -746,13 +746,6 @@ div[id$="-card-container"] p {
                     <option value="ja">🇯🇵 日本語</option>
                     <option value="es">🇪🇸 Español</option>
                     <option value="vi">🇻🇳 Tiếng Việt</option>
-                    <option value="id">🇮🇩 Indonesia</option>
-                    <option value="hi">🇮🇳 हिन्दी</option>
-                    <option value="tl">🇵🇭 Tagalog</option>
-                    <option value="it">🇮🇹 Italiano</option>
-                    <option value="fr">🇫🇷 Français</option>
-                    <option value="de">🇩🇪 Deutsch</option>
-                    <option value="nl">🇳🇱 Nederlands</option>
                 </select>
             </div>
         </div>
@@ -1866,6 +1859,997 @@ div[id$="-card-container"] p {
         let relayMockList = JSON.parse(localStorage.getItem('saved_relay_list')) || [];
         let creatorMockList = JSON.parse(localStorage.getItem('saved_creator_list')) || [];
 
+        // ==========================================
+        // 🌍 I18N (6개 언어: ko, en, zh-CN, ja, es, vi) - Step 1 Core Engine
+        // ==========================================
+        const I18N = {
+            ko: {
+                nav_home: '홈',
+                nav_relay: '스토리 릴레이',
+                nav_creator: '오리지널 시리즈',
+                nav_archive: '블루 아카이브',
+                drawer_welcome: '환영합니다, {name}님!',
+                drawer_alarm: '🔔 알림',
+                drawer_pi_login: '🪙 파이 지갑 로그인 연동',
+                drawer_total_net: '💰 총수익 : <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: 'Deep Blue Sea 소개',
+                menu_studio: '크리에이터 스튜디오',
+                menu_sub: '나의 구독 활동',
+                menu_notice: '공지사항',
+                menu_contact: 'Contact Us',
+                menu_freeboard: '자유게시판',
+                menu_terms: '서비스 이용약관',
+                menu_privacy: '개인정보 처리방침',
+                menu_admin: '관리자 대시보드',
+
+                home_brand_title: '🌊 브랜드 스토리 & 비전',
+                home_brand_text: '끝없이 깊은 심해 속 미지의 세상에 우리가 아직 알지 못하는 수많은 생명과 비밀이 숨겨져 있듯, <b>AI가 공존하는 시대 속에서도 인간의 무한한 창작 능력과 가능성은 끊임없이 샘솟아 나옵니다.</b><br><br>Deep Blue Sea는 파이 네트워크(Pi Network) 기반의 <b>탈중앙화 Web3 스토리텔링 플랫폼</b>입니다. 누구나 부담 없이 무료로 이야기를 읽고 투표에 참여하며, 작가는 물론 독자까지 <b>생태계에 기여한 가치만큼 소득과 보상을 함께 나누는 지속 가능한 창작 경제</b>를 만들어갑니다.',
+                home_tokenomics: '💎 <b>미래 가치 창출 계획</b>: 완결된 우수 스토리 작품은 추후 스마트 컨트랙트 기반 <b>RWA(실물자산) 및 NFT 디지털 자산</b>으로 판권화되어 글로벌 시장으로 확장시킬 계획입니다.',
+                home_relay_title: '스토리 릴레이',
+                home_relay_desc: '📌 집단지성으로 함께 이야기를 만들어가는<br>릴레이 창작 공간',
+                home_relay_enter: '스토리 릴레이 허브 입장 ➔',
+                home_creator_title: '오리지널 시리즈',
+                home_creator_desc: '📌 한 사람의 작가가 한 스토리의 주인공이 되어<br>끝까지 끌고 가는 나만의 연재 공간',
+                home_creator_enter: '허브 입장 ➔',
+                home_archive_title: '블루 아카이브',
+                home_archive_desc: '📌 완결된 명작들을 소장하고 평가하는<br>탈중앙화 디지털 도서관',
+                home_archive_enter: '블루 아카이브 허브 입장 ➔',
+                footer_copyright: '본 애플리케이션의 이름, 로고, 디자인 및 콘텐츠의 저작권은 Deep Blue Sea에 있으며 법적 보호를 받습니다.',
+
+                relay_guide_title: '✍️ 스토리 릴레이 참여 가이드',
+                relay_guide_intro: '독자와 작가가 집단지성을 모아 하나의 완결작을 함께 만들어가는 Web3 릴레이 창작 공간입니다.',
+                relay_guide_how: '🚀 스토리 참여 방법',
+                relay_step0: '<b>STEP0 : 누구나 첫 스토리 개설 (무료)</b>',
+                relay_step1: '<b>STEP1 : 집필 경쟁 (5일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">회차당 최대 10명 참여 (참가보증금 1.0 PI)</span>',
+                relay_step2: '<b>STEP2 : 열람 및 투표 (3일)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">누구나 열람 및 투표 (무료)</span>',
+                relay_step3: '<b>STEP3 : 우승글 다음회차 확정 및 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">우승 작가 보증금풀 전액수여</span>',
+                relay_step4: '<b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span>',
+                relay_create_btn: '+ 새 스토리 릴레이 개설하기 (무료)',
+                relay_create_sub: '흥미진진한 릴레이를 시작하세요.',
+                relay_create_go: '개설 ➔',
+                relay_write_list_btn: '📖릴레이 참여 가능한 글목록 보기',
+                relay_write_list_sub: '집필 경쟁이 진행 중인 릴레이에 도전하세요.',
+                relay_write_list_go: '목록보기 ➔',
+                relay_vote_list_btn: '🗳️릴레이 후보에 투표하기',
+                relay_vote_list_sub: '독자로 참여하여 마음에 드는 후보작에 투표하세요.',
+                relay_vote_list_go: '투표소 ➔',
+                relay_header_write: '이어쓰기 참여 가능한 글 목록',
+                relay_header_vote: '투표 가능한 릴레이 후보 글목록',
+                btn_back_hub: '⬅ 허브로',
+                btn_card_view: '🗂️ 카드뷰',
+                btn_list_view: '☰ 리스트뷰',
+                count_in_progress: '{count}건 진행 중',
+                count_serializing: '현재 {count}건 연재 중',
+                empty_relay_list: '진행 중인 스토리 릴레이가 없습니다.',
+                relay_action_vote: '🗳️ 투표하기',
+                relay_action_write: '✍️ 이어쓰기 (1.0 {unit})',
+                relay_action_vote_main: '투표하기',
+                relay_action_vote_sub: '후보 투표',
+                relay_action_write_main: '이어쓰기',
+                relay_ch_label: '{ch}화',
+                relay_candidates_count: '후보 {count}개',
+                relay_participants_status: '{cur}/{max} 참여중',
+                relay_remaining_time: '⏳ 남은 마감 시간: {time}',
+
+                creator_guide_title: '🎨 오리지널 시리즈 연재 가이드',
+                creator_guide_intro: '한 명의 작가가 이야기의 중심이 되어 끝까지 이끌어가는 나만의 연재 소설 공간입니다.',
+                creator_guide_how: '🚀 연재 및 이용 방법',
+                creator_step0: '<b>STEP 0. 누구나 무료로 창작</b>',
+                creator_step1: '<b>STEP 1. 첫 화 무료 공개</b>',
+                creator_step2: '<b>STEP 2. 유료 연재(2화부터)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">구독료 : 챕터당 0.1 PI</span>',
+                creator_step3: '<b>STEP 3. 작가 수익 정산</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">작가 배분 : 결제 수익의 95%<br>플랫폼 배분 : 결제 수익의 5%</span>',
+                creator_step4: '<b>STEP 4. 완결 보상(아카이브 구독 수익)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">지분 기준 : 작품 완결에 따른 권리 및 지분 배분<br>추가 보상(예정) : RWA/NFT 지분 획득</span>',
+                creator_create_btn: '★오리지널 작품 연재 시작하기(무료)',
+                creator_create_sub: '상상력 가득한 작가로 데뷔하세요.',
+                creator_create_go: '연재시작 ➔',
+                creator_list_btn: '📚오리지널 작품 연재중 목록보기',
+                creator_list_sub: '크리에이터들이 연재 중인 명작들을 탐색하세요.',
+                creator_list_go: '목록보기 ➔',
+                creator_header_all: '오리지널 시리즈 전체 목록',
+                empty_creator_list: '해당하는 오리지널 시리즈가 없습니다.',
+                creator_status_ongoing: '🟢 연재중 ({ch}화)',
+                creator_status_completed: '🏁 완결됨',
+                creator_state_short_ongoing: '{ch}화 연재중',
+                creator_state_short_completed: '완결',
+                creator_author_label: '작가 : {author}',
+                creator_author_colon: '작가: {author}',
+                creator_btn_follow: '+ 팔로우',
+                creator_btn_view: '작품 보기',
+                creator_archive_countdown: '⏳ {d}일 {h}시간 {m}분 뒤 블루 아카이브로 이동됩니다',
+
+                archive_guide_title: '🏛️블루 아카이브(Digital Library) 안내',
+                archive_guide_intro: '릴레이와 오리지널에서 완결된 작품을 소장하고 평가하는 디지털 도서관입니다.',
+                archive_guide_bullets: '• <b>분량 구분:</b> 단편 (5~10화) / 장편 (11화 이상)<br>• <b>소장 요금:</b> 단편 0.5 PI / 장편 1.0 PI<br>• <b>수익 분배:</b> 참여 작가(진) 95% 지분 분배 / 플랫폼 5%',
+                archive_relay_btn: '📖 스토리 릴레이 완결작 보기',
+                archive_relay_sub: '집단지성으로 완성된 릴레이 명작들을 모아봅니다.',
+                archive_creator_btn: '📚 오리지널 시리즈 완결작 보기',
+                archive_creator_sub: '작가들의 독창적인 오리지널 명작들을 모아봅니다.',
+                archive_header_relay: '📖 스토리 릴레이 완결작 목록',
+                archive_header_creator: '📚 오리지널 시리즈 완결작 목록',
+                btn_back_archive: '⬅ 아카이브로',
+                archive_sort_rating: '별점 높은 순',
+                archive_sort_time: '최신순 (시간순)',
+                archive_sort_views: '구독 높은 순 (인기순)',
+                archive_sort_length: '길이 단편 순',
+                archive_search_placeholder: '제목, 작가, 장르 검색 (최대 100자)...',
+                btn_search: '🔍 검색',
+                btn_reset: '초기화',
+                empty_archive_relay: '등록된 스토리 릴레이 완결작이 없습니다.',
+                empty_archive_creator: '등록된 오리지널 시리즈 완결작이 없습니다.',
+                empty_archive_search: '"{query}"에 대한 검색 결과가 없습니다.',
+                archive_btn_read: '도서 읽기',
+                archive_btn_read_price: '📖 도서 읽기 ({price} PI)',
+                archive_subscribers: '구독 {count}명',
+                archive_total_ch: '총 {ch}화',
+                archive_completed_date: '📅 완결일: {date}',
+                badge_relay: '릴레이',
+                badge_original: '오리지널',
+                length_short: '단편',
+                length_long: '장편'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_relay: 'Story Relay',
+                nav_creator: 'Original Series',
+                nav_archive: 'Blue Archive',
+                drawer_welcome: 'Welcome, {name}!',
+                drawer_alarm: '🔔 Alerts',
+                drawer_pi_login: '🪙 Connect Pi Wallet',
+                drawer_total_net: '💰 Total Earnings: <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: 'About Deep Blue Sea',
+                menu_studio: 'Creator Studio',
+                menu_sub: 'My Subscriptions',
+                menu_notice: 'Notices',
+                menu_contact: 'Contact Us',
+                menu_freeboard: 'Community Board',
+                menu_terms: 'Terms of Service',
+                menu_privacy: 'Privacy Policy',
+                menu_admin: 'Admin Dashboard',
+
+                home_brand_title: '🌊 Brand Story & Vision',
+                home_brand_text: 'Just as countless unknown lives and secrets lie hidden in the deep ocean, <b>human creativity and imagination continue to flow endlessly even in an era shared with AI.</b><br><br>Deep Blue Sea is a <b>decentralized Web3 storytelling platform</b> built on Pi Network. Anyone can freely read stories and vote, while writers and readers alike share <b>sustainable rewards proportional to their contributions to the ecosystem.</b>',
+                home_tokenomics: '💎 <b>Future Value Plan</b>: Completed top stories will later be tokenized as smart-contract-based <b>RWA (Real World Assets) & NFTs</b> to expand IP rights globally.',
+                home_relay_title: 'Story Relay',
+                home_relay_desc: '📌 Collaborative storytelling space powered by<br>collective intelligence',
+                home_relay_enter: 'Enter Story Relay Hub ➔',
+                home_creator_title: 'Original Series',
+                home_creator_desc: '📌 Solo serialization space where one author<br>leads an entire story from start to finish',
+                home_creator_enter: 'Enter Hub ➔',
+                home_archive_title: 'Blue Archive',
+                home_archive_desc: '📌 Decentralized digital library to collect<br>and rate completed masterpieces',
+                home_archive_enter: 'Enter Blue Archive Hub ➔',
+                footer_copyright: 'The name, logo, design, and content of this application are copyrighted by Deep Blue Sea and protected by law.',
+
+                relay_guide_title: '✍️ Story Relay Participation Guide',
+                relay_guide_intro: 'A Web3 collaborative storytelling space where readers and writers co-create completed works through collective intelligence.',
+                relay_guide_how: '🚀 How to Participate',
+                relay_step0: '<b>STEP 0: Anyone can start a story (Free)</b>',
+                relay_step1: '<b>STEP 1: Writing Competition (5 Days)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Up to 10 writers per chapter (1.0 PI entry deposit)</span>',
+                relay_step2: '<b>STEP 2: Reading & Voting (3 Days)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Free reading and voting for everyone</span>',
+                relay_step3: '<b>STEP 3: Winner Selection & Payout</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">100% of the deposit pool awarded to the winning writer</span>',
+                relay_step4: '<b>STEP 4: Completion Rewards (Archive Revenue)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Revenue share based on chapter contribution<br>Bonus (Planned): RWA/NFT IP share</span>',
+                relay_create_btn: '+ Start New Story Relay (Free)',
+                relay_create_sub: 'Launch an exciting new collaborative story.',
+                relay_create_go: 'Create ➔',
+                relay_write_list_btn: '📖 Open Relays for Writing',
+                relay_write_list_sub: 'Join active writing rounds and compete.',
+                relay_write_list_go: 'View List ➔',
+                relay_vote_list_btn: '🗳️ Vote on Relay Candidates',
+                relay_vote_list_sub: 'Read submissions and vote for your favorite.',
+                relay_vote_list_go: 'Vote Hub ➔',
+                relay_header_write: 'Open Relays for Writing',
+                relay_header_vote: 'Relays Open for Voting',
+                btn_back_hub: '⬅ Hub',
+                btn_card_view: '🗂️ Card View',
+                btn_list_view: '☰ List View',
+                count_in_progress: '{count} active',
+                count_serializing: '{count} serializing',
+                empty_relay_list: 'No active story relays found.',
+                relay_action_vote: '🗳️ Vote Now',
+                relay_action_write: '✍️ Continue (1.0 {unit})',
+                relay_action_vote_main: 'Vote',
+                relay_action_vote_sub: 'Candidates',
+                relay_action_write_main: 'Write',
+                relay_ch_label: 'Ch. {ch}',
+                relay_candidates_count: '{count} candidates',
+                relay_participants_status: '{cur}/{max} joined',
+                relay_remaining_time: '⏳ Time Left: {time}',
+
+                creator_guide_title: '🎨 Original Series Serialization Guide',
+                creator_guide_intro: 'A dedicated serialization space where a single creator leads their own story from start to finish.',
+                creator_guide_how: '🚀 Serialization & Revenue Rules',
+                creator_step0: '<b>STEP 0. Free for anyone to publish</b>',
+                creator_step1: '<b>STEP 1. Chapter 1 is always free</b>',
+                creator_step2: '<b>STEP 2. Paid Chapters (From Ch. 2)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Reader price: 0.1 PI per chapter</span>',
+                creator_step3: '<b>STEP 3. Creator Revenue Split</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Creator share: 95% of sales<br>Platform share: 5% of sales</span>',
+                creator_step4: '<b>STEP 4. Completion Rewards (Archive Revenue)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">95% revenue share upon completion<br>Bonus (Planned): RWA/NFT IP share</span>',
+                creator_create_btn: '★ Start Original Series (Free)',
+                creator_create_sub: 'Debut as a creator with your own story.',
+                creator_create_go: 'Start ➔',
+                creator_list_btn: '📚 Browse Ongoing Original Series',
+                creator_list_sub: 'Explore original works serialized by creators.',
+                creator_list_go: 'View List ➔',
+                creator_header_all: 'All Original Series',
+                empty_creator_list: 'No matching original series found.',
+                creator_status_ongoing: '🟢 Ongoing (Ch. {ch})',
+                creator_status_completed: '🏁 Completed',
+                creator_state_short_ongoing: 'Ch. {ch} Ongoing',
+                creator_state_short_completed: 'Completed',
+                creator_author_label: 'Author: {author}',
+                creator_author_colon: 'Author: {author}',
+                creator_btn_follow: '+ Follow',
+                creator_btn_view: 'Read Series',
+                creator_archive_countdown: '⏳ Moves to Blue Archive in {d}d {h}h {m}m',
+
+                archive_guide_title: '🏛️ Blue Archive (Digital Library) Guide',
+                archive_guide_intro: 'A digital library to permanently collect and rate completed Relay and Original works.',
+                archive_guide_bullets: '• <b>Length Tiers:</b> Short (5–10 Chs) / Long (11+ Chs)<br>• <b>Collection Price:</b> Short 0.5 PI / Long 1.0 PI<br>• <b>Revenue Split:</b> 95% to Contributing Writers / 5% Platform',
+                archive_relay_btn: '📖 Completed Story Relays',
+                archive_relay_sub: 'Browse masterpieces completed through collective intelligence.',
+                archive_creator_btn: '📚 Completed Original Series',
+                archive_creator_sub: 'Browse completed original works by solo creators.',
+                archive_header_relay: '📖 Completed Story Relays',
+                archive_header_creator: '📚 Completed Original Series',
+                btn_back_archive: '⬅ Archive',
+                archive_sort_rating: 'Highest Rated',
+                archive_sort_time: 'Newest First',
+                archive_sort_views: 'Most Subscribed',
+                archive_sort_length: 'Shortest First',
+                archive_search_placeholder: 'Search title, author, genre (max 100 chars)...',
+                btn_search: '🔍 Search',
+                btn_reset: 'Reset',
+                empty_archive_relay: 'No completed story relays in the archive yet.',
+                empty_archive_creator: 'No completed original series in the archive yet.',
+                empty_archive_search: 'No results found for "{query}".',
+                archive_btn_read: 'Read Book',
+                archive_btn_read_price: '📖 Read Book ({price} PI)',
+                archive_subscribers: '{count} readers',
+                archive_total_ch: '{ch} Chs',
+                archive_completed_date: '📅 Completed: {date}',
+                badge_relay: 'Relay',
+                badge_original: 'Original',
+                length_short: 'Short',
+                length_long: 'Long'
+            },
+            'zh-CN': {
+                nav_home: '首页',
+                nav_relay: '故事接龙',
+                nav_creator: '原创连载',
+                nav_archive: '蓝色档案馆',
+                drawer_welcome: '欢迎您，{name}！',
+                drawer_alarm: '🔔 通知',
+                drawer_pi_login: '🪙 连接 Pi 钱包登录',
+                drawer_total_net: '💰 总收益 : <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: '关于 Deep Blue Sea',
+                menu_studio: '创作者工作室',
+                menu_sub: '我的订阅动态',
+                menu_notice: '公告栏',
+                menu_contact: '联系我们',
+                menu_freeboard: '自由讨论区',
+                menu_terms: '服务条款',
+                menu_privacy: '隐私政策',
+                menu_admin: '管理员后台',
+
+                home_brand_title: '🌊 品牌故事与愿景',
+                home_brand_text: '正如无尽深海之中隐藏着无数未知的生命与奥秘，<b>即使在 AI 共存的时代，人类无限的创造力与想象力依然源源不断。</b><br><br>Deep Blue Sea 是基于 Pi Network 的<b>去中心化 Web3 故事创作平台</b>。任何人都可以免费阅读并参与投票，让作者与读者都能<b>根据对生态的贡献分享可持续的创作收益与奖励。</b>',
+                home_tokenomics: '💎 <b>未来价值规划</b>：完结的优秀作品未来将通过智能合约转化为 <b>RWA（实物资产）及 NFT 数字资产</b>，拓展全球版权市场。',
+                home_relay_title: '故事接龙',
+                home_relay_desc: '📌 汇聚集体智慧共同创作的<br>接龙故事空间',
+                home_relay_enter: '进入故事接龙大厅 ➔',
+                home_creator_title: '原创连载',
+                home_creator_desc: '📌 由一位作者主导故事全程的<br>专属个人连载空间',
+                home_creator_enter: '进入大厅 ➔',
+                home_archive_title: '蓝色档案馆',
+                home_archive_desc: '📌 收藏与评价完结佳作的<br>去中心化数字图书馆',
+                home_archive_enter: '进入蓝色档案馆 ➔',
+                footer_copyright: '本应用的名称、标志、设计及内容版权归 Deep Blue Sea 所有，受法律保护。',
+
+                relay_guide_title: '✍️ 故事接龙参与指南',
+                relay_guide_intro: '读者与作者凝聚集体智慧，共同完成一部完结作品的 Web3 接龙创作空间。',
+                relay_guide_how: '🚀 参与方式',
+                relay_step0: '<b>STEP 0：任何人均可免费发起首章</b>',
+                relay_step1: '<b>STEP 1：创作竞选（5天）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">每章最多 10 人参与（参赛保证金 1.0 PI）</span>',
+                relay_step2: '<b>STEP 2：阅读与投票（3天）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">所有人免费阅读与投票</span>',
+                relay_step3: '<b>STEP 3：优胜章节确定与结算</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">优胜作者获得全部保证金奖池</span>',
+                relay_step4: '<b>STEP 4：完结奖励（档案馆订阅分成）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">按参与章节比例分配版税收益<br>额外奖励（计划）：获取 RWA/NFT 权益</span>',
+                relay_create_btn: '+ 发起新故事接龙（免费）',
+                relay_create_sub: '开启一段精彩的故事接龙。',
+                relay_create_go: '发起 ➔',
+                relay_write_list_btn: '📖 查看可参与续写的故事列表',
+                relay_write_list_sub: '加入正在进行创作竞选的接龙作品。',
+                relay_write_list_go: '查看列表 ➔',
+                relay_vote_list_btn: '🗳️ 为接龙候选章节投票',
+                relay_vote_list_sub: '作为读者阅读候选作品并投出宝贵一票。',
+                relay_vote_list_go: '前往投票 ➔',
+                relay_header_write: '可参与续写的故事列表',
+                relay_header_vote: '可投票的接龙候选列表',
+                btn_back_hub: '⬅ 返回大厅',
+                btn_card_view: '🗂️ 卡片视图',
+                btn_list_view: '☰ 列表视图',
+                count_in_progress: '进行中 {count} 篇',
+                count_serializing: '当前连载 {count} 篇',
+                empty_relay_list: '暂无进行中的故事接龙。',
+                relay_action_vote: '🗳️ 立即投票',
+                relay_action_write: '✍️ 参与续写 (1.0 {unit})',
+                relay_action_vote_main: '投票',
+                relay_action_vote_sub: '候选投票',
+                relay_action_write_main: '续写',
+                relay_ch_label: '第{ch}章',
+                relay_candidates_count: '候选 {count} 篇',
+                relay_participants_status: '{cur}/{max} 参与中',
+                relay_remaining_time: '⏳ 剩余截止时间: {time}',
+
+                creator_guide_title: '🎨 原创连载创作指南',
+                creator_guide_intro: '由单人作者主导剧情发展直至完结的专属连载小说空间。',
+                creator_guide_how: '🚀 连载与收益规则',
+                creator_step0: '<b>STEP 0. 任何人均可免费创作发布</b>',
+                creator_step1: '<b>STEP 1. 第一章免费公开</b>',
+                creator_step2: '<b>STEP 2. 付费连载（第2章起）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">订阅费：每章 0.1 PI</span>',
+                creator_step3: '<b>STEP 3. 作者收益结算</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">作者分成：支付收益的 95%<br>平台分成：支付收益的 5%</span>',
+                creator_step4: '<b>STEP 4. 完结奖励（档案馆订阅分成）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">作品完结后享有 95% 版权收益<br>额外奖励（计划）：获取 RWA/NFT 权益</span>',
+                creator_create_btn: '★ 开启原创作品连载（免费）',
+                creator_create_sub: '带着充满想象力的作品正式出道。',
+                creator_create_go: '开始连载 ➔',
+                creator_list_btn: '📚 浏览连载中的原创作品',
+                creator_list_sub: '探索创作者们正在连载的精彩佳作。',
+                creator_list_go: '查看列表 ➔',
+                creator_header_all: '原创连载全部列表',
+                empty_creator_list: '暂无符合条件的原创连载作品。',
+                creator_status_ongoing: '🟢 连载中 (第{ch}章)',
+                creator_status_completed: '🏁 已完结',
+                creator_state_short_ongoing: '第{ch}章连载中',
+                creator_state_short_completed: '已完结',
+                creator_author_label: '作者 : {author}',
+                creator_author_colon: '作者: {author}',
+                creator_btn_follow: '+ 关注',
+                creator_btn_view: '查看作品',
+                creator_archive_countdown: '⏳ {d}天 {h}小时 {m}分钟后移入蓝色档案馆',
+
+                archive_guide_title: '🏛️ 蓝色档案馆 (Digital Library) 指南',
+                archive_guide_intro: '收藏并评价故事接龙与原创连载完结作品的数字图书馆。',
+                archive_guide_bullets: '• <b>篇幅分类：</b>短篇 (5~10章) / 长篇 (11章以上)<br>• <b>收藏价格：</b>短篇 0.5 PI / 长篇 1.0 PI<br>• <b>收益分配：</b>参与作者团队 95% 按比例分成 / 平台 5%',
+                archive_relay_btn: '📖 查看故事接龙完结作',
+                archive_relay_sub: '浏览由集体智慧共同完成的接龙佳作。',
+                archive_creator_btn: '📚 查看原创连载完结作',
+                archive_creator_sub: '浏览创作者独立完成的原创佳作。',
+                archive_header_relay: '📖 故事接龙完结作列表',
+                archive_header_creator: '📚 原创连载完结作列表',
+                btn_back_archive: '⬅ 返回档案馆',
+                archive_sort_rating: '评分最高',
+                archive_sort_time: '最新发布',
+                archive_sort_views: '订阅最多（热门）',
+                archive_sort_length: '短篇优先',
+                archive_search_placeholder: '搜索标题、作者、类型（最多100字）...',
+                btn_search: '🔍 搜索',
+                btn_reset: '重置',
+                empty_archive_relay: '暂无已入库的故事接龙完结作。',
+                empty_archive_creator: '暂无已入库的原创连载完结作。',
+                empty_archive_search: '未找到与“{query}”相关的结果。',
+                archive_btn_read: '阅读图书',
+                archive_btn_read_price: '📖 阅读图书 ({price} PI)',
+                archive_subscribers: '订阅 {count}人',
+                archive_total_ch: '共 {ch} 章',
+                archive_completed_date: '📅 完结日期: {date}',
+                badge_relay: '接龙',
+                badge_original: '原创',
+                length_short: '短篇',
+                length_long: '长篇'
+            },
+            ja: {
+                nav_home: 'ホーム',
+                nav_relay: 'ストーリーリレー',
+                nav_creator: 'オリジナル連載',
+                nav_archive: 'ブルーアーカイブ',
+                drawer_welcome: 'ようこそ、{name}さん！',
+                drawer_alarm: '🔔 通知',
+                drawer_pi_login: '🪙 Piウォレット連携ログイン',
+                drawer_total_net: '💰 総収益 : <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: 'Deep Blue Sea 紹介',
+                menu_studio: 'クリエイタースタジオ',
+                menu_sub: 'マイ購読アクティビティ',
+                menu_notice: 'お知らせ',
+                menu_contact: 'お問い合わせ',
+                menu_freeboard: '自由掲示板',
+                menu_terms: '利用規約',
+                menu_privacy: 'プライバシーポリシー',
+                menu_admin: '管理者ダッシュボード',
+
+                home_brand_title: '🌊 ブランドストーリー＆ビジョン',
+                home_brand_text: '果てしなく深い深海の未知の世界に無数の生命と秘密が眠っているように、<b>AIが共存する時代においても人間の無限の創造力と可能性は絶えず湧き出します。</b><br><br>Deep Blue SeaはPi Network基盤の<b>分散型Web3ストーリーテリングプラットフォーム</b>です。誰でも無料で物語を読み投票に参加でき、作家と読者の双方が<b>エコシステムへの貢献度に応じて報酬を分かち合う持続可能な創作経済</b>を築きます。',
+                home_tokenomics: '💎 <b>将来価値創出計画</b>：完結した優秀作品は今後スマートコントラクト基盤の<b>RWA（実物資産）およびNFTデジタル資産</b>として権利化され、グローバル市場へ展開されます。',
+                home_relay_title: 'ストーリーリレー',
+                home_relay_desc: '📌 集合知で共に物語を紡ぎ上げる<br>リレー創作スペース',
+                home_relay_enter: 'ストーリーリレーハブへ ➔',
+                home_creator_title: 'オリジナル連載',
+                home_creator_desc: '📌 一人の作家が物語の主人公となり<br>最後まで描き切る自分だけの連載空間',
+                home_creator_enter: 'ハブへ入場 ➔',
+                home_archive_title: 'ブルーアーカイブ',
+                home_archive_desc: '📌 完結した名作を所蔵し評価する<br>分散型デジタル図書館',
+                home_archive_enter: 'ブルーアーカイブハブへ ➔',
+                footer_copyright: '本アプリケーションの名称、ロゴ、デザインおよびコンテンツの著作権はDeep Blue Seaに帰属し、法的に保護されています。',
+
+                relay_guide_title: '✍️ ストーリーリレー参加ガイド',
+                relay_guide_intro: '読者と作家が集合知を集め、一つの完結作を共に創り上げるWeb3リレー創作空間です。',
+                relay_guide_how: '🚀 参加方法',
+                relay_step0: '<b>STEP0 : 誰でも第1話を無料開設</b>',
+                relay_step1: '<b>STEP1 : 執筆コンペ（5日間）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">各話最大10名参加（参加保証金 1.0 PI）</span>',
+                relay_step2: '<b>STEP2 : 閲覧および投票（3日間）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">誰でも無料で閲覧・投票可能</span>',
+                relay_step3: '<b>STEP3 : 優勝作の確定と精算</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">優勝作家に保証金プール全額授与</span>',
+                relay_step4: '<b>STEP 4. 完結報酬（アーカイブ購読収益）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">執筆貢献度に応じた権利・収益配分<br>追加報酬（予定）：RWA/NFT持分獲得</span>',
+                relay_create_btn: '+ 新しいストーリーリレーを開設（無料）',
+                relay_create_sub: 'ワクワクするリレーを始めましょう。',
+                relay_create_go: '開設 ➔',
+                relay_write_list_btn: '📖 リレー参加可能な作品一覧を見る',
+                relay_write_list_sub: '執筆コンペ進行中のリレーに挑戦しましょう。',
+                relay_write_list_go: '一覧を見る ➔',
+                relay_vote_list_btn: '🗳️ リレー候補作に投票する',
+                relay_vote_list_sub: '読者として参加し、お気に入りの候補作に投票しましょう。',
+                relay_vote_list_go: '投票所へ ➔',
+                relay_header_write: '続き執筆に参加可能な作品一覧',
+                relay_header_vote: '投票可能なリレー候補一覧',
+                btn_back_hub: '⬅ ハブへ',
+                btn_card_view: '🗂️ カード表示',
+                btn_list_view: '☰ リスト表示',
+                count_in_progress: '{count}件 進行中',
+                count_serializing: '現在 {count}件 連載中',
+                empty_relay_list: '進行中のストーリーリレーはありません。',
+                relay_action_vote: '🗳️ 投票する',
+                relay_action_write: '✍️ 続きを書く (1.0 {unit})',
+                relay_action_vote_main: '投票する',
+                relay_action_vote_sub: '候補投票',
+                relay_action_write_main: '続き執筆',
+                relay_ch_label: '第{ch}話',
+                relay_candidates_count: '候補 {count}件',
+                relay_participants_status: '{cur}/{max} 参加中',
+                relay_remaining_time: '⏳ 残り締切時間: {time}',
+
+                creator_guide_title: '🎨 オリジナル連載ガイド',
+                creator_guide_intro: '一人の作家が物語の中心となり、最後まで導く個人連載小説スペースです。',
+                creator_guide_how: '🚀 連載および利用方法',
+                creator_step0: '<b>STEP 0. 誰でも無料で創作開始</b>',
+                creator_step1: '<b>STEP 1. 第1話は無料公開</b>',
+                creator_step2: '<b>STEP 2. 有料連載（第2話から）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">購読料：1チャプターあたり 0.1 PI</span>',
+                creator_step3: '<b>STEP 3. 作家収益精算</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">作家配分：決済収益の 95%<br>プラットフォーム配分：決済収益の 5%</span>',
+                creator_step4: '<b>STEP 4. 完結報酬（アーカイブ購読収益）</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">作品完結に伴う権利および95%収益配分<br>追加報酬（予定）：RWA/NFT持分獲得</span>',
+                creator_create_btn: '★ オリジナル作品の連載を始める（無料）',
+                creator_create_sub: '想像力あふれる作家としてデビューしましょう。',
+                creator_create_go: '連載開始 ➔',
+                creator_list_btn: '📚 連載中のオリジナル作品一覧を見る',
+                creator_list_sub: 'クリエイターが連載中の名作を探索しましょう。',
+                creator_list_go: '一覧を見る ➔',
+                creator_header_all: 'オリジナル連載 全一覧',
+                empty_creator_list: '該当するオリジナル連載はありません。',
+                creator_status_ongoing: '🟢 連載中 (第{ch}話)',
+                creator_status_completed: '🏁 完結済み',
+                creator_state_short_ongoing: '第{ch}話 連載中',
+                creator_state_short_completed: '完結',
+                creator_author_label: '作家 : {author}',
+                creator_author_colon: '作家: {author}',
+                creator_btn_follow: '+ フォロー',
+                creator_btn_view: '作品を見る',
+                creator_archive_countdown: '⏳ {d}日 {h}時間 {m}分後にブルーアーカイブへ移動します',
+
+                archive_guide_title: '🏛️ ブルーアーカイブ (Digital Library) 案内',
+                archive_guide_intro: 'リレーとオリジナルで完結した作品を所蔵・評価するデジタル図書館です。',
+                archive_guide_bullets: '• <b>分量区分:</b> 短編 (5〜10話) / 長編 (11話以上)<br>• <b>所蔵料金:</b> 短編 0.5 PI / 長編 1.0 PI<br>• <b>収益分配:</b> 参加作家陣 95% 持分配分 / プラットフォーム 5%',
+                archive_relay_btn: '📖 ストーリーリレー完結作を見る',
+                archive_relay_sub: '集合知で完成したリレー名作をまとめて見ます。',
+                archive_creator_btn: '📚 オリジナル連載完結作を見る',
+                archive_creator_sub: '作家たちの独創的なオリジナル名作をまとめて見ます。',
+                archive_header_relay: '📖 ストーリーリレー完結作一覧',
+                archive_header_creator: '📚 オリジナル連載完結作一覧',
+                btn_back_archive: '⬅ アーカイブへ',
+                archive_sort_rating: '評価が高い順',
+                archive_sort_time: '新着順（時間順）',
+                archive_sort_views: '購読数が多い順（人気順）',
+                archive_sort_length: '短編順',
+                archive_search_placeholder: 'タイトル、作家、ジャンル検索（最大100文字）...',
+                btn_search: '🔍 検索',
+                btn_reset: 'リセット',
+                empty_archive_relay: '登録されたストーリーリレー完結作はありません。',
+                empty_archive_creator: '登録されたオリジナル連載完結作はありません。',
+                empty_archive_search: '「{query}」の検索結果はありません。',
+                archive_btn_read: '本を読む',
+                archive_btn_read_price: '📖 本を読む ({price} PI)',
+                archive_subscribers: '購読 {count}名',
+                archive_total_ch: '全{ch}話',
+                archive_completed_date: '📅 完結日: {date}',
+                badge_relay: 'リレー',
+                badge_original: 'オリジナル',
+                length_short: '短編',
+                length_long: '長編'
+            },
+            es: {
+                nav_home: 'Inicio',
+                nav_relay: 'Relevo de Historias',
+                nav_creator: 'Series Originales',
+                nav_archive: 'Archivo Azul',
+                drawer_welcome: '¡Bienvenido, {name}!',
+                drawer_alarm: '🔔 Alertas',
+                drawer_pi_login: '🪙 Conectar Billetera Pi',
+                drawer_total_net: '💰 Ingresos Totales: <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: 'Sobre Deep Blue Sea',
+                menu_studio: 'Estudio de Creador',
+                menu_sub: 'Mis Suscripciones',
+                menu_notice: 'Avisos',
+                menu_contact: 'Contáctanos',
+                menu_freeboard: 'Foro Libre',
+                menu_terms: 'Términos de Servicio',
+                menu_privacy: 'Política de Privacidad',
+                menu_admin: 'Panel de Administrador',
+
+                home_brand_title: '🌊 Historia y Visión de Marca',
+                home_brand_text: 'Así como innumerables vidas y secretos desconocidos se esconden en las profundidades del océano, <b>la creatividad e imaginación humana siguen fluyendo sin fin incluso en la era de la IA.</b><br><br>Deep Blue Sea es una <b>plataforma descentralizada de narrativa Web3</b> basada en Pi Network. Cualquiera puede leer y votar gratis, mientras autores y lectores comparten <b>recompensas sostenibles según su aporte al ecosistema.</b>',
+                home_tokenomics: '💎 <b>Plan de Valor Futuro</b>: Las mejores historias completadas se tokenizarán mediante contratos inteligentes como <b>activos RWA y NFT</b> para expandir sus derechos globalmente.',
+                home_relay_title: 'Relevo de Historias',
+                home_relay_desc: '📌 Espacio de creación colaborativa impulsado por<br>inteligencia colectiva',
+                home_relay_enter: 'Entrar al Hub de Relevo ➔',
+                home_creator_title: 'Series Originales',
+                home_creator_desc: '📌 Espacio de serialización donde un solo autor<br>lidera su propia historia de principio a fin',
+                home_creator_enter: 'Entrar al Hub ➔',
+                home_archive_title: 'Archivo Azul',
+                home_archive_desc: '📌 Biblioteca digital descentralizada para coleccionar<br>y calificar obras maestras completadas',
+                home_archive_enter: 'Entrar al Archivo Azul ➔',
+                footer_copyright: 'El nombre, logotipo, diseño y contenido de esta aplicación tienen derechos de autor de Deep Blue Sea y están protegidos por la ley.',
+
+                relay_guide_title: '✍️ Guía de Participación en Relevo',
+                relay_guide_intro: 'Un espacio Web3 donde lectores y escritores co-crean historias completas mediante inteligencia colectiva.',
+                relay_guide_how: '🚀 Cómo Participar',
+                relay_step0: '<b>PASO 0: Cualquiera puede iniciar una historia (Gratis)</b>',
+                relay_step1: '<b>PASO 1: Competencia de Escritura (5 días)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Hasta 10 escritores por capítulo (depósito de 1.0 PI)</span>',
+                relay_step2: '<b>PASO 2: Lectura y Votación (3 días)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Lectura y votación gratuita para todos</span>',
+                relay_step3: '<b>PASO 3: Ganador y Liquidación</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">El autor ganador recibe el 100% del pozo de depósitos</span>',
+                relay_step4: '<b>PASO 4: Recompensas al Completar (Ingresos del Archivo)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Reparto de regalías según participación<br>Bono (Planificado): Participación RWA/NFT</span>',
+                relay_create_btn: '+ Iniciar Nuevo Relevo de Historia (Gratis)',
+                relay_create_sub: 'Comienza una emocionante historia colaborativa.',
+                relay_create_go: 'Crear ➔',
+                relay_write_list_btn: '📖 Ver Historias Abiertas para Escribir',
+                relay_write_list_sub: 'Únete a rondas activas de escritura y compite.',
+                relay_write_list_go: 'Ver Lista ➔',
+                relay_vote_list_btn: '🗳️ Votar por Candidatos de Relevo',
+                relay_vote_list_sub: 'Lee los borradores y vota por tu favorito.',
+                relay_vote_list_go: 'Votar ➔',
+                relay_header_write: 'Historias Abiertas para Continuar',
+                relay_header_vote: 'Candidatos Abiertos para Votación',
+                btn_back_hub: '⬅ Al Hub',
+                btn_card_view: '🗂️ Vista Tarjeta',
+                btn_list_view: '☰ Vista Lista',
+                count_in_progress: '{count} en curso',
+                count_serializing: '{count} en emisión',
+                empty_relay_list: 'No hay relevos de historias activos.',
+                relay_action_vote: '🗳️ Votar',
+                relay_action_write: '✍️ Continuar (1.0 {unit})',
+                relay_action_vote_main: 'Votar',
+                relay_action_vote_sub: 'Candidatos',
+                relay_action_write_main: 'Escribir',
+                relay_ch_label: 'Cap. {ch}',
+                relay_candidates_count: '{count} candidatos',
+                relay_participants_status: '{cur}/{max} unidos',
+                relay_remaining_time: '⏳ Tiempo restante: {time}',
+
+                creator_guide_title: '🎨 Guía de Series Originales',
+                creator_guide_intro: 'Un espacio dedicado donde un único autor dirige su propia novela por entregas hasta el final.',
+                creator_guide_how: '🚀 Reglas de Serialización e Ingresos',
+                creator_step0: '<b>PASO 0. Publicación gratuita para todos</b>',
+                creator_step1: '<b>PASO 1. Primer capítulo gratis</b>',
+                creator_step2: '<b>PASO 2. Capítulos de pago (Desde el Cap. 2)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Suscripción: 0.1 PI por capítulo</span>',
+                creator_step3: '<b>PASO 3. Liquidación al Autor</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Autor: 95% de los ingresos<br>Plataforma: 5% de los ingresos</span>',
+                creator_step4: '<b>PASO 4. Recompensas al Completar (Archivo)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">95% de participación de ingresos al finalizar<br>Bono (Planificado): Derechos RWA/NFT</span>',
+                creator_create_btn: '★ Iniciar Serie Original (Gratis)',
+                creator_create_sub: 'Debuta como autor con tu propia historia.',
+                creator_create_go: 'Iniciar ➔',
+                creator_list_btn: '📚 Explorar Series Originales en Curso',
+                creator_list_sub: 'Descubre obras originales publicadas por creadores.',
+                creator_list_go: 'Ver Lista ➔',
+                creator_header_all: 'Todas las Series Originales',
+                empty_creator_list: 'No se encontraron series originales.',
+                creator_status_ongoing: '🟢 En curso (Cap. {ch})',
+                creator_status_completed: '🏁 Completada',
+                creator_state_short_ongoing: 'Cap. {ch} en curso',
+                creator_state_short_completed: 'Completada',
+                creator_author_label: 'Autor : {author}',
+                creator_author_colon: 'Autor: {author}',
+                creator_btn_follow: '+ Seguir',
+                creator_btn_view: 'Ver Obra',
+                creator_archive_countdown: '⏳ Se moverá al Archivo Azul en {d}d {h}h {m}m',
+
+                archive_guide_title: '🏛️ Guía del Archivo Azul (Biblioteca Digital)',
+                archive_guide_intro: 'Biblioteca digital para coleccionar y calificar obras completadas de Relevo y Originales.',
+                archive_guide_bullets: '• <b>Extensión:</b> Corta (5–10 Caps.) / Larga (11+ Caps.)<br>• <b>Precio:</b> Corta 0.5 PI / Larga 1.0 PI<br>• <b>Reparto:</b> 95% Autores participantes / 5% Plataforma',
+                archive_relay_btn: '📖 Ver Relevos Completados',
+                archive_relay_sub: 'Explora obras maestras creadas colectivamente.',
+                archive_creator_btn: '📚 Ver Series Originales Completadas',
+                archive_creator_sub: 'Explora obras originales completadas por autores.',
+                archive_header_relay: '📖 Relevos de Historias Completados',
+                archive_header_creator: '📚 Series Originales Completadas',
+                btn_back_archive: '⬅ Al Archivo',
+                archive_sort_rating: 'Mejor Calificados',
+                archive_sort_time: 'Más Recientes',
+                archive_sort_views: 'Más Suscritos',
+                archive_sort_length: 'Más Cortos Primero',
+                archive_search_placeholder: 'Buscar título, autor, género (máx. 100)...',
+                btn_search: '🔍 Buscar',
+                btn_reset: 'Limpiar',
+                empty_archive_relay: 'Aún no hay relevos completados en el archivo.',
+                empty_archive_creator: 'Aún no hay series originales completadas.',
+                empty_archive_search: 'No hay resultados para "{query}".',
+                archive_btn_read: 'Leer Libro',
+                archive_btn_read_price: '📖 Leer Libro ({price} PI)',
+                archive_subscribers: '{count} lectores',
+                archive_total_ch: 'Total {ch} caps.',
+                archive_completed_date: '📅 Completado: {date}',
+                badge_relay: 'Relevo',
+                badge_original: 'Original',
+                length_short: 'Corta',
+                length_long: 'Larga'
+            },
+            vi: {
+                nav_home: 'Trang chủ',
+                nav_relay: 'Truyện Tiếp Sức',
+                nav_creator: 'Series Nguyên Tác',
+                nav_archive: 'Thư Viện Xanh',
+                drawer_welcome: 'Chào mừng, {name}!',
+                drawer_alarm: '🔔 Thông báo',
+                drawer_pi_login: '🪙 Kết nối Ví Pi',
+                drawer_total_net: '💰 Tổng thu nhập: <b id="drawerTotalNet">{amount}</b> PI',
+                menu_about: 'Giới thiệu Deep Blue Sea',
+                menu_studio: 'Studio Sáng Tạo',
+                menu_sub: 'Hoạt động đăng ký',
+                menu_notice: 'Thông báo',
+                menu_contact: 'Liên hệ',
+                menu_freeboard: 'Diễn đàn tự do',
+                menu_terms: 'Điều khoản dịch vụ',
+                menu_privacy: 'Chính sách bảo mật',
+                menu_admin: 'Bảng điều khiển Admin',
+
+                home_brand_title: '🌊 Câu Chuyện Thương Hiệu & Tầm Nhìn',
+                home_brand_text: 'Cũng như vô vàn sinh vật và bí ẩn chưa được khám phá dưới đáy đại dương sâu thẳm, <b>khả năng sáng tạo vô hạn của con người vẫn luôn tuôn chảy ngay cả trong kỷ nguyên đồng hành cùng AI.</b><br><br>Deep Blue Sea là <b>nền tảng kể chuyện Web3 phi tập trung</b> trên Pi Network. Mọi người đều có thể đọc truyện và bình chọn miễn phí, đồng thời tác giả và độc giả cùng chia sẻ <b>phần thưởng bền vững tương xứng với giá trị đóng góp cho hệ sinh thái.</b>',
+                home_tokenomics: '💎 <b>Kế hoạch giá trị tương lai</b>: Các tác phẩm hoàn thành xuất sắc sẽ được mã hóa bằng hợp đồng thông minh thành <b>tài sản RWA và NFT</b> để mở rộng bản quyền ra thị trường toàn cầu.',
+                home_relay_title: 'Truyện Tiếp Sức',
+                home_relay_desc: '📌 Không gian sáng tác tiếp sức bằng<br>trí tuệ tập thể',
+                home_relay_enter: 'Vào Trung Tâm Tiếp Sức ➔',
+                home_creator_title: 'Series Nguyên Tác',
+                home_creator_desc: '📌 Không gian sáng tác độc lập nơi một tác giả<br>dẫn dắt câu chuyện từ đầu đến cuối',
+                home_creator_enter: 'Vào Trung Tâm ➔',
+                home_archive_title: 'Thư Viện Xanh',
+                home_archive_desc: '📌 Thư viện số phi tập trung để lưu giữ<br>và đánh giá các kiệt tác đã hoàn thành',
+                home_archive_enter: 'Vào Thư Viện Xanh ➔',
+                footer_copyright: 'Tên, logo, thiết kế và nội dung của ứng dụng này thuộc bản quyền của Deep Blue Sea và được pháp luật bảo vệ.',
+
+                relay_guide_title: '✍️ Hướng Dẫn Tham Gia Truyện Tiếp Sức',
+                relay_guide_intro: 'Không gian sáng tác tiếp sức Web3 nơi độc giả và tác giả cùng nhau hoàn thiện một tác phẩm bằng trí tuệ tập thể.',
+                relay_guide_how: '🚀 Cách Thức Tham Gia',
+                relay_step0: '<b>BƯỚC 0: Ai cũng có thể mở truyện đầu tiên (Miễn phí)</b>',
+                relay_step1: '<b>BƯỚC 1: Thi viết tiếp sức (5 ngày)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tối đa 10 người/chương (Tiền cọc tham gia 1.0 PI)</span>',
+                relay_step2: '<b>BƯỚC 2: Đọc và Bình chọn (3 ngày)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Mọi người đọc và bình chọn miễn phí</span>',
+                relay_step3: '<b>BƯỚC 3: Chốt chương thắng cuộc & Trả thưởng</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tác giả thắng cuộc nhận toàn bộ quỹ tiền cọc</span>',
+                relay_step4: '<b>BƯỚC 4: Thưởng hoàn thành (Doanh thu Thư viện)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Chia sẻ doanh thu theo tỷ lệ đóng góp chương<br>Thưởng thêm (Dự kiến): Nhận cổ phần RWA/NFT</span>',
+                relay_create_btn: '+ Mở Truyện Tiếp Sức Mới (Miễn phí)',
+                relay_create_sub: 'Bắt đầu một hành trình sáng tác đầy hấp dẫn.',
+                relay_create_go: 'Mở truyện ➔',
+                relay_write_list_btn: '📖 Xem danh sách truyện đang mở viết tiếp',
+                relay_write_list_sub: 'Thử sức với các truyện tiếp sức đang thi viết.',
+                relay_write_list_go: 'Xem danh sách ➔',
+                relay_vote_list_btn: '🗳️ Bình chọn cho ứng viên tiếp sức',
+                relay_vote_list_sub: 'Tham gia với tư cách độc giả và bình chọn bài hay nhất.',
+                relay_vote_list_go: 'Bình chọn ➔',
+                relay_header_write: 'Danh sách truyện có thể viết tiếp',
+                relay_header_vote: 'Danh sách ứng viên đang bình chọn',
+                btn_back_hub: '⬅ Về Trung Tâm',
+                btn_card_view: '🗂️ Dạng thẻ',
+                btn_list_view: '☰ Dạng danh sách',
+                count_in_progress: 'Đang diễn ra {count} truyện',
+                count_serializing: 'Hiện có {count} truyện đang ra',
+                empty_relay_list: 'Không có truyện tiếp sức nào đang diễn ra.',
+                relay_action_vote: '🗳️ Bình chọn',
+                relay_action_write: '✍️ Viết tiếp (1.0 {unit})',
+                relay_action_vote_main: 'Bình chọn',
+                relay_action_vote_sub: 'Ứng viên',
+                relay_action_write_main: 'Viết tiếp',
+                relay_ch_label: 'Chương {ch}',
+                relay_candidates_count: '{count} ứng viên',
+                relay_participants_status: '{cur}/{max} tham gia',
+                relay_remaining_time: '⏳ Thời gian còn lại: {time}',
+
+                creator_guide_title: '🎨 Hướng Dẫn Sáng Tác Series Nguyên Tác',
+                creator_guide_intro: 'Không gian tiểu thuyết dài kỳ nơi một tác giả tự mình dẫn dắt toàn bộ câu chuyện.',
+                creator_guide_how: '🚀 Quy Định Đăng Truyện & Doanh Thu',
+                creator_step0: '<b>BƯỚC 0. Sáng tác miễn phí cho tất cả mọi người</b>',
+                creator_step1: '<b>BƯỚC 1. Miễn phí Chương 1</b>',
+                creator_step2: '<b>BƯỚC 2. Đăng trả phí (Từ Chương 2)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Phí đọc: 0.1 PI mỗi chương</span>',
+                creator_step3: '<b>BƯỚC 3. Chia sẻ doanh thu tác giả</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Tác giả nhận: 95% doanh thu<br>Nền tảng nhận: 5% doanh thu</span>',
+                creator_step4: '<b>BƯỚC 4. Thưởng hoàn thành (Doanh thu Thư viện)</b><br><span style="color: var(--text-sub); font-size: 0.84rem;">Chia sẻ 95% doanh thu khi hoàn thành tác phẩm<br>Thưởng thêm (Dự kiến): Nhận cổ phần RWA/NFT</span>',
+                creator_create_btn: '★ Bắt đầu đăng Series Nguyên Tác (Miễn phí)',
+                creator_create_sub: 'Ra mắt với tư cách tác giả đầy sáng tạo.',
+                creator_create_go: 'Bắt đầu ➔',
+                creator_list_btn: '📚 Xem danh sách Series Nguyên Tác đang ra',
+                creator_list_sub: 'Khám phá các tác phẩm đặc sắc đang được sáng tác.',
+                creator_list_go: 'Xem danh sách ➔',
+                creator_header_all: 'Tất cả Series Nguyên Tác',
+                empty_creator_list: 'Không có series nguyên tác phù hợp.',
+                creator_status_ongoing: '🟢 Đang ra (Chương {ch})',
+                creator_status_completed: '🏁 Hoàn thành',
+                creator_state_short_ongoing: 'Đang ra Ch.{ch}',
+                creator_state_short_completed: 'Hoàn thành',
+                creator_author_label: 'Tác giả : {author}',
+                creator_author_colon: 'Tác giả: {author}',
+                creator_btn_follow: '+ Theo dõi',
+                creator_btn_view: 'Xem tác phẩm',
+                creator_archive_countdown: '⏳ Chuyển sang Thư Viện Xanh sau {d}ngày {h}giờ {m}phút',
+
+                archive_guide_title: '🏛️ Hướng Dẫn Thư Viện Xanh (Digital Library)',
+                archive_guide_intro: 'Thư viện số lưu trữ và đánh giá các tác phẩm hoàn thành từ Tiếp sức và Nguyên tác.',
+                archive_guide_bullets: '• <b>Phân loại độ dài:</b> Truyện ngắn (5–10 chương) / Truyện dài (11+ chương)<br>• <b>Phí sở hữu:</b> Truyện ngắn 0.5 PI / Truyện dài 1.0 PI<br>• <b>Phân chia doanh thu:</b> 95% cho nhóm tác giả / 5% nền tảng',
+                archive_relay_btn: '📖 Xem Truyện Tiếp Sức đã hoàn thành',
+                archive_relay_sub: 'Tổng hợp các kiệt tác được hoàn thành bởi trí tuệ tập thể.',
+                archive_creator_btn: '📚 Xem Series Nguyên Tác đã hoàn thành',
+                archive_creator_sub: 'Tổng hợp các tác phẩm nguyên tác đặc sắc đã hoàn thành.',
+                archive_header_relay: '📖 Danh sách Truyện Tiếp Sức hoàn thành',
+                archive_header_creator: '📚 Danh sách Series Nguyên Tác hoàn thành',
+                btn_back_archive: '⬅ Về Thư Viện',
+                archive_sort_rating: 'Đánh giá cao nhất',
+                archive_sort_time: 'Mới nhất',
+                archive_sort_views: 'Nhiều lượt đăng ký nhất',
+                archive_sort_length: 'Truyện ngắn trước',
+                archive_search_placeholder: 'Tìm tiêu đề, tác giả, thể loại (tối đa 100 ký tự)...',
+                btn_search: '🔍 Tìm',
+                btn_reset: 'Đặt lại',
+                empty_archive_relay: 'Chưa có truyện tiếp sức hoàn thành nào trong thư viện.',
+                empty_archive_creator: 'Chưa có series nguyên tác hoàn thành nào trong thư viện.',
+                empty_archive_search: 'Không tìm thấy kết quả cho "{query}".',
+                archive_btn_read: 'Đọc sách',
+                archive_btn_read_price: '📖 Đọc sách ({price} PI)',
+                archive_subscribers: '{count} độc giả',
+                archive_total_ch: 'Tổng {ch} chương',
+                archive_completed_date: '📅 Hoàn thành: {date}',
+                badge_relay: 'Tiếp sức',
+                badge_original: 'Nguyên tác',
+                length_short: 'Ngắn',
+                length_long: 'Dài'
+            }
+        };
+
+        function t(key, vars = {}) {
+            const langPack = I18N[selectedUserLang] || I18N.ko;
+            let template = (langPack && langPack[key] !== undefined)
+                ? langPack[key]
+                : (I18N.ko[key] !== undefined ? I18N.ko[key] : key);
+            if (vars && typeof vars === 'object') {
+                Object.keys(vars).forEach(k => {
+                    template = template.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+                });
+            }
+            return template;
+        }
+
+        function applyStaticDomTranslations() {
+            document.documentElement.lang = selectedUserLang || 'ko';
+
+            const setText = (id, key, vars) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = t(key, vars);
+            };
+
+            // Top Tabs
+            setText('tabHomeBtn', 'nav_home');
+            setText('tabRelayBtn', 'nav_relay');
+            setText('tabCreatorBtn', 'nav_creator');
+            setText('tabArchiveBtn', 'nav_archive');
+
+            // Side Drawer
+            const welcomeEl = document.querySelector('.user-welcome-text');
+            if (welcomeEl) {
+                const uname = (typeof currentUserId !== 'undefined' && currentUserId) ? currentUserId : 'Pioneer';
+                welcomeEl.innerHTML = t('drawer_welcome', { name: `<span id="drawerUserName">${uname}</span>` });
+            }
+            const alarmBtn = document.querySelector('.alarm-btn-drawer');
+            if (alarmBtn) alarmBtn.innerText = t('drawer_alarm');
+            const piLoginBtn = document.querySelector('.drawer-user-info > button.btn-primary');
+            if (piLoginBtn) piLoginBtn.innerText = t('drawer_pi_login');
+            const balBox = document.querySelector('.user-balance-box > div');
+            if (balBox) {
+                const amt = (typeof userRewardedPi === 'number' ? Math.max(0, userRewardedPi).toFixed(1) : '0.0');
+                balBox.innerHTML = t('drawer_total_net', { amount: amt });
+            }
+
+            const drawerMenuMap = [
+                ['aboutModal', '🌊', 'menu_about'],
+                ['creatorStudioModal', '🎨', 'menu_studio'],
+                ['subscriptionActivityModal', '📌', 'menu_sub'],
+                ['noticeModal', '📢', 'menu_notice'],
+                ['contactModal', '📧', 'menu_contact'],
+                ['freeBoardModal', '💬', 'menu_freeboard'],
+                ['termsModal', '📜', 'menu_terms'],
+                ['privacyModal', '🔒', 'menu_privacy']
+            ];
+            drawerMenuMap.forEach(([modalName, icon, key]) => {
+                const item = document.querySelector(`.drawer-menu-item[onclick="openNavModal('${modalName}')"]`);
+                if (item) item.innerHTML = `<span>${icon}</span> ${t(key)}`;
+            });
+            const adminMenuBtn = document.getElementById('adminMenuButton');
+            if (adminMenuBtn) adminMenuBtn.innerHTML = `<span>⚙️</span> ${t('menu_admin')}`;
+
+            // Home Section
+            const homeInfoTitle = document.querySelector('#home-section .landing-info-title');
+            if (homeInfoTitle) homeInfoTitle.innerText = t('home_brand_title');
+            const homeInfoText = document.querySelector('#home-section .landing-info-text');
+            if (homeInfoText) homeInfoText.innerHTML = t('home_brand_text');
+            const homeTokenBox = document.querySelector('#home-section .tokenomics-box');
+            if (homeTokenBox) homeTokenBox.innerHTML = t('home_tokenomics');
+
+            const homeCards = document.querySelectorAll('#home-section .landing-action-card');
+            if (homeCards[0]) {
+                const divs = homeCards[0].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('home_relay_title');
+                if (divs[2]) divs[2].innerHTML = t('home_relay_desc');
+                if (divs[3]) divs[3].innerText = t('home_relay_enter');
+            }
+            if (homeCards[1]) {
+                const divs = homeCards[1].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('home_creator_title');
+                if (divs[2]) divs[2].innerHTML = t('home_creator_desc');
+                if (divs[3]) divs[3].innerText = t('home_creator_enter');
+            }
+            if (homeCards[2]) {
+                const divs = homeCards[2].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('home_archive_title');
+                if (divs[2]) divs[2].innerHTML = t('home_archive_desc');
+                if (divs[3]) divs[3].innerText = t('home_archive_enter');
+            }
+
+            // Relay Hub
+            const relayGuide = document.querySelector('#relayHubView .hub-guide-card');
+            if (relayGuide) {
+                const topDivs = relayGuide.children;
+                if (topDivs[0]) topDivs[0].innerText = t('relay_guide_title');
+                if (topDivs[1]) {
+                    const inner = topDivs[1].children;
+                    if (inner[0]) inner[0].innerText = t('relay_guide_intro');
+                    if (inner[1]) inner[1].innerText = t('relay_guide_how');
+                    if (inner[2]) {
+                        const steps = inner[2].children;
+                        if (steps[0]) steps[0].innerHTML = t('relay_step0');
+                        if (steps[1]) steps[1].innerHTML = t('relay_step1');
+                        if (steps[2]) steps[2].innerHTML = t('relay_step2');
+                        if (steps[3]) steps[3].innerHTML = t('relay_step3');
+                        if (steps[4]) steps[4].innerHTML = t('relay_step4');
+                    }
+                }
+            }
+            const relayHubCards = document.querySelectorAll('#relayHubView .hub-action-btn-card');
+            if (relayHubCards[0]) {
+                const divs = relayHubCards[0].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('relay_create_btn');
+                if (divs[2]) divs[2].innerText = t('relay_create_sub');
+                if (divs[3]) divs[3].innerText = t('relay_create_go');
+            }
+            if (relayHubCards[1]) {
+                const divs = relayHubCards[1].querySelectorAll('div');
+                const curBadge = document.getElementById('relayWriteCountBadge')?.innerText || '0';
+                if (divs[1]) divs[1].innerHTML = `${t('relay_write_list_btn')} <br>(<span id="relayWriteCountBadge">${curBadge}</span>)`;
+                if (divs[2]) divs[2].innerText = t('relay_write_list_sub');
+                if (divs[3]) divs[3].innerText = t('relay_write_list_go');
+            }
+            if (relayHubCards[2]) {
+                const divs = relayHubCards[2].querySelectorAll('div');
+                const curBadge = document.getElementById('relayVoteCountBadge')?.innerText || '0';
+                if (divs[1]) divs[1].innerHTML = `${t('relay_vote_list_btn')} <br>(<span id="relayVoteCountBadge">${curBadge}</span>)`;
+                if (divs[2]) divs[2].innerText = t('relay_vote_list_sub');
+                if (divs[3]) divs[3].innerText = t('relay_vote_list_go');
+            }
+            const relayBackBtn = document.querySelector('#relayListViewContainer button[onclick="backToRelayHub()"]');
+            if (relayBackBtn) relayBackBtn.innerText = t('btn_back_hub');
+            const relayViewBtn = document.getElementById('relayViewToggle');
+            const relayContainer = document.getElementById('relay-card-container');
+            if (relayViewBtn && relayContainer) {
+                relayViewBtn.innerText = relayContainer.classList.contains('board-list-container') ? t('btn_card_view') : t('btn_list_view');
+            }
+            const relayListHeader = document.getElementById('relayListHeaderTitle');
+            if (relayListHeader) {
+                relayListHeader.innerText = (typeof currentRelayHubMode !== 'undefined' && currentRelayHubMode === 'vote')
+                    ? t('relay_header_vote')
+                    : t('relay_header_write');
+            }
+
+            // Creator Hub
+            const creatorGuide = document.querySelector('#creatorHubView .hub-guide-card');
+            if (creatorGuide) {
+                const topDivs = creatorGuide.children;
+                if (topDivs[0]) topDivs[0].innerText = t('creator_guide_title');
+                if (topDivs[1]) {
+                    const inner = topDivs[1].children;
+                    if (inner[0]) inner[0].innerText = t('creator_guide_intro');
+                    if (inner[1]) inner[1].innerText = t('creator_guide_how');
+                    if (inner[2]) {
+                        const steps = inner[2].children;
+                        if (steps[0]) steps[0].innerHTML = t('creator_step0');
+                        if (steps[1]) steps[1].innerHTML = t('creator_step1');
+                        if (steps[2]) steps[2].innerHTML = t('creator_step2');
+                        if (steps[3]) steps[3].innerHTML = t('creator_step3');
+                        if (steps[4]) steps[4].innerHTML = t('creator_step4');
+                    }
+                }
+            }
+            const creatorHubCards = document.querySelectorAll('#creatorHubView .hub-action-btn-card');
+            if (creatorHubCards[0]) {
+                const divs = creatorHubCards[0].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('creator_create_btn');
+                if (divs[2]) divs[2].innerText = t('creator_create_sub');
+                if (divs[3]) divs[3].innerText = t('creator_create_go');
+            }
+            if (creatorHubCards[1]) {
+                const divs = creatorHubCards[1].querySelectorAll('div');
+                const curBadge = document.getElementById('creatorListCountBadge')?.innerText || '0';
+                if (divs[1]) divs[1].innerHTML = `${t('creator_list_btn')}<br>(<span id="creatorListCountBadge">${curBadge}</span>)`;
+                if (divs[2]) divs[2].innerText = t('creator_list_sub');
+                if (divs[3]) divs[3].innerText = t('creator_list_go');
+            }
+            const creatorListTitle = document.querySelector('#creatorListViewContainer .section-title');
+            if (creatorListTitle) creatorListTitle.innerText = t('creator_header_all');
+            const creatorBackBtn = document.querySelector('#creatorListViewContainer button[onclick="backToCreatorHub()"]');
+            if (creatorBackBtn) creatorBackBtn.innerText = t('btn_back_hub');
+            const creatorViewBtn = document.getElementById('creatorViewToggle');
+            const creatorContainer = document.getElementById('creator-card-container');
+            if (creatorViewBtn && creatorContainer) {
+                creatorViewBtn.innerText = creatorContainer.classList.contains('board-list-container') ? t('btn_card_view') : t('btn_list_view');
+            }
+
+            // Archive Hub & List
+            const archiveGuide = document.querySelector('#archiveHubView .hub-guide-card');
+            if (archiveGuide) {
+                const topDivs = archiveGuide.children;
+                if (topDivs[0]) topDivs[0].innerText = t('archive_guide_title');
+                if (topDivs[1]) {
+                    topDivs[1].innerHTML = `<div style="margin-bottom: 10px;">${t('archive_guide_intro')}</div>${t('archive_guide_bullets')}`;
+                }
+            }
+            const archiveHubCards = document.querySelectorAll('#archiveHubView .hub-action-btn-card');
+            if (archiveHubCards[0]) {
+                const divs = archiveHubCards[0].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('archive_relay_btn');
+                if (divs[2]) divs[2].innerText = t('archive_relay_sub');
+                if (divs[3]) divs[3].innerText = t('relay_write_list_go');
+            }
+            if (archiveHubCards[1]) {
+                const divs = archiveHubCards[1].querySelectorAll('div');
+                if (divs[1]) divs[1].innerText = t('archive_creator_btn');
+                if (divs[2]) divs[2].innerText = t('archive_creator_sub');
+                if (divs[3]) divs[3].innerText = t('relay_write_list_go');
+            }
+            const archiveHeader = document.getElementById('archiveListHeaderTitle');
+            if (archiveHeader) {
+                archiveHeader.innerText = (typeof currentArchiveFilterType !== 'undefined' && currentArchiveFilterType === 'creator')
+                    ? t('archive_header_creator')
+                    : t('archive_header_relay');
+            }
+            const archiveBackBtn = document.querySelector('#archiveListViewContainer button[onclick="backToArchiveHub()"]');
+            if (archiveBackBtn) archiveBackBtn.innerText = t('btn_back_archive');
+            const archiveViewBtn = document.getElementById('archiveViewToggle');
+            const archiveContainer = document.getElementById('archive-card-container');
+            if (archiveViewBtn && archiveContainer) {
+                archiveViewBtn.innerText = archiveContainer.classList.contains('board-list-container') ? t('btn_card_view') : t('btn_list_view');
+            }
+
+            const archiveSortSel = document.getElementById('archiveSortSelect');
+            if (archiveSortSel && archiveSortSel.options.length >= 4) {
+                archiveSortSel.options[0].text = t('archive_sort_rating');
+                archiveSortSel.options[1].text = t('archive_sort_time');
+                archiveSortSel.options[2].text = t('archive_sort_views');
+                archiveSortSel.options[3].text = t('archive_sort_length');
+            }
+            const archiveSearchInput = document.getElementById('archiveSearchInput');
+            if (archiveSearchInput) archiveSearchInput.placeholder = t('archive_search_placeholder');
+            const archiveSearchBtn = document.querySelector('#archive-bottom-search-container button[onclick="executeArchiveSearch()"]');
+            if (archiveSearchBtn) archiveSearchBtn.innerText = t('btn_search');
+            const archiveResetBtn = document.getElementById('archiveSearchResetBtn');
+            if (archiveResetBtn) archiveResetBtn.innerText = t('btn_reset');
+
+            // Footer
+            const footerDesc = document.querySelector('#mainFooter .copyright-desc');
+            if (footerDesc) footerDesc.innerText = t('footer_copyright');
+        }
+
+
         // 1. 구글 번역 초기화 (도메인 전체 쿠키 트래킹 활성화)
     function googleTranslateElementInit() {
         new google.translate.TranslateElement({ 
@@ -1902,18 +2886,36 @@ function getNationCode(selectElementId) {
     return 'KR'; // 기본값
 }
         
-// 🌍 실시간 언어 선택 시 쿠키 세팅 및 즉시 번역 이동 함수
+// 🌍 실시간 언어 선택 및 즉시 UI 다국어 적용 함수
         function setUserLanguage(langCode) {
-            selectedUserLang = langCode;
-            
-            // 모달 및 상단 안내 텍스트 반영
+            selectedUserLang = I18N[langCode] ? langCode : 'ko';
+            try {
+                localStorage.setItem('deep_blue_user_lang', selectedUserLang);
+            } catch (e) {}
+
+            const selectEl = document.getElementById('userLangSelect');
+            if (selectEl && selectEl.value !== selectedUserLang) {
+                selectEl.value = selectedUserLang;
+            }
+
             ['targetLangText', 'targetLangText2', 'targetLangTextCandidate'].forEach(id => {
                 const el = document.getElementById(id);
-                if (el) el.innerText = langCode.toUpperCase();
+                if (el) el.innerText = selectedUserLang.toUpperCase();
             });
 
-            // 선택한 언어 코드 확인용 피드백 (필요시 제거 가능)
-            console.log("선택된 언어 코드로 전환:", langCode);
+            applyStaticDomTranslations();
+
+            if (typeof updateRelayHubBadges === 'function') updateRelayHubBadges();
+            if (typeof updateCreatorHubBadges === 'function') updateCreatorHubBadges();
+            if (document.getElementById('relayListViewContainer')?.style.display !== 'none' && typeof renderRelayListContent === 'function') {
+                renderRelayListContent();
+            }
+            if (document.getElementById('creatorListViewContainer')?.style.display !== 'none' && typeof renderCreatorListViewContent === 'function') {
+                renderCreatorListViewContent();
+            }
+            if (document.getElementById('archiveListViewContainer')?.style.display !== 'none' && typeof renderArchiveList === 'function') {
+                renderArchiveList();
+            }
         }
 
         // 오리지널 허브 카운트 배지 실시간 갱신
@@ -1921,7 +2923,7 @@ function getNationCode(selectElementId) {
             const activeCreators = creatorMockList.filter(item => !item.isBlind);
             const badge = document.getElementById('creatorListCountBadge');
             if (badge) {
-                badge.innerText = `${activeCreators.length}건`;
+                badge.innerText = t('count_serializing', { count: activeCreators.length });
             }
         }
 
@@ -2995,7 +3997,15 @@ function parseArchiveMeta(item) {
         // ==========================================
 
         window.onload = function() {
-            
+            try {
+                const savedLang = localStorage.getItem('deep_blue_user_lang');
+                if (savedLang && I18N[savedLang]) {
+                    selectedUserLang = savedLang;
+                    const langSel = document.getElementById('userLangSelect');
+                    if (langSel) langSel.value = savedLang;
+                }
+            } catch (e) {}
+            applyStaticDomTranslations();
 
             loadDraftsFromStorage();
             renderAllSubscriptionActivities();
@@ -3860,7 +4870,7 @@ async function forceSettleRelayNow(relayId) {
             const toggleBtn = document.getElementById(toggleBtnId);
 
             if (container) container.classList.add('board-list-container');
-            if (toggleBtn) toggleBtn.innerText = '🗂️ 카드뷰';
+            if (toggleBtn) toggleBtn.innerText = t('btn_card_view');
         }
         
         function showRelayListView(mode) {
@@ -3868,8 +4878,8 @@ async function forceSettleRelayNow(relayId) {
             document.getElementById('relayHubView').style.display = 'none';
             document.getElementById('relayListViewContainer').style.display = 'block';
             document.getElementById('relayListHeaderTitle').innerText = mode === 'write'
-                ? '이어쓰기 참여 가능한 글 목록'
-                : '투표 가능한 릴레이 후보 글목록';
+                ? t('relay_header_write')
+                : t('relay_header_vote');
             setDefaultListViewMode('relay');
             renderRelayListContent();
             if (window.relayListTickTimer) clearInterval(window.relayListTickTimer);
@@ -3925,10 +4935,10 @@ async function forceSettleRelayNow(relayId) {
             const headerTitle = document.getElementById('archiveListHeaderTitle');
             if (headerTitle) {
                 if (currentArchiveFilterType === 'creator') {
-                    headerTitle.innerText = '📚 오리지널 시리즈 완결작 목록';
+                    headerTitle.innerText = t('archive_header_creator');
                     headerTitle.style.color = 'var(--success-green)';
                 } else {
-                    headerTitle.innerText = '📖 스토리 릴레이 완결작 목록';
+                    headerTitle.innerText = t('archive_header_relay');
                     headerTitle.style.color = 'var(--primary-cyan)';
                 }
             }
@@ -4000,10 +5010,10 @@ async function forceSettleRelayNow(relayId) {
 
             if (container.classList.contains('board-list-container')) {
                 container.classList.remove('board-list-container');
-                toggleBtn.innerText = '☰ 리스트뷰';
+                toggleBtn.innerText = t('btn_list_view');
             } else {
                 container.classList.add('board-list-container');
-                toggleBtn.innerText = '🗂️ 카드뷰';
+                toggleBtn.innerText = t('btn_card_view');
             }
 
             if (section === 'archive') renderArchiveList();
@@ -4162,7 +5172,7 @@ function renderRelayListContent() {
     });
 
     if (filteredRelayList.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">진행 중인 스토리 릴레이가 없습니다.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${t('empty_relay_list')}</p>`;
         return;
     }
 
@@ -4171,7 +5181,7 @@ function renderRelayListContent() {
 
     filteredRelayList.forEach(item => {
         const isVote = item.phase === 'vote';
-        const actionText = isVote ? '🗳️ 투표하기' : `✍️ 이어쓰기 (1.0 ${CURRENCY_UNIT})`;
+        const actionText = isVote ? t('relay_action_vote') : t('relay_action_write', { unit: CURRENCY_UNIT });
         const timerBaseTime = isVote
             ? (item.voteStartedAt || item.createdAt || now)
             : (item.writeStartedAt || item.createdAt || now);
@@ -4190,13 +5200,13 @@ function renderRelayListContent() {
         const actualCandidates = chapters.filter(c => Number(c.ch) === targetWritingCh && Number(c.ch) > 1 && !isCandidateBlinded(c));
         const reservedSlotCount = Array.isArray(item.slots) ? item.slots.filter(s => Number(s.ch) === targetWritingCh).length : 0;
         const currentParticipants = Math.max(actualCandidates.length, reservedSlotCount);
-        const participantStatus = `${currentParticipants}/${MAX_RELAY_SLOTS} 참여중`;
-        const statusLabel = isVote ? `후보 ${actualCandidates.length}개` : participantStatus;
+        const participantStatus = t('relay_participants_status', { cur: currentParticipants, max: MAX_RELAY_SLOTS });
+        const statusLabel = isVote ? t('relay_candidates_count', { count: actualCandidates.length }) : participantStatus;
         item.progress = participantStatus;
 
         if (isListMode) {
-            const actionMain = isVote ? '투표하기' : '이어쓰기';
-            const actionSub = isVote ? '후보 투표' : `1.0 ${CURRENCY_UNIT}`;
+            const actionMain = isVote ? t('relay_action_vote_main') : t('relay_action_write_main');
+            const actionSub = isVote ? t('relay_action_vote_sub') : `1.0 ${CURRENCY_UNIT}`;
             html += `
                 <div class="relay-list-row-v2" onclick="handleListCardClick('${item.id}')">
                     <div class="relay-list-left">
@@ -4205,7 +5215,7 @@ function renderRelayListContent() {
                             <span class="relay-list-title">${item.title}</span>
                         </div>
                         <div class="relay-list-line2">
-                            <span style="color: var(--primary-cyan); font-weight: 700;">${targetWritingCh}화</span>
+                            <span style="color: var(--primary-cyan); font-weight: 700;">${t('relay_ch_label', { ch: targetWritingCh })}</span>
                             <span>·</span>
                             <span style="color: ${isVote ? 'var(--warning-orange)' : 'var(--success-green)'}; font-weight: 700;">${statusLabel}</span>
                             <span>·</span>
@@ -4227,7 +5237,7 @@ function renderRelayListContent() {
                     </div>
                     <div class="title-with-flag"><span class="flag-badge">${item.nation}</span><h3>${item.title}</h3></div>
                     <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px;">"${item.content}"</p>
-                    <div class="timer-info" style="color:var(--warning-orange); margin-bottom: 10px;">⏳ 남은 마감 시간: ${timerInfo.text}</div>
+                    <div class="timer-info" style="color:var(--warning-orange); margin-bottom: 10px;">${t('relay_remaining_time', { time: timerInfo.text })}</div>
                     <button class="btn ${isVote ? 'btn-outline' : 'btn-primary'}" onclick="event.stopPropagation(); handleListCardClick('${item.id}')" style="width:100%; margin:0;">${actionText}</button>
                 </div>
             `;
@@ -4324,7 +5334,7 @@ function renderCreatorListViewContent() {
     });
 
     if (filteredList.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">해당하는 오리지널 시리즈가 없습니다.</p>`;
+        container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${t('empty_creator_list')}</p>`;
         return;
     }
 
@@ -4334,20 +5344,20 @@ function renderCreatorListViewContent() {
     filteredList.forEach(item => {
         const { formatLabel, lengthLabel, genreLabel } = parseCreatorMeta(item);
 
-        let statusBadgeHtml = `<span class="tag tag-creator">🟢 연재중 (${item.currentCh || 1}화)</span>`;
+        let statusBadgeHtml = `<span class="tag tag-creator">${t('creator_status_ongoing', { ch: item.currentCh || 1 })}</span>`;
         let countdownHtml = '';
 
         if (item.isCompleted && item.completedAt) {
-            statusBadgeHtml = `<span class="tag" style="background:rgba(251,191,36,0.2); color:var(--warning-orange); border:1px solid var(--warning-orange);">🏁 완결됨</span>`;
+            statusBadgeHtml = `<span class="tag" style="background:rgba(251,191,36,0.2); color:var(--warning-orange); border:1px solid var(--warning-orange);">${t('creator_status_completed')}</span>`;
             const remain = (item.completedAt + THREE_DAYS_MS) - now;
             const d = Math.floor(remain / (1000 * 60 * 60 * 24));
             const h = Math.floor((remain % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const m = Math.floor((remain % (1000 * 60 * 60)) / (1000 * 60));
-            countdownHtml = `<div style="font-size: 0.78rem; color: var(--warning-orange); font-weight: 700; margin-bottom: 10px;">⏳ ${d}일 ${h}시간 ${m}분 뒤 블루 아카이브로 이동됩니다</div>`;
+            countdownHtml = `<div style="font-size: 0.78rem; color: var(--warning-orange); font-weight: 700; margin-bottom: 10px;">${t('creator_archive_countdown', { d, h, m })}</div>`;
         }
 
         if (isListMode) {
-const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연재중`;
+            const stateText = item.isCompleted ? t('creator_state_short_completed') : t('creator_state_short_ongoing', { ch: item.currentCh || 1 });
             let listCountdownHtml = '';
             if (item.isCompleted && item.completedAt) {
                 const remain = Math.max(0, (item.completedAt + THREE_DAYS_MS) - now);
@@ -4356,7 +5366,7 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
                 const m = Math.floor((remain % (1000 * 60 * 60)) / (1000 * 60));
                 listCountdownHtml = `
                     <div style="font-size: 0.72rem; color: var(--warning-orange); font-weight: 700; margin-top: 2px;">
-                        ⏳ ${d}일 ${h}시간 ${m}분 뒤 블루 아카이브로 이동됩니다
+                        ${t('creator_archive_countdown', { d, h, m })}
                     </div>
                 `;
             }
@@ -4366,10 +5376,10 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
                     <div class="creator-list-left">
                         <div class="creator-list-line1">
                             <span class="relay-list-nation">${item.nation || 'KR'}</span>
-                            <span class="relay-list-title">${item.isCompleted ? '[완결] ' : ''}${item.title}</span>
+                            <span class="relay-list-title">${item.isCompleted ? `[${t('creator_state_short_completed')}] ` : ''}${item.title}</span>
                         </div>
                         <div class="creator-list-line2">
-                            <span style="color: var(--primary-cyan); font-weight: 700;">${lengthLabel}</span>
+                            <span style="color: var(--primary-cyan); font-weight: 700;">${lengthLabel === '장편' ? t('length_long') : t('length_short')}</span>
                             <span>·</span>
                             <span>${formatLabel}</span>
                             <span>·</span>
@@ -4377,11 +5387,11 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
                             <span>·</span>
                             <span style="color: var(--success-green); font-weight: 700;">${stateText}</span>
                             <span>·</span>
-                            <span>작가: ${item.author}</span>
+                            <span>${t('creator_author_colon', { author: item.author })}</span>
                         </div>
                         ${listCountdownHtml}
                     </div>
-                    <span class="board-col-action"><button class="board-mini-btn">작품 보기</button></span>
+                    <span class="board-col-action"><button class="board-mini-btn">${t('creator_btn_view')}</button></span>
                 </div>
             `;
         } else {
@@ -4390,19 +5400,19 @@ const stateText = item.isCompleted ? '완결' : `${item.currentCh || 1}화 연�
                     <div class="tag-group" style="justify-content: space-between; align-items: center;">
                         <div>${statusBadgeHtml}</div>
                         <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                            <span class="tag tag-relay">${lengthLabel}</span>
+                            <span class="tag tag-relay">${lengthLabel === '장편' ? t('length_long') : t('length_short')}</span>
                             <span class="tag tag-meta">${formatLabel}</span>
                             <span class="tag tag-vote">${genreLabel}</span>
                         </div>
                     </div>
                     <div class="title-with-flag"><span class="flag-badge">${item.nation || 'KR'}</span><h3>${item.title}</h3></div>
                     <div style="font-size: 0.82rem; color: var(--success-green); font-weight: 700; margin-bottom: 8px; display:flex; justify-content:space-between; align-items:center;">
-                        <span>작가 : ${item.author}</span>
-                        <button class="page-btn" style="padding:4px 10px; font-size:0.75rem; border-color:var(--success-green); color:var(--success-green);" onclick="event.stopPropagation(); toggleFollow('${item.author}')">+ 팔로우</button>
+                        <span>${t('creator_author_label', { author: item.author })}</span>
+                        <button class="page-btn" style="padding:4px 10px; font-size:0.75rem; border-color:var(--success-green); color:var(--success-green);" onclick="event.stopPropagation(); toggleFollow('${item.author}')">${t('creator_btn_follow')}</button>
                     </div>
                     <p style="font-size: 0.88rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
                     ${countdownHtml}
-                    <button class="btn btn-primary" onclick="event.stopPropagation(); openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">작품 보기</button>
+                    <button class="btn btn-primary" onclick="event.stopPropagation(); openCreatorReadModal('${item.title}', ${item.currentCh}, '${item.author}')">${t('creator_btn_view')}</button>
                 </div>
             `;
         }
@@ -4476,11 +5486,11 @@ function renderArchiveList(page) {
 
     if (filteredList.length === 0) {
         if (searchQuery) {
-            container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">"${archiveSearchQueryByType[listType]}"에 대한 검색 결과가 없습니다.</p>`;
+            container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${t('empty_archive_search', { query: archiveSearchQueryByType[listType] })}</p>`;
         } else {
             const emptyLabel = listType === 'creator'
-                ? '등록된 오리지널 시리즈 완결작이 없습니다.'
-                : '등록된 스토리 릴레이 완결작이 없습니다.';
+                ? t('empty_archive_creator')
+                : t('empty_archive_relay');
             container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:30px;">${emptyLabel}</p>`;
         }
         if (paginationContainer) paginationContainer.innerHTML = '';
@@ -4504,14 +5514,17 @@ function renderArchiveList(page) {
     pagedList.forEach((item, offsetIdx) => {
         const boardNumber = totalItems - (startIdx + offsetIdx);
         const { formatLabel, lengthLabel, genreLabel } = parseArchiveMeta(item);
+        const localizedLength = lengthLabel === '장편' ? t('length_long') : t('length_short');
         const safeTitle = String(item.title || '').replace(/'/g, "\'");
         const isCreatorType = (item.type === 'creator');
         const typeBadgeHtml = isCreatorType
-            ? `<span style="background:rgba(74,222,128,0.16); color:var(--success-green); border:1px solid rgba(74,222,128,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">오리지널</span>`
-            : `<span style="background:rgba(56,189,248,0.16); color:var(--primary-cyan); border:1px solid rgba(56,189,248,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">릴레이</span>`;
+            ? `<span style="background:rgba(74,222,128,0.16); color:var(--success-green); border:1px solid rgba(74,222,128,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">${t('badge_original')}</span>`
+            : `<span style="background:rgba(56,189,248,0.16); color:var(--primary-cyan); border:1px solid rgba(56,189,248,0.4); padding:2px 7px; border-radius:6px; font-size:0.7rem; font-weight:800;">${t('badge_relay')}</span>`;
 
         const bookPrice = getArchiveBookPrice(item);
         const completedDateStr = formatArchiveCompletedDate(item);
+        const subCount = Number(item.subscribers ?? item.views ?? 0) || 0;
+        const chCount = item.totalCh || (item.chapters ? item.chapters.length : 1);
         if (isListMode) {
             html += `
                 <div class="archive-list-row-v2" data-archive-id="${item.id}" onclick="openArchiveItemById('${item.id}')">
@@ -4523,19 +5536,19 @@ function renderArchiveList(page) {
                             <span class="relay-list-title">${item.title}</span>
                         </div>
                         <div class="creator-list-line2">
-                            <span style="color: var(--primary-cyan); font-weight: 700;">${lengthLabel}</span>
+                            <span style="color: var(--primary-cyan); font-weight: 700;">${localizedLength}</span>
                             <span>·</span>
                             <span>${formatLabel}</span>
                             <span>·</span>
                             <span style="color: var(--warning-orange); font-weight: 700;">${genreLabel}</span>
                             <span>·</span>
-                            <span style="color: var(--success-green); font-weight: 700;">구독 ${Number(item.subscribers ?? item.views ?? 0) || 0}명</span>
+                            <span style="color: var(--success-green); font-weight: 700;">${t('archive_subscribers', { count: subCount })}</span>
                             <span>·</span>
                             <span style="color: var(--text-bright); font-weight: 600;">${formatArchiveAuthorCredit(item)}</span>
                         </div>
                     </div>
                     <span class="board-col-action" style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                        <button type="button" class="board-mini-btn" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">도서 읽기</button>
+                        <button type="button" class="board-mini-btn" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">${t('archive_btn_read')}</button>
                         ${completedDateStr ? `<span style="font-size:0.7rem; color:var(--text-sub); white-space:nowrap;">${completedDateStr}</span>` : ''}
                     </span>
                 </div>
@@ -4547,19 +5560,19 @@ function renderArchiveList(page) {
                         <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap;">
                             <span class="tag tag-meta">#${boardNumber}</span>
                             ${typeBadgeHtml}
-                            <span class="tag tag-meta">총 ${item.totalCh || (item.chapters ? item.chapters.length : 1)}화</span>
+                            <span class="tag tag-meta">${t('archive_total_ch', { ch: chCount })}</span>
                         </div>
                         <div style="display: flex; gap: 4px; flex-wrap: wrap;">
-                            <span class="tag tag-relay">${lengthLabel}</span>
+                            <span class="tag tag-relay">${localizedLength}</span>
                             <span class="tag tag-meta">${formatLabel}</span>
                             <span class="tag tag-vote">${genreLabel}</span>
                         </div>
                     </div>
                     <div class="title-with-flag"><span class="flag-badge">${item.flag || '🇰🇷'}</span><h3>${item.title}</h3></div>
-                    <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)} · <span style="color: var(--success-green);">구독 ${Number(item.subscribers ?? item.views ?? 0) || 0}명</span></div>
+                    <div style="font-size: 0.8rem; color: var(--primary-cyan); font-weight: 700; margin-bottom: 8px;">${formatArchiveAuthorCredit(item)} · <span style="color: var(--success-green);">${t('archive_subscribers', { count: subCount })}</span></div>
                     <p style="font-size: 0.85rem; color: var(--text-sub); margin-bottom: 12px;">"${item.desc}"</p>
-                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">📖 도서 읽기 (${bookPrice.toFixed(1)} PI)</button>
-                    ${completedDateStr ? `<div style="font-size: 0.76rem; color: var(--text-sub); margin-top: 8px; text-align: center;">📅 완결일: ${completedDateStr}</div>` : ''}
+                    <button type="button" class="btn btn-primary" onclick="event.stopPropagation(); openArchiveItemById('${item.id}')">${t('archive_btn_read_price', { price: bookPrice.toFixed(1) })}</button>
+                    ${completedDateStr ? `<div style="font-size: 0.76rem; color: var(--text-sub); margin-top: 8px; text-align: center;">${t('archive_completed_date', { date: completedDateStr })}</div>` : ''}
                 </div>
             `;
         }
@@ -7353,8 +8366,8 @@ function openChapterCommentModal() {
             const writeBadge = document.getElementById('relayWriteCountBadge');
             const voteBadge = document.getElementById('relayVoteCountBadge');
 
-            if (writeBadge) writeBadge.innerText = `${writeList.length}건`;
-            if (voteBadge) voteBadge.innerText = `${voteList.length}건`;
+            if (writeBadge) writeBadge.innerText = t('count_in_progress', { count: writeList.length });
+            if (voteBadge) voteBadge.innerText = t('count_in_progress', { count: voteList.length });
         }
 
         freeBoardPosts = [];
