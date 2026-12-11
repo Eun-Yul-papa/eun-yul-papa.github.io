@@ -1058,16 +1058,9 @@ html, body {
                         <option value="KR">🇰🇷 대한민국 (Korea)</option>
                         <option value="US">🇺🇸 미국/영어권 (USA)</option>
                         <option value="CN">🇨🇳 중국 (China)</option>
-                        <option value="JP">🇯🇵 일본 (Japan)</option>
                         <option value="ES">🇪🇸 스페인 (Spain)</option>
                         <option value="VI">🇻🇳 베트남 (Vietnam)</option>
                         <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
-                        <option value="HI">🇮🇳 인도 (India)</option>
-                        <option value="TL">🇵🇭 필리핀 (Philippines)</option>
-                        <option value="IT">🇮🇹 이탈리아 (Italy)</option>
-                        <option value="FR">🇫🇷 프랑스 (France)</option>
-                        <option value="DE">🇩🇪 독일 (Germany)</option>
-                        <option value="NL">🇳🇱 네덜란드 (Netherlands)</option>
                     </select>
                 </div>
 
@@ -1125,16 +1118,9 @@ html, body {
                         <option value="KR">🇰🇷 대한민국 (Korea)</option>
                         <option value="US">🇺🇸 미국/영어권 (USA)</option>
                         <option value="CN">🇨🇳 중국 (China)</option>
-                        <option value="JP">🇯🇵 일본 (Japan)</option>
                         <option value="ES">🇪🇸 스페인 (Spain)</option>
                         <option value="VI">🇻🇳 베트남 (Vietnam)</option>
                         <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
-                        <option value="HI">🇮🇳 인도 (India)</option>
-                        <option value="TL">🇵🇭 필리핀 (Philippines)</option>
-                        <option value="IT">🇮🇹 이탈리아 (Italy)</option>
-                        <option value="FR">🇫🇷 프랑스 (France)</option>
-                        <option value="DE">🇩🇪 독일 (Germany)</option>
-                        <option value="NL">🇳🇱 네덜란드 (Netherlands)</option>
                     </select>
                 </div>
 
@@ -1188,10 +1174,12 @@ html, body {
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <select class="sort-select" id="archiveCountrySelect" onchange="renderArchiveList()">
                             <option value="all">🌍 전체 국가 작품</option>
-                            <option value="KR">🇰🇷 대한민국</option>
-                            <option value="US">🇺🇸 미국/영어권</option>
-                            <option value="CN">🇨🇳 중국</option>
-                            <option value="JP">🇯🇵 일본</option>
+                            <option value="KR">🇰🇷 대한민국 (Korea)</option>
+                            <option value="US">🇺🇸 미국/영어권 (USA)</option>
+                            <option value="CN">🇨🇳 중국 (China)</option>
+                            <option value="ES">🇪🇸 스페인 (Spain)</option>
+                            <option value="VI">🇻🇳 베트남 (Vietnam)</option>
+                            <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
                         </select>
                         <select class="sort-select" id="archiveSortSelect" onchange="renderArchiveList()">
                             <option value="rating">별점 높은 순</option>
@@ -3062,16 +3050,9 @@ function getNationCode(selectElementId) {
         'ko': 'KR', 'korean': 'KR', 'kr': 'KR',
         'en': 'US', 'english': 'US', 'us': 'US',
         'zh': 'CN', 'chinese': 'CN', 'cn': 'CN',
-        'ja': 'JP', 'japanese': 'JP', 'jp': 'JP',
         'es': 'ES', 'spanish': 'ES', 'espaniol': 'ES',
         'vn': 'VN', 'vietnamese': 'VN', 'tieng viet': 'VN',
         'id': 'ID', 'indonesian': 'ID',
-        'hi': 'IN', 'hindi': 'IN', 'in': 'IN',
-        'tl': 'PH', 'fil': 'PH', 'tagalog': 'PH', 'ph': 'PH',
-        'it': 'IT', 'italian': 'IT',
-        'fr': 'FR', 'french': 'FR',
-        'de': 'DE', 'german': 'DE', 'deutsch': 'DE',
-        'nl': 'NL', 'dutch': 'NL', 'nederlands': 'NL'
     };
     
     // 맵에 있으면 해당 코드 반환, 없으면 대문자로 변환해서 반환 (두 글자 보장)
@@ -3112,6 +3093,622 @@ function getNationCode(selectElementId) {
             }
         }
 
+        // ============================================================================
+// [2단계 다국어(i18n) 전체 패치 - 충돌 해결 완료 버전]
+// 기존 t(key, vars) 함수는 건드리지 않고, 2단계 사전 병합 및 동적 UI 동기화만 포함합니다.
+// 위치: setUserLanguage(...) 함수 닫는 '}' 바로 아래 ~ updateCreatorHubBadges() 위
+// ============================================================================
+
+const I18N_STAGE2_EXT = {
+  ko: {
+    // 1. 공통 / 상태 / 버튼
+    common_close: "닫기",
+    common_cancel: "취소",
+    common_confirm: "확인",
+    common_save: "저장",
+    common_delete: "삭제",
+    common_edit: "수정",
+    common_submit: "등록",
+    common_search: "검색",
+    common_loading: "불러오는 중...",
+    common_login_required: "Pi 로그인 후 이용할 수 있습니다.",
+    common_network_error: "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+    common_empty_input: "내용을 입력해주세요.",
+    common_pi_unit: "PI",
+
+    // 2. 사이드 드로어 / 내 정보 / 구독 활동
+    drawer_guest_name: "로그인이 필요합니다",
+    drawer_login_btn: "Pi 지갑 로그인",
+    drawer_logout_btn: "로그아웃",
+    drawer_menu_studio: "크리에이터 스튜디오",
+    drawer_menu_subs: "나의 구독 활동",
+    drawer_menu_alarms: "알림함",
+    drawer_menu_notice: "공지사항",
+    drawer_menu_freeboard: "자유게시판",
+    drawer_menu_guide: "이용 안내 / 규칙",
+    subs_modal_title: "나의 구독 활동",
+    subs_tab_following: "구독 중인 작품",
+    subs_tab_purchased: "구매한 아카이브",
+    subs_tab_participated: "참여한 릴레이",
+    subs_empty_following: "구독 중인 작품이 없습니다.",
+    subs_empty_purchased: "구매한 아카이브 도서가 없습니다.",
+    subs_empty_participated: "참여한 릴레이 내역이 없습니다.",
+    subs_badge_active: "연재중",
+    subs_badge_completed: "완결",
+
+    // 3. 크리에이터 스튜디오
+    studio_title: "크리에이터 스튜디오",
+    studio_tab_my_works: "내 개설 작품",
+    studio_tab_my_entries: "내 이어쓰기/회차",
+    studio_tab_revenue: "정산 및 상금 내역",
+    studio_total_earned: "누적 획득 보상",
+    studio_archive_sales: "아카이브 판매 수익 (95%)",
+    studio_relay_prize: "릴레이 우승 상금",
+    studio_empty_works: "개설한 작품이 없습니다.",
+    studio_empty_entries: "작성한 이어쓰기 및 회차가 없습니다.",
+    studio_status_pending: "심사/대기중",
+    studio_status_adopted: "채택됨",
+    studio_status_rejected: "미채택",
+
+    // 4. 알림 모달
+    alarm_title: "알림함",
+    alarm_mark_all_read: "모두 읽음 처리",
+    alarm_empty: "새로운 알림이 없습니다.",
+    alarm_type_adopted: "작성하신 릴레이 문단이 다음 회차로 채택되었습니다!",
+    alarm_type_comment: "작품 댓글 소통방에 새 메시지가 등록되었습니다.",
+    alarm_type_prize: "릴레이 우승 상금이 정산되었습니다.",
+    alarm_type_sale: "아카이브 도서가 판매되어 수익이 정산되었습니다.",
+
+    // 5. 댓글 소통방
+    chat_room_title: "작품 댓글 소통방",
+    chat_placeholder: "작품에 대한 감상이나 의견을 남겨주세요 (공백 도배 금지)",
+    chat_send_btn: "전송",
+    chat_empty: "아직 등록된 댓글이 없습니다. 첫 인사를 남겨보세요!",
+    chat_spam_warning: "과도한 공백 또는 줄바꿈 도배는 등록할 수 없습니다.",
+
+    // 6. 릴레이 이어쓰기 & 오리지널 작품/회차 작성 모달
+    write_relay_title: "릴레이 이어쓰기 참여",
+    write_relay_deposit_info: "참여 보증금: {amount} PI (채택 시 우승 상금 풀 적립)",
+    write_relay_placeholder: "앞선 이야기의 흐름을 이어 흥미진진한 다음 내용을 작성해주세요...",
+    write_relay_submit_btn: "보증금 결제 및 이어쓰기 등록",
+    write_orig_title: "오리지널 새 회차 작성",
+    write_orig_chapter_title_ph: "회차 소제목을 입력하세요",
+    write_orig_content_ph: "본문 내용을 입력하세요...",
+    write_orig_submit_btn: "회차 발행하기",
+    create_work_title: "새 작품 개설하기",
+    create_work_type_relay: "릴레이 소설 (협업 참여형)",
+    create_work_type_orig: "오리지널 연재 (단독 연재형)",
+    create_work_name_ph: "작품 제목을 입력하세요",
+    create_work_desc_ph: "작품 소개 및 세계관을 입력하세요",
+
+    // 7. 아카이브 리더 / 검색 / 별점
+    archive_search_ph: "작품명, 작가명으로 아카이브 검색...",
+    archive_purchase_btn: "0.5 PI로 전체 열람 구매",
+    archive_purchased_badge: "소장중 · 전체 열람 가능",
+    archive_reader_prev: "이전 화",
+    archive_reader_next: "다음 화",
+    archive_reader_toc: "목차",
+    archive_rating_label: "작품 별점 남기기",
+    archive_rating_submit: "별점 등록",
+    archive_rating_done: "별점이 반영되었습니다. 감사합니다!"
+  },
+
+  en: {
+    // 1. Common / Status / Buttons
+    common_close: "Close",
+    common_cancel: "Cancel",
+    common_confirm: "Confirm",
+    common_save: "Save",
+    common_delete: "Delete",
+    common_edit: "Edit",
+    common_submit: "Post",
+    common_search: "Search",
+    common_loading: "Loading...",
+    common_login_required: "Please sign in with Pi first.",
+    common_network_error: "A network error occurred. Please try again shortly.",
+    common_empty_input: "Please enter your text.",
+    common_pi_unit: "PI",
+
+    // 2. Side Drawer / Profile / Subscriptions
+    drawer_guest_name: "Sign-in Required",
+    drawer_login_btn: "Sign in with Pi",
+    drawer_logout_btn: "Sign Out",
+    drawer_menu_studio: "Creator Studio",
+    drawer_menu_subs: "My Subscriptions",
+    drawer_menu_alarms: "Notifications",
+    drawer_menu_notice: "Announcements",
+    drawer_menu_freeboard: "Community Board",
+    drawer_menu_guide: "Guide & Rules",
+    subs_modal_title: "My Subscriptions",
+    subs_tab_following: "Following",
+    subs_tab_purchased: "Purchased Books",
+    subs_tab_participated: "Joined Relays",
+    subs_empty_following: "You are not following any titles yet.",
+    subs_empty_purchased: "No purchased archive books yet.",
+    subs_empty_participated: "No relay participation history yet.",
+    subs_badge_active: "Ongoing",
+    subs_badge_completed: "Completed",
+
+    // 3. Creator Studio
+    studio_title: "Creator Studio",
+    studio_tab_my_works: "My Created Titles",
+    studio_tab_my_entries: "My Chapters & Entries",
+    studio_tab_revenue: "Earnings & Prizes",
+    studio_total_earned: "Total Rewards Earned",
+    studio_archive_sales: "Archive Sales Revenue (95%)",
+    studio_relay_prize: "Relay Winner Prizes",
+    studio_empty_works: "You haven't created any titles yet.",
+    studio_empty_entries: "No chapters or relay entries submitted yet.",
+    studio_status_pending: "Pending",
+    studio_status_adopted: "Adopted",
+    studio_status_rejected: "Not Selected",
+
+    // 4. Notifications Modal
+    alarm_title: "Notifications",
+    alarm_mark_all_read: "Mark All Read",
+    alarm_empty: "No new notifications.",
+    alarm_type_adopted: "Your relay entry has been adopted as the next chapter!",
+    alarm_type_comment: "A new message was posted in the title's comment room.",
+    alarm_type_prize: "Your relay winner prize has been settled.",
+    alarm_type_sale: "Your archive book was sold and revenue has been credited.",
+
+    // 5. Comment Room
+    chat_room_title: "Title Comment Room",
+    chat_placeholder: "Share your thoughts on this title (no whitespace spam)",
+    chat_send_btn: "Send",
+    chat_empty: "No comments yet. Be the first to say hello!",
+    chat_spam_warning: "Excessive spaces or blank line spam is not allowed.",
+
+    // 6. Relay & Original Writing Modals
+    write_relay_title: "Join Story Relay",
+    write_relay_deposit_info: "Entry Deposit: {amount} PI (Added to winner prize pool)",
+    write_relay_placeholder: "Continue the story smoothly from the previous chapter...",
+    write_relay_submit_btn: "Pay Deposit & Submit Entry",
+    write_orig_title: "Publish New Original Chapter",
+    write_orig_chapter_title_ph: "Enter chapter subtitle",
+    write_orig_content_ph: "Write your chapter content here...",
+    write_orig_submit_btn: "Publish Chapter",
+    create_work_title: "Create New Title",
+    create_work_type_relay: "Relay Story (Collaborative)",
+    create_work_type_orig: "Original Series (Solo)",
+    create_work_name_ph: "Enter title name",
+    create_work_desc_ph: "Enter synopsis and world-building details",
+
+    // 7. Archive Reader / Search / Rating
+    archive_search_ph: "Search archive by title or author...",
+    archive_purchase_btn: "Unlock Full Book for 0.5 PI",
+    archive_purchased_badge: "Owned · Full Access",
+    archive_reader_prev: "Prev",
+    archive_reader_next: "Next",
+    archive_reader_toc: "Contents",
+    archive_rating_label: "Rate This Book",
+    archive_rating_submit: "Submit Rating",
+    archive_rating_done: "Your rating has been submitted. Thank you!"
+  },
+
+  "zh-CN": {
+    // 1. 通用 / 状态 / 按钮
+    common_close: "关闭",
+    common_cancel: "取消",
+    common_confirm: "确认",
+    common_save: "保存",
+    common_delete: "删除",
+    common_edit: "编辑",
+    common_submit: "发布",
+    common_search: "搜索",
+    common_loading: "加载中...",
+    common_login_required: "请先使用 Pi 账号登录。",
+    common_network_error: "网络发生错误，请稍后再试。",
+    common_empty_input: "请输入内容。",
+    common_pi_unit: "PI",
+
+    // 2. 侧边栏 / 个人 / 订阅活动
+    drawer_guest_name: "需要登录",
+    drawer_login_btn: "Pi 钱包登录",
+    drawer_logout_btn: "退出登录",
+    drawer_menu_studio: "创作者工作室",
+    drawer_menu_subs: "我的订阅动态",
+    drawer_menu_alarms: "消息通知",
+    drawer_menu_notice: "公告栏",
+    drawer_menu_freeboard: "自由讨论区",
+    drawer_menu_guide: "使用指南与规则",
+    subs_modal_title: "我的订阅动态",
+    subs_tab_following: "正在订阅",
+    subs_tab_purchased: "已购归档书籍",
+    subs_tab_participated: "参与的接龙",
+    subs_empty_following: "暂无正在订阅的作品。",
+    subs_empty_purchased: "暂无已购买的归档书籍。",
+    subs_empty_participated: "暂无参与接龙的记录。",
+    subs_badge_active: "连载中",
+    subs_badge_completed: "已完结",
+
+    // 3. 创作者工作室
+    studio_title: "创作者工作室",
+    studio_tab_my_works: "我创建的作品",
+    studio_tab_my_entries: "我的接龙/章节",
+    studio_tab_revenue: "收益与奖金明细",
+    studio_total_earned: "累计获得奖励",
+    studio_archive_sales: "归档销售收益 (95%)",
+    studio_relay_prize: "接龙优胜奖金",
+    studio_empty_works: "暂无创建的作品。",
+    studio_empty_entries: "暂无提交的接龙或章节。",
+    studio_status_pending: "审核/等待中",
+    studio_status_adopted: "已采纳",
+    studio_status_rejected: "未采纳",
+
+    // 4. 通知弹窗
+    alarm_title: "消息通知",
+    alarm_mark_all_read: "全部标为已读",
+    alarm_empty: "暂无新通知。",
+    alarm_type_adopted: "您撰写的接龙段落已被采纳为下一章！",
+    alarm_type_comment: "作品评论交流室有新消息。",
+    alarm_type_prize: "您的接龙优胜奖金已结算。",
+    alarm_type_sale: "您的归档书籍已售出，收益已到账。",
+
+    // 5. 评论交流室
+    chat_room_title: "作品评论交流室",
+    chat_placeholder: "请留下您对作品的感想或建议（禁止空格刷屏）",
+    chat_send_btn: "发送",
+    chat_empty: "暂无评论，快来抢沙发吧！",
+    chat_spam_warning: "禁止发布过多空格或空行刷屏内容。",
+
+    // 6. 接龙续写 & 原创章节弹窗
+    write_relay_title: "参与故事接龙",
+    write_relay_deposit_info: "参与保证金：{amount} PI（采纳后计入优胜奖金池）",
+    write_relay_placeholder: "承接前文剧情，续写精彩的下一段故事...",
+    write_relay_submit_btn: "支付保证金并提交续写",
+    write_orig_title: "发布原创最新章节",
+    write_orig_chapter_title_ph: "请输入章节小标题",
+    write_orig_content_ph: "请输入正文内容...",
+    write_orig_submit_btn: "发布章节",
+    create_work_title: "创建新作品",
+    create_work_type_relay: "接龙小说（多人协作）",
+    create_work_type_orig: "原创连载（独立创作）",
+    create_work_name_ph: "请输入作品标题",
+    create_work_desc_ph: "请输入作品简介与世界观设定",
+
+    // 7. 归档阅读器 / 搜索 / 评分
+    archive_search_ph: "按作品名或作者搜索归档...",
+    archive_purchase_btn: "支付 0.5 PI 解锁全文",
+    archive_purchased_badge: "已拥有 · 可阅读全文",
+    archive_reader_prev: "上一章",
+    archive_reader_next: "下一章",
+    archive_reader_toc: "目录",
+    archive_rating_label: "为作品评分",
+    archive_rating_submit: "提交评分",
+    archive_rating_done: "评分已提交，感谢您的支持！"
+  },
+
+  id: {
+    // 1. Umum / Status / Tombol
+    common_close: "Tutup",
+    common_cancel: "Batal",
+    common_confirm: "Konfirmasi",
+    common_save: "Simpan",
+    common_delete: "Hapus",
+    common_edit: "Ubah",
+    common_submit: "Kirim",
+    common_search: "Cari",
+    common_loading: "Memuat...",
+    common_login_required: "Silakan masuk dengan akun Pi terlebih dahulu.",
+    common_network_error: "Terjadi kesalahan jaringan. Silakan coba lagi nanti.",
+    common_empty_input: "Silakan masukkan teks Anda.",
+    common_pi_unit: "PI",
+
+    // 2. Drawer Samping / Profil / Langganan
+    drawer_guest_name: "Perlu Masuk",
+    drawer_login_btn: "Masuk dengan Dompet Pi",
+    drawer_logout_btn: "Keluar",
+    drawer_menu_studio: "Studio Kreator",
+    drawer_menu_subs: "Aktivitas Langganan Saya",
+    drawer_menu_alarms: "Notifikasi",
+    drawer_menu_notice: "Pengumuman",
+    drawer_menu_freeboard: "Forum Komunitas",
+    drawer_menu_guide: "Panduan & Aturan",
+    subs_modal_title: "Aktivitas Langganan Saya",
+    subs_tab_following: "Diikuti",
+    subs_tab_purchased: "Buku Arsip Dibeli",
+    subs_tab_participated: "Estafet Diikuti",
+    subs_empty_following: "Belum ada karya yang diikuti.",
+    subs_empty_purchased: "Belum ada buku arsip yang dibeli.",
+    subs_empty_participated: "Belum ada riwayat partisipasi estafet.",
+    subs_badge_active: "Berlanjut",
+    subs_badge_completed: "Tamat",
+
+    // 3. Studio Kreator
+    studio_title: "Studio Kreator",
+    studio_tab_my_works: "Karya Buatan Saya",
+    studio_tab_my_entries: "Bab & Sambungan Saya",
+    studio_tab_revenue: "Pendapatan & Hadiah",
+    studio_total_earned: "Total Hadiah Diperoleh",
+    studio_archive_sales: "Pendapatan Penjualan Arsip (95%)",
+    studio_relay_prize: "Hadiah Pemenang Estafet",
+    studio_empty_works: "Anda belum membuat karya apa pun.",
+    studio_empty_entries: "Belum ada bab atau sambungan cerita yang dikirim.",
+    studio_status_pending: "Menunggu",
+    studio_status_adopted: "Terpilih",
+    studio_status_rejected: "Tidak Terpilih",
+
+    // 4. Modal Notifikasi
+    alarm_title: "Notifikasi",
+    alarm_mark_all_read: "Tandai Semua Dibaca",
+    alarm_empty: "Tidak ada notifikasi baru.",
+    alarm_type_adopted: "Sambungan cerita estafet Anda terpilih menjadi bab berikutnya!",
+    alarm_type_comment: "Ada pesan baru di ruang komentar karya.",
+    alarm_type_prize: "Hadiah pemenang estafet Anda telah dicairkan.",
+    alarm_type_sale: "Buku arsip Anda terjual dan pendapatan telah masuk.",
+
+    // 5. Ruang Komentar
+    chat_room_title: "Ruang Komentar Karya",
+    chat_placeholder: "Tulis pendapat Anda tentang karya ini (dilarang spam spasi)",
+    chat_send_btn: "Kirim",
+    chat_empty: "Belum ada komentar. Jadilah yang pertama menyapa!",
+    chat_spam_warning: "Spam spasi atau baris kosong berlebihan tidak diperbolehkan.",
+
+    // 6. Modal Menulis Estafet & Orisinal
+    write_relay_title: "Ikut Estafet Cerita",
+    write_relay_deposit_info: "Deposit Partisipasi: {amount} PI (Masuk ke pool hadiah pemenang)",
+    write_relay_placeholder: "Lanjutkan alur cerita dari bagian sebelumnya dengan menarik...",
+    write_relay_submit_btn: "Bayar Deposit & Kirim Sambungan",
+    write_orig_title: "Terbitkan Bab Orisinal Baru",
+    write_orig_chapter_title_ph: "Masukkan subjudul bab",
+    write_orig_content_ph: "Tulis isi cerita di sini...",
+    write_orig_submit_btn: "Terbitkan Bab",
+    create_work_title: "Buat Karya Baru",
+    create_work_type_relay: "Cerita Estafet (Kolaboratif)",
+    create_work_type_orig: "Seri Orisinal (Solo)",
+    create_work_name_ph: "Masukkan judul karya",
+    create_work_desc_ph: "Masukkan sinopsis dan detail dunia cerita",
+
+    // 7. Pembaca Arsip / Pencarian / Penilaian
+    archive_search_ph: "Cari arsip berdasarkan judul atau penulis...",
+    archive_purchase_btn: "Buka Akses Penuh 0.5 PI",
+    archive_purchased_badge: "Dimiliki · Akses Penuh",
+    archive_reader_prev: "Sebelumnya",
+    archive_reader_next: "Berikutnya",
+    archive_reader_toc: "Daftar Isi",
+    archive_rating_label: "Beri Nilai Buku Ini",
+    archive_rating_submit: "Kirim Nilai",
+    archive_rating_done: "Penilaian Anda telah disimpan. Terima kasih!"
+  },
+
+  es: {
+    // 1. Común / Estado / Botones
+    common_close: "Cerrar",
+    common_cancel: "Cancelar",
+    common_confirm: "Confirmar",
+    common_save: "Guardar",
+    common_delete: "Eliminar",
+    common_edit: "Editar",
+    common_submit: "Publicar",
+    common_search: "Buscar",
+    common_loading: "Cargando...",
+    common_login_required: "Inicia sesión con tu cuenta de Pi primero.",
+    common_network_error: "Error de red. Inténtalo de nuevo en unos momentos.",
+    common_empty_input: "Por favor, escribe algún contenido.",
+    common_pi_unit: "PI",
+
+    // 2. Menú Lateral / Perfil / Suscripciones
+    drawer_guest_name: "Inicio de sesión requerido",
+    drawer_login_btn: "Iniciar sesión con Pi",
+    drawer_logout_btn: "Cerrar sesión",
+    drawer_menu_studio: "Estudio del Creador",
+    drawer_menu_subs: "Mis Suscripciones",
+    drawer_menu_alarms: "Notificaciones",
+    drawer_menu_notice: "Anuncios",
+    drawer_menu_freeboard: "Foro Libre",
+    drawer_menu_guide: "Guía y Reglas",
+    subs_modal_title: "Mis Suscripciones",
+    subs_tab_following: "Siguiendo",
+    subs_tab_purchased: "Libros Comprados",
+    subs_tab_participated: "Relevos Participados",
+    subs_empty_following: "Aún no sigues ninguna obra.",
+    subs_empty_purchased: "Aún no has comprado libros del archivo.",
+    subs_empty_participated: "Aún no has participado en ningún relevo.",
+    subs_badge_active: "En emisión",
+    subs_badge_completed: "Finalizada",
+
+    // 3. Estudio del Creador
+    studio_title: "Estudio del Creador",
+    studio_tab_my_works: "Mis Obras Creadas",
+    studio_tab_my_entries: "Mis Capítulos y Entregas",
+    studio_tab_revenue: "Ingresos y Premios",
+    studio_total_earned: "Recompensas Totales",
+    studio_archive_sales: "Ventas del Archivo (95%)",
+    studio_relay_prize: "Premios por Relevos Ganados",
+    studio_empty_works: "Aún no has creado ninguna obra.",
+    studio_empty_entries: "Aún no has enviado capítulos ni entregas.",
+    studio_status_pending: "Pendiente",
+    studio_status_adopted: "Seleccionado",
+    studio_status_rejected: "No seleccionado",
+
+    // 4. Modal de Notificaciones
+    alarm_title: "Notificaciones",
+    alarm_mark_all_read: "Marcar todo como leído",
+    alarm_empty: "No tienes notificaciones nuevas.",
+    alarm_type_adopted: "¡Tu entrega de relevo fue elegida como el siguiente capítulo!",
+    alarm_type_comment: "Hay un nuevo mensaje en la sala de comentarios de la obra.",
+    alarm_type_prize: "Se ha liquidado tu premio de ganador de relevo.",
+    alarm_type_sale: "Se vendió tu libro del archivo y se acreditaron tus ingresos.",
+
+    // 5. Sala de Comentarios
+    chat_room_title: "Sala de Comentarios",
+    chat_placeholder: "Comparte tu opinión sobre la obra (sin spam de espacios)",
+    chat_send_btn: "Enviar",
+    chat_empty: "Aún no hay comentarios. ¡Sé el primero en escribir!",
+    chat_spam_warning: "No se permite el exceso de espacios o líneas en blanco.",
+
+    // 6. Modales de Escritura (Relevo y Original)
+    write_relay_title: "Participar en el Relevo",
+    write_relay_deposit_info: "Depósito: {amount} PI (Se suma al pozo del ganador)",
+    write_relay_placeholder: "Continúa la historia manteniendo el hilo narrativo...",
+    write_relay_submit_btn: "Pagar Depósito y Enviar",
+    write_orig_title: "Publicar Nuevo Capítulo Original",
+    write_orig_chapter_title_ph: "Ingresa el subtítulo del capítulo",
+    write_orig_content_ph: "Escribe el contenido del capítulo aquí...",
+    write_orig_submit_btn: "Publicar Capítulo",
+    create_work_title: "Crear Nueva Obra",
+    create_work_type_relay: "Historia de Relevo (Colaborativa)",
+    create_work_type_orig: "Serie Original (Individual)",
+    create_work_name_ph: "Ingresa el título de la obra",
+    create_work_desc_ph: "Ingresa la sinopsis y detalles del universo",
+
+    // 7. Lector de Archivo / Búsqueda / Calificación
+    archive_search_ph: "Buscar en el archivo por título o autor...",
+    archive_purchase_btn: "Desbloquear por 0.5 PI",
+    archive_purchased_badge: "Adquirido · Acceso completo",
+    archive_reader_prev: "Anterior",
+    archive_reader_next: "Siguiente",
+    archive_reader_toc: "Índice",
+    archive_rating_label: "Calificar esta obra",
+    archive_rating_submit: "Enviar calificación",
+    archive_rating_done: "¡Tu calificación ha sido registrada! ¡Gracias!"
+  },
+
+  vi: {
+    // 1. Chung / Trạng thái / Nút
+    common_close: "Đóng",
+    common_cancel: "Hủy",
+    common_confirm: "Xác nhận",
+    common_save: "Lưu",
+    common_delete: "Xóa",
+    common_edit: "Sửa",
+    common_submit: "Đăng",
+    common_search: "Tìm kiếm",
+    common_loading: "Đang tải...",
+    common_login_required: "Vui lòng đăng nhập bằng tài khoản Pi trước.",
+    common_network_error: "Lỗi kết nối mạng. Vui lòng thử lại sau.",
+    common_empty_input: "Vui lòng nhập nội dung.",
+    common_pi_unit: "PI",
+
+    // 2. Menu Bên / Hồ sơ / Đăng ký
+    drawer_guest_name: "Cần đăng nhập",
+    drawer_login_btn: "Đăng nhập bằng Ví Pi",
+    drawer_logout_btn: "Đăng xuất",
+    drawer_menu_studio: "Studio Sáng Tạo",
+    drawer_menu_subs: "Hoạt Động Theo Dõi",
+    drawer_menu_alarms: "Thông báo",
+    drawer_menu_notice: "Thông báo chung",
+    drawer_menu_freeboard: "Diễn đàn tự do",
+    drawer_menu_guide: "Hướng dẫn & Quy định",
+    subs_modal_title: "Hoạt Động Theo Dõi",
+    subs_tab_following: "Đang theo dõi",
+    subs_tab_purchased: "Sách lưu trữ đã mua",
+    subs_tab_participated: "Truyện tiếp sức đã tham gia",
+    subs_empty_following: "Bạn chưa theo dõi tác phẩm nào.",
+    subs_empty_purchased: "Bạn chưa mua sách lưu trữ nào.",
+    subs_empty_participated: "Chưa có lịch sử tham gia viết tiếp sức.",
+    subs_badge_active: "Đang ra",
+    subs_badge_completed: "Hoàn thành",
+
+    // 3. Studio Sáng Tạo
+    studio_title: "Studio Sáng Tạo",
+    studio_tab_my_works: "Tác phẩm đã tạo",
+    studio_tab_my_entries: "Chương & Đoạn đã viết",
+    studio_tab_revenue: "Doanh thu & Tiền thưởng",
+    studio_total_earned: "Tổng phần thưởng nhận được",
+    studio_archive_sales: "Doanh thu bán sách lưu trữ (95%)",
+    studio_relay_prize: "Tiền thưởng thắng tiếp sức",
+    studio_empty_works: "Bạn chưa tạo tác phẩm nào.",
+    studio_empty_entries: "Chưa có chương hoặc đoạn tiếp sức nào được gửi.",
+    studio_status_pending: "Đang chờ duyệt",
+    studio_status_adopted: "Được chọn",
+    studio_status_rejected: "Không được chọn",
+
+    // 4. Hộp Thông Báo
+    alarm_title: "Thông báo",
+    alarm_mark_all_read: "Đánh dấu tất cả đã đọc",
+    alarm_empty: "Không có thông báo mới.",
+    alarm_type_adopted: "Đoạn viết tiếp sức của bạn đã được chọn làm chương tiếp theo!",
+    alarm_type_comment: "Có tin nhắn mới trong phòng bình luận tác phẩm.",
+    alarm_type_prize: "Tiền thưởng thắng tiếp sức của bạn đã được thanh toán.",
+    alarm_type_sale: "Sách lưu trữ của bạn đã được bán và doanh thu đã được cộng.",
+
+    // 5. Phòng Bình Luận
+    chat_room_title: "Phòng Bình Luận Tác Phẩm",
+    chat_placeholder: "Chia sẻ cảm nghĩ của bạn về tác phẩm (cấm spam khoảng trắng)",
+    chat_send_btn: "Gửi",
+    chat_empty: "Chưa có bình luận nào. Hãy là người đầu tiên trò chuyện!",
+    chat_spam_warning: "Không được phép spam quá nhiều khoảng trắng hoặc dòng trống.",
+
+    // 6. Modal Viết Tiếp Sức & Nguyên Tác
+    write_relay_title: "Tham Gia Viết Tiếp Sức",
+    write_relay_deposit_info: "Tiền cọc tham gia: {amount} PI (Cộng vào quỹ thưởng người thắng)",
+    write_relay_placeholder: "Viết tiếp diễn biến hấp dẫn nối tiếp chương trước...",
+    write_relay_submit_btn: "Thanh toán cọc & Gửi bài",
+    write_orig_title: "Đăng Chương Nguyên Tác Mới",
+    write_orig_chapter_title_ph: "Nhập tiêu đề phụ của chương",
+    write_orig_content_ph: "Nhập nội dung chương tại đây...",
+    write_orig_submit_btn: "Xuất bản chương",
+    create_work_title: "Tạo Tác Phẩm Mới",
+    create_work_type_relay: "Truyện tiếp sức (Cộng tác)",
+    create_work_type_orig: "Truyện nguyên tác (Cá nhân)",
+    create_work_name_ph: "Nhập tên tác phẩm",
+    create_work_desc_ph: "Nhập tóm tắt và bối cảnh thế giới",
+
+    // 7. Trình Đọc Lưu Trữ / Tìm Kiếm / Đánh Giá
+    archive_search_ph: "Tìm kiếm lưu trữ theo tên tác phẩm hoặc tác giả...",
+    archive_purchase_btn: "Mở khóa toàn bộ với 0.5 PI",
+    archive_purchased_badge: "Đã sở hữu · Đọc toàn bộ",
+    archive_reader_prev: "Chương trước",
+    archive_reader_next: "Chương sau",
+    archive_reader_toc: "Mục lục",
+    archive_rating_label: "Đánh giá tác phẩm này",
+    archive_rating_submit: "Gửi đánh giá",
+    archive_rating_done: "Đã ghi nhận đánh giá của bạn. Cảm ơn!"
+  }
+};
+
+// ============================================================================
+// [1단계 I18N 객체에 2단계 키 자동 병합]
+// ============================================================================
+(function mergeStage2I18n() {
+  if (typeof I18N === "undefined") window.I18N = {};
+  Object.keys(I18N_STAGE2_EXT).forEach((lang) => {
+    I18N[lang] = Object.assign({}, I18N[lang] || {}, I18N_STAGE2_EXT[lang]);
+  });
+})();
+
+// ============================================================================
+// [HTML data-i18n / data-i18n-placeholder 일괄 적용 및 언어 전환 후크]
+// ============================================================================
+function applyStage2Translations() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key && typeof t === "function") el.textContent = t(key);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key && typeof t === "function") el.setAttribute("placeholder", t(key));
+  });
+
+  if (typeof renderAlarmList === "function") {
+    const alarmModal = document.getElementById("alarmModal");
+    if (alarmModal && alarmModal.style.display !== "none") renderAlarmList();
+  }
+  if (typeof renderStudioHistoryList === "function") {
+    const studioModal = document.getElementById("studioModal");
+    if (studioModal && studioModal.style.display !== "none") renderStudioHistoryList();
+  }
+  if (typeof renderAllSubscriptionActivities === "function") {
+    const subsModal = document.getElementById("subscriptionModal");
+    if (subsModal && subsModal.style.display !== "none") renderAllSubscriptionActivities();
+  }
+}
+
+if (typeof setUserLanguage === "function") {
+  const _origSetUserLanguage = setUserLanguage;
+  window.setUserLanguage = function(lang) {
+    _origSetUserLanguage(lang);
+    applyStage2Translations();
+  };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  applyStage2Translations();
+});
+        
         // 오리지널 허브 카운트 배지 실시간 갱신
         function updateCreatorHubBadges() {
             const activeCreators = creatorMockList.filter(item => !item.isBlind);
