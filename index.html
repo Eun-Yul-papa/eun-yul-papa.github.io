@@ -823,6 +823,68 @@ html, body {
     padding: 7px 10px !important;
 }
 
+/* =========================================================
+   📱 메인 화면 카드 · 허브 가이드 · 상단 버튼 중문 가로 이탈 차단
+   ========================================================= */
+html, body {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+}
+
+.container,
+.landing-container,
+.hub-container,
+.landing-info-card,
+.landing-info-text,
+.tokenomics-box,
+.landing-action-card,
+.hub-guide-card,
+.hub-action-btn-card,
+.card,
+.archive-book-shelf-card,
+.section-header,
+.section-title-group,
+.section-title {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+.landing-info-card *,
+.hub-guide-card *,
+.landing-action-card *,
+.hub-action-btn-card *,
+.card *,
+.archive-book-shelf-card * {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+.section-header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+}
+
+.section-header > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+}
+
+.section-header .view-toggle-btn {
+    white-space: nowrap !important;
+    padding: 6px 10px !important;
+    font-size: 0.74rem !important;
+}
+        
     </style>
 </head>
 
