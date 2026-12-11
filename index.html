@@ -1058,9 +1058,16 @@ html, body {
                         <option value="KR">🇰🇷 대한민국 (Korea)</option>
                         <option value="US">🇺🇸 미국/영어권 (USA)</option>
                         <option value="CN">🇨🇳 중국 (China)</option>
+                        <option value="JP">🇯🇵 일본 (Japan)</option>
                         <option value="ES">🇪🇸 스페인 (Spain)</option>
                         <option value="VI">🇻🇳 베트남 (Vietnam)</option>
                         <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
+                        <option value="HI">🇮🇳 인도 (India)</option>
+                        <option value="TL">🇵🇭 필리핀 (Philippines)</option>
+                        <option value="IT">🇮🇹 이탈리아 (Italy)</option>
+                        <option value="FR">🇫🇷 프랑스 (France)</option>
+                        <option value="DE">🇩🇪 독일 (Germany)</option>
+                        <option value="NL">🇳🇱 네덜란드 (Netherlands)</option>
                     </select>
                 </div>
 
@@ -1118,9 +1125,16 @@ html, body {
                         <option value="KR">🇰🇷 대한민국 (Korea)</option>
                         <option value="US">🇺🇸 미국/영어권 (USA)</option>
                         <option value="CN">🇨🇳 중국 (China)</option>
+                        <option value="JP">🇯🇵 일본 (Japan)</option>
                         <option value="ES">🇪🇸 스페인 (Spain)</option>
                         <option value="VI">🇻🇳 베트남 (Vietnam)</option>
                         <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
+                        <option value="HI">🇮🇳 인도 (India)</option>
+                        <option value="TL">🇵🇭 필리핀 (Philippines)</option>
+                        <option value="IT">🇮🇹 이탈리아 (Italy)</option>
+                        <option value="FR">🇫🇷 프랑스 (France)</option>
+                        <option value="DE">🇩🇪 독일 (Germany)</option>
+                        <option value="NL">🇳🇱 네덜란드 (Netherlands)</option>
                     </select>
                 </div>
 
@@ -1174,12 +1188,10 @@ html, body {
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <select class="sort-select" id="archiveCountrySelect" onchange="renderArchiveList()">
                             <option value="all">🌍 전체 국가 작품</option>
-                            <option value="KR">🇰🇷 대한민국 (Korea)</option>
-                            <option value="US">🇺🇸 미국/영어권 (USA)</option>
-                            <option value="CN">🇨🇳 중국 (China)</option>
-                            <option value="ES">🇪🇸 스페인 (Spain)</option>
-                            <option value="VI">🇻🇳 베트남 (Vietnam)</option>
-                            <option value="ID">🇮🇩 인도네시아 (Indonesia)</option>
+                            <option value="KR">🇰🇷 대한민국</option>
+                            <option value="US">🇺🇸 미국/영어권</option>
+                            <option value="CN">🇨🇳 중국</option>
+                            <option value="JP">🇯🇵 일본</option>
                         </select>
                         <select class="sort-select" id="archiveSortSelect" onchange="renderArchiveList()">
                             <option value="rating">별점 높은 순</option>
@@ -2167,7 +2179,306 @@ html, body {
                 badge_relay: '릴레이',
                 badge_original: '오리지널',
                 length_short: '단편',
-                length_long: '장편'
+                length_long: '장편',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 전체 국가 (All Nations)',
+                country_all_works: '🌍 전체 국가 작품 (All Nations)',
+                country_all_short: '🌍 전체 국가 작품',
+                country_kr: '🇰🇷 한국어 (Korean)',
+                country_kr_short: '🇰🇷 한국어',
+                country_us: '🇺🇸 영어 (English)',
+                country_us_short: '🇺🇸 영어',
+                country_cn: '🇨🇳 중국어 (Chinese)',
+                country_cn_short: '🇨🇳 중국어',
+                country_es: '🇪🇸 스페인어 (Spanish)',
+                country_es_short: '🇪🇸 스페인어',
+                country_vi: '🇻🇳 베트남어 (Vietnamese)',
+                country_vi_short: '🇻🇳 베트남어',
+                country_id: '🇮🇩 인도네시아어 (Indonesian)',
+                country_id_short: '🇮🇩 인도네시아어',
+                fmt_novel_opt: '소설 (Novel)',
+                fmt_scenario_opt: '시나리오/대본 (Scenario)',
+                fmt_essay_opt: '에세이 (Essay)',
+                genre_hist_opt: '역사 (Historical)',
+                genre_myst_opt: '추리 (Mystery)',
+                genre_scifi_opt: '공상 과학 (Sci-Fi)',
+                genre_fant_opt: '판타지 (Fantasy)',
+                genre_rom_opt: '로맨스 (Romance)',
+                genre_drama_opt: '드라마 (Drama)',
+                len_short_opt: '단편 (5~10 Chapters)',
+                len_long_opt: '장편 (10+ Chapters)',
+                btn_close: '닫기',
+                btn_save_draft: '임시저장',
+                btn_save_draft_icon: '💾 임시저장',
+                btn_submit: '제출하기',
+                btn_submit_write: '🚀 이어쓰기 제출하기',
+                btn_back_list: '목록으로 돌아가기',
+                btn_back_short: '목록으로',
+                btn_edit: '수정',
+                btn_delete: '삭제',
+                btn_read: '읽기',
+                btn_view_arrow: '보기 ➔',
+                btn_read_vote_arrow: '열람·투표 ➔',
+                btn_view_body_arrow: '본문 보기 ➔',
+                btn_view_body: '본문 보기',
+                btn_prev_page: '◀ 이전',
+                btn_next_page: '다음 ▶',
+                btn_enter_comment_room: '💬 작품 댓글 소통방 입장하기',
+                btn_enter_comment_short: '💬 댓글 소통방 입장하기',
+                btn_report: '🚨 신고',
+                btn_vote_this: '🗳️ 이 글에 투표하기',
+                btn_vote_candidate: '이 후보에 투표하기 🗳️',
+                btn_vote_disabled: '투표하기 비활성화',
+                btn_clear_all: '🗑️ 전체 비우기',
+                modal_studio_title: '🎨 크리에이터 스튜디오 (Creator Studio)',
+                studio_claimable_label: '출금 가능 정산액 (Claimable):',
+                studio_fee_notice: '💡 출금 시 파이 전송 수수료 0.01 PI가 차감됩니다. (표시 금액은 총 수익금 기준)',
+                studio_claim_btn: '지갑으로 수익 출금하기 (Claim)',
+                studio_history_header: '📚 내가 참여한 릴레이 및 오리지널 연재 이력 (지분 현황)',
+                studio_draft_header: '📝 임시 저장된 글 ({count}건)',
+                modal_sub_title: '📌 나의 구독 활동 (Subscription Activity)',
+                sub_following_header: '✨ 팔로잉 작가 ({count}명)',
+                sub_voted_header: '🗳️ 투표에 참여중인 글 ({count}건)',
+                sub_series_header: '📚 구독중인 오리지널 시리즈 ({count}개)',
+                sub_archive_header: '🏛️ 소장한 아카이브 도서 ({count}권)',
+                modal_alarm_title: '🔔 실시간 알림 피드 (Notifications)',
+                modal_admin_title: '⚙️ 관리자 대시보드 (Master Admin)',
+                admin_account_label: '접속 관리자 계정:',
+                admin_master_badge: '(마스터 권한)',
+                admin_platform_card_title: '🏦 플랫폼 수익 관리 (오리지널 시리즈 수수료 5%)',
+                admin_claimable_label: '출금 가능 플랫폼 수익:',
+                admin_total_earned_label: '누적 플랫폼 총 수익:',
+                admin_total_withdrawn_label: '누적 출금 완료 금액:',
+                admin_platform_fee_note: '💡 출금 시 파이 네트워크 전송 수수료 0.01 PI가 차감되며, 마스터 관리자(wnalsdud88) 지갑으로 A2U 전송됩니다.',
+                admin_claim_platform_btn: '🏦 플랫폼 수익 지갑으로 출금하기 (Claim)',
+                admin_sub_label: '➕ 서브 관리자 지정 (파이 아이디 추가)',
+                admin_sub_placeholder: '예: pioneer_admin01',
+                admin_grant_btn: '권한 부여',
+                admin_report_section_title: '🚨 실시간 신고 및 블라인드 관리 목록',
+                admin_filter_reported: '🚨 신고된 글',
+                admin_filter_blind: '🚫 가려진 글',
+                modal_prev_title: '📖 이전까지 스토리 보기',
+                modal_prev_desc: '현재 진행 중인 챕터 직전까지 채택되어 연재된 누적 본문입니다.',
+                modal_cand_reader_title: '후보작 본문 읽기',
+                modal_comment_title: '💬 작품 댓글 소통방',
+                comment_creator_note: 'ℹ️ <b>ⓒ</b> 표기된 아이디는 해당 회차를 집필한 원작 작가(Creator)입니다.',
+                comment_placeholder: '작품 감상이나 소통 메시지를 남겨주세요 (최대 500자)...',
+                comment_guide_500: '최대 500자 (공백만 입력 불가)',
+                comment_submit_btn: '댓글 남기기',
+                modal_about_title: '🌊 Deep Blue Sea 소개',
+                about_vision_heading: '• 앱 제작 동기 & 비전',
+                about_vision_body: 'AI가 고도로 발전하는 시대 속에서도 인간 고유의 상상력과 스토리텔링 능력은 대체될 수 없습니다. Deep Blue Sea는 집단지성을 활용하여 누구나 창작에 참여하고 그 가치를 공정하게 보상받는 탈중앙화 Web3 생태계를 지향합니다.',
+                modal_notice_title: '📢 공지사항 (Notice)',
+                notice_admin_form_label: '👑 관리자 공지사항 등록 (wnalsdud88)',
+                notice_cancel_edit: '수정 취소',
+                notice_title_ph: '공지사항 제목 (최대 150자)...',
+                notice_content_ph: '공지사항 본문 (최대 10,000자)...',
+                notice_submit_btn: '📢 공지사항 등록',
+                notice_alpha_title: '📌 알파 테스트 안내',
+                notice_alpha_body: '현재 Deep Blue Sea는 알파 테스트 서비스 기간으로, 모든 기능은 <b>PI</b>를 기반으로 동작하며 유저 피드백을 수집하고 있습니다.',
+                contact_heading: '📧 공식 제안 & 문의 메일',
+                modal_free_title: '💬 파이오니어 자유게시판',
+                modal_free_desc: '작가님들과 독자님들이 자유롭게 소통하고 의견을 나누는 공간입니다.',
+                free_title_ph: '게시글 제목을 입력하세요 (최대 150자)...',
+                free_content_ph: '내용을 입력하세요 (최대 4,000자)...',
+                free_submit_btn: '게시글 등록',
+                modal_terms_title: '📜 서비스 이용약관',
+                modal_privacy_title: '🔒 개인정보 처리방침',
+                modal_archive_ch_title: '회차 목록',
+                modal_archive_reader_title: '완결작 회차 보기',
+                reader_dark_theme: '🌙 어두운 테마',
+                reader_light_theme: '☀️ 밝은 테마',
+                reader_prev_ch: '◀ 이전화',
+                reader_next_ch: '다음화 ▶',
+                reader_first_ch: '처음으로',
+                reader_all_ch_list: '전체목록보기',
+                reader_view_all_on: '한번에 전체회차 다보기',
+                reader_view_single_on: '단일 회차 보기로 전환',
+                reader_rate_prompt: '⭐ 이 작품에 별점을 남겨주세요!',
+                reader_rate_1: '⭐ 1점',
+                reader_rate_2: '⭐ 2점',
+                reader_rate_3: '⭐ 3점',
+                reader_rate_4: '⭐ 4점',
+                reader_rate_5: '⭐ 5점',
+                reader_other_works: '다른 작품 보기',
+                modal_create_relay_title: '새 스토리 릴레이 개설 (무료)',
+                label_story_title_150: 'Title (전체 작품 제목 · 최대 150자)',
+                ph_enter_title_150: '제목을 입력하세요 (최대 150자)...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle (1화 소제목 · 최대 150자)',
+                ph_ch1_sub_150: '1화 소제목을 입력하세요 (최대 150자)...',
+                label_format: 'Format (글 종류)',
+                label_subgenre: 'Sub-Genre (하위 장르)',
+                label_length: 'Length (분량 구분)',
+                label_target_length: 'Length (연재 목표 분량)',
+                guide_short_rule_auto: 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다. (10화 도달 시 자동 종결)',
+                guide_long_rule: 'ⓘ 장편글은 11화부터 완결 가능하며, 완결 상한 회차는 없습니다.',
+                guide_short_rule: 'ⓘ 단편글은 6~10화 사이에 완결시켜야 합니다.',
+                guide_short_final_10: 'ⓘ 단편글은 최대 10화까지 연재되며, 이번 회차 채택 시 작품이 완결됩니다.',
+                guide_short_final_10_pub: 'ⓘ 단편글은 최대 10화까지 연재되며, 이번 회차 발행 시 작품이 완결됩니다.',
+                label_ch1_content_relay: 'Chapter 1 Content (첫 화 작성 본문 · 1,000~4,000자)',
+                ph_ch1_content_relay: '첫 번째 이야기를 작성하세요 (1,000 ~ 4,000자)...',
+                guide_body_1000_4000: '최소 1,000자 ~ 최대 4,000자 (실질 내용 기준)',
+                btn_create_relay_free: '무료로 첫 화 개설하기 (0 PI)',
+                modal_create_creator_title: '새 오리지널 시리즈 연재 시작 (무료)',
+                label_creator_title_150: 'Title (작품 제목 · 최대 150자)',
+                ph_creator_title_150: '작품 제목을 입력하세요 (최대 150자)...',
+                label_creator_ch1_content: 'Chapter 1 Content (1화 본문 - 1화 무료 공개 · 1,000~4,000자)',
+                ph_creator_ch1_content: '1화 내용을 입력하세요 (1,000 ~ 4,000자)...',
+                btn_create_creator_free: '연재 작품 등록하기 (0 PI)',
+                modal_writer_title: '이어쓰기 작업실',
+                label_ch_sub_150: 'Chapter Subtitle (이번 회차 소제목 · 최대 150자)',
+                ph_ch_sub_150: '회차 소제목을 입력하세요 (최대 150자)...',
+                label_my_continuation: '내 이어쓰기 작성 (1,000~4,000자)',
+                ph_continuation_body: '이어질 이야기를 작성하세요 (1,000 ~ 4,000자)...',
+                writer_rule_notice: 'ℹ️ <b>참여 안내:</b> 투표 동점 시 <b>먼저 등록된 후보작</b>이 우선 채택되며, 누적 <b>신고 20회</b> 도달 시 자동으로 가리기(블라인드) 처리됩니다.',
+                check_final_relay: '🏁 이 챕터를 마지막 회차(완결)로 제안하기',
+                mandatory_final_notice: '🏁 이 회차는 마지막 종결 회차입니다.',
+                modal_integrated_title: '스토리 릴레이 상세정보',
+                inline_write_header: '✍️ 이어쓰기 작성',
+                inline_sub_label: '소제목 (최대 150자)',
+                ph_inline_sub: '이번 회차 소제목을 입력하세요 (최대 150자)...',
+                inline_body_label: '본문 (1,000~4,000자)',
+                modal_vote_title: '스토리 읽기 및 후보 투표',
+                modal_creator_list_title: '작품 회차 목록',
+                btn_continue_creator: '✍️ 다음 회차 연재하기',
+                modal_creator_cont_title: '✍️ 오리지널 다음 회차 작성',
+                label_cont_sub_150: 'Chapter Subtitle (회차 소제목 · 최대 150자)',
+                check_final_creator: '🏁 이 회차를 마지막 회차(완결)로 등록하기',
+                label_cont_body: 'Content (회차 본문 · 1,000~4,000자)',
+                ph_creator_cont_body: '자유롭게 이야기를 이어서 작성하세요 (1,000 ~ 4,000자)...',
+                creator_rule_notice: 'ℹ️ <b>연재 안내:</b> 누적 <b>신고 20회</b> 도달 시 자동으로 가리기(블라인드) 처리됩니다.',
+                btn_publish_next_ch: '🚀 다음 회차 연재 등록하기 (무료연재)',
+                modal_single_reader_title: '회차 본문',
+                js_ch_num: '제 {ch}화',
+                js_ch_sub_fmt: '제 {ch}화 : {title}',
+                js_author_fmt: '작가 : {author}',
+                js_author_short: '작가: {author}',
+                js_untitled: '무제',
+                js_untitled_sub: '무제 소제목',
+                js_no_title: '제목 없음',
+                js_anonymous: '익명',
+                js_candidate: '후보작',
+                js_total_ch_single: '총 {total}화 · {author}',
+                js_total_ch_multi: '총 {total}화 · {author} 외 {extra}명',
+                js_ch_author_note: '{summary} (이 회차 작가: {author})',
+                js_participating: '{cur}/{max} 참여중',
+                js_no_alarms: '새로운 실시간 알림이 없습니다.',
+                js_deadline_tbd: '마감 미정',
+                js_deadline_ended: '00일 00:00:00 (마감)',
+                js_deadline_fmt: '⏳ 마감: {text}',
+                js_time_left: '{d}일 {h}시간 {m}분 남음',
+                js_period_expired: '기간 마감됨',
+                js_status_ongoing: '연재중',
+                js_status_ongoing_ch: '연재중 ({ch}화)',
+                js_status_completed: '완결',
+                js_status_joined: '집필참여',
+                js_status_ch1_created: '1화 개설',
+                js_status_ch_won: '제 {ch}화 채택',
+                js_status_ch_sub: '제 {ch}화 제출',
+                js_status_ch_done: '제 {ch}화 제출완료',
+                js_status_slot: '제 {ch}화 슬롯확보',
+                js_share_pending: '지분산정중',
+                js_share_final: '완결지분',
+                js_studio_empty: '• 아직 참여한 릴레이나 연재 중인 오리지널 작품이 없습니다.',
+                js_studio_row: '{icon} {title} ({status} - 지분 {share})',
+                js_draft_empty: '• 임시 저장된 원고가 없습니다.',
+                js_load_draft: '불러오기 ➔',
+                js_following_empty: '• 팔로잉 중인 작가가 없습니다.',
+                js_following_row: '• {name} (새 회차 알림 활성화)',
+                js_voted_empty: '• 투표에 참여한 릴레이가 없습니다.',
+                js_series_empty: '• 구독중인 오리지널 시리즈가 없습니다.',
+                js_series_row: '• {name} (알림 수신중)',
+                js_archive_empty: '• 소장한 아카이브 도서가 없습니다.',
+                js_archive_row: '• {title} (영구 소장)',
+                js_search_result: '🔎 "<b>{q}</b>" 검색 결과: <b>{count}건</b>',
+                js_per_page_20: '페이지당 20건',
+                js_pagination_info: '총 {total}건 · {cur} / {pages} 페이지 (20개 단위)',
+                js_completed_book_title: '[완결 도서] {title}',
+                js_rating_status: '⭐ 현재 평균 별점: {avg}점 ({count}명 참여) — 별점을 선택하세요',
+                js_rating_status_short: '⭐ 현재 평균 별점: {avg}점 ({count}명 참여)',
+                js_rating_saved: '⭐ {score}점 별점이 반영되었습니다! (평균 {avg}점)',
+                js_no_prev_confirmed: '아직 확정된 이전 회차 내용이 없습니다.',
+                js_no_prev_written: '아직 작성된 이전 회차 내용이 없습니다.',
+                js_platform_hist_empty: '• 아직 플랫폼 수익 적립/출금 내역이 없습니다.',
+                js_blinded_badge: '🚫 블라인드 ({count}회)',
+                js_report_count: '신고 {count}회',
+                js_blinded_tag: '[블라인드됨]',
+                js_blinded_word: '블라인드됨',
+                js_admin_blind_hint: '💡 누적 신고 20회 이상으로 블라인드 처리된 가려진 글 목록입니다. 클릭 시 관리자 화면에서 본문을 열람할 수 있습니다.',
+                js_admin_report_hint: '💡 신고 1~19회 접수된 글 목록입니다. 20회 이상 블라인드 시 \'가려진 글\' 탭으로 이동합니다.',
+                js_no_blind_posts: '가려진(블라인드 처리된) 게시글이 없습니다.',
+                js_no_reported_posts: '신고된 게시글이 없습니다.',
+                js_relay_vote_header: '🗳️ [제 {ch}화 후보작 투표 진행 중] ({cur}/{max}명)',
+                js_relay_write_header: '✍️ [제 {ch}화 이어쓰기 진행 중] ({cur}/{max}명)',
+                js_cand_list_vote: '🗳️ 제 {ch}화 후보작 목록 ({count}개)',
+                js_cand_list_write: '✍️ 현재 참여 중인 제 {ch}화 목록 ({cur}/{max}명)',
+                js_writing_in_progress: '집필 중',
+                js_draft_alert: '✍️ 현재 작가가 집필(임시저장) 중인 글입니다. 최종 제출 후 열람할 수 있습니다.',
+                js_no_candidates_ch: '등록된 제 {ch}화 후보작이 없습니다.',
+                js_already_submitted_ch: '✅ 이미 이 회차 후보작을 제출하셨습니다',
+                js_join_relay_btn: '💳 이어쓰기 참가하기 (1.0 {unit} · {cur}/{max}명)',
+                js_cur_votes: '현재 득표수: {votes}표',
+                js_read_ch_free: '📖 1화 읽기 (무료)',
+                js_read_ch_paid: '📖 {ch}화 읽기 (0.1 {unit})',
+                js_ch_writing_wait: '⏳ {ch}화 집필 중...',
+                js_preparing: '준비중',
+                js_no_comments: '아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!',
+                js_no_posts: '등록된 게시글이 없습니다.',
+                js_no_notices: '등록된 공지사항이 없습니다.',
+                js_post_author: '작성자: {author}',
+                js_post_views: '조회수: {views}',
+                js_vote_booth_title: '{title} - 후보 투표소',
+                js_cand_num: '후보 #{num} : {title}',
+                js_writer_short: '작자: {author}',
+                js_blinded_post_msg: '🚫 20회 이상 신고되어 블라인드 된 글입니다',
+                js_excluded_refunded: '상금풀 제외 · 환불 처리됨',
+                js_comment_room_fmt: '💬 [{title}] 댓글 소통방',
+                js_creator_ch_list_fmt: '\'{title}\' 회차 목록',
+                js_writer_modal_fmt: '{title} - 제 {ch}화 이어쓰기',
+                js_char_count_min: '{cur} / {max}자 (최소 {min}자)',
+                js_char_count: '{cur} / {max}자',
+                alert_already_voted: '⚠️ 이미 이 회차에 투표를 완료하셨습니다! 중복 투표는 하실 수 없습니다.',
+                alert_blind_no_vote: '🚫 20회 이상 신고되어 블라인드 된 글에는 투표할 수 없습니다.',
+                alert_vote_done: '🎉 투표가 완료되었습니다! (현재 득표수: {votes}표)',
+                alert_login_required: '로그인이 필요합니다.',
+                alert_pi_browser_only: 'Pi 브라우저 환경에서 실행해주세요.',
+                alert_pi_uid_missing: '⚠️ Pi 지갑 UID가 확인되지 않았습니다. Pi 브라우저에서 지갑 연동을 먼저 진행해 주세요.',
+                alert_payment_cancelled: '결제가 취소되었습니다.',
+                alert_payment_error: '결제 처리 중 오류가 발생했습니다: ',
+                alert_01_pi_error: '0.1 PI 결제 중 문제가 발생했습니다. 다시 시도해 주세요.',
+                alert_no_access: '❌ 접근 권한이 없습니다.',
+                alert_already_reported: '⚠️ 이미 신고를 접수한 콘텐츠입니다.',
+                prompt_report_reason: '🚨 신고 사유를 입력해 주세요 (최대 500자):\n1. 음란/불건전\n2. 비방/욕설\n3. 기타',
+                alert_report_recorded: '🚨 신고가 정상적으로 접수되었습니다. (현재 누적: {cur}/20회)',
+                alert_draft_saved_inline: '💾 임시저장되었습니다! 창을 닫았다가 다시 들어와도 이어서 쓸 수 있어요.',
+                alert_draft_saved_studio: '💾 원고가 임시저장되었습니다.\n[크리에이터 스튜디오]에서 언제든 불러올 수 있습니다.',
+                alert_draft_loaded: '📝 임시저장된 원고를 불러왔습니다.',
+                alert_not_voting_phase: '⚠️ 현재는 집필 단계입니다. 투표 기간에만 투표할 수 있습니다.',
+                alert_already_joined_round: '⚠️ 이미 이 회차의 이어쓰기에 참여하셨습니다. 중복 참여는 하실 수 없습니다.',
+                alert_slot_full: '⚠️ 이미 최대 정원({max}명)이 마감되었습니다.',
+                alert_slot_secured: '✅ 1.0 PI 결제 및 슬롯 확보 완료! ({cur}/{max}명 참여 중) 이제 글을 작성해 주세요.',
+                alert_cand_submitted: '🚀 제 {ch}화 후보작이 제출되었습니다!',
+                alert_cand_registered_pi: '🎉 결제 완료! 제 {ch}화 이어쓰기 후보작이 등록되었습니다. (현재 참여: {cur}/{max}명)',
+                alert_series_completed: '🏁 작품이 완결 처리되었습니다!\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다.',
+                alert_next_ch_published: '🚀 제 {ch}화 연재가 성공적으로 등록되었습니다!',
+                alert_first_ch: '첫 번째화입니다.',
+                alert_last_ch: '마지막화입니다.',
+                alert_comment_posted: '💬 댓글이 등록되었습니다!',
+                alert_free_posted: '💬 자유게시판에 글이 등록되었습니다!',
+                alert_notice_posted: '📢 공지사항이 등록되었습니다!',
+                alert_notice_updated: '✏️ 공지사항이 수정되었습니다!',
+                alert_notice_deleted: '🗑️ 공지사항이 삭제되었습니다.',
+                alert_already_rated: '⚠️ 이미 이 작품에 별점을 등록하셨습니다.',
+                alert_followed_writer: '🎉 \'{name}\' 작가님을 팔로우했습니다!\n[나의 구독 활동]에 추가되었습니다.',
+                alert_already_following: '이미 팔로잉 중인 작가님입니다.',
+                alert_archive_purchased: '🎉 \'{title}\' 영구 소장 결제가 완료되었습니다! ({price} PI)\n결제 금액의 95%는 참여 작가진에게 지분율에 따라 정산됩니다.',
+                confirm_clear_alarms: '알림 이력을 모두 삭제하시겠습니까?',
+                confirm_delete_item: '\'{label}\' 항목을 목록에서 삭제하시겠습니까?',
+                confirm_delete_notice: '해당 공지사항을 삭제하시겠습니까?',
+                val_max_chars: '⚠️ {label}은(는) 최대 {max}자 이하로 입력해주세요. (현재 {cur}자)',
+                val_empty_space: '⚠️ {label}에 공백만 입력할 수 없습니다. 내용을 입력해주세요.',
+                val_spam_space: '⚠️ {label}에 과도한 연속 공백이나 줄바꿈 도배가 감지되었습니다. 내용을 정상적으로 정리해주세요.',
+                val_min_chars: '⚠️ {label}은(는) 공백 정리 후 최소 {min}자 이상 작성해주세요. (현재 유효 글자수: {cur}자)'
             },
             en: {
                 nav_home: 'Home',
@@ -2291,7 +2602,605 @@ html, body {
                 badge_relay: 'Relay',
                 badge_original: 'Original',
                 length_short: 'Short',
-                length_long: 'Long'
+                length_long: 'Long',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 All Nations',
+                country_all_works: '🌍 All Nations Works',
+                country_all_short: '🌍 All Nations Works',
+                country_kr: '🇰🇷 Korean',
+                country_kr_short: '🇰🇷 Korean',
+                country_us: '🇺🇸 English',
+                country_us_short: '🇺🇸 English',
+                country_cn: '🇨🇳 Chinese',
+                country_cn_short: '🇨🇳 Chinese',
+                country_es: '🇪🇸 Spanish',
+                country_es_short: '🇪🇸 Spanish',
+                country_vi: '🇻🇳 Vietnamese',
+                country_vi_short: '🇻🇳 Vietnamese',
+                country_id: '🇮🇩 Indonesian',
+                country_id_short: '🇮🇩 Indonesian',
+                fmt_novel_opt: 'Novel',
+                fmt_scenario_opt: 'Scenario / Script',
+                fmt_essay_opt: 'Essay',
+                genre_hist_opt: 'Historical',
+                genre_myst_opt: 'Mystery',
+                genre_scifi_opt: 'Sci-Fi',
+                genre_fant_opt: 'Fantasy',
+                genre_rom_opt: 'Romance',
+                genre_drama_opt: 'Drama',
+                len_short_opt: 'Short (5~10 Chapters)',
+                len_long_opt: 'Long (10+ Chapters)',
+                btn_close: 'Close',
+                btn_save_draft: 'Save Draft',
+                btn_save_draft_icon: '💾 Save Draft',
+                btn_submit: 'Submit',
+                btn_submit_write: '🚀 Submit Continuation',
+                btn_back_list: 'Back to List',
+                btn_back_short: 'Back',
+                btn_edit: 'Edit',
+                btn_delete: 'Delete',
+                btn_read: 'Read',
+                btn_view_arrow: 'View ➔',
+                btn_read_vote_arrow: 'Read & Vote ➔',
+                btn_view_body_arrow: 'Read Content ➔',
+                btn_view_body: 'Read Content',
+                btn_prev_page: '◀ Prev',
+                btn_next_page: 'Next ▶',
+                btn_enter_comment_room: '💬 Enter Story Comment Room',
+                btn_enter_comment_short: '💬 Enter Comment Room',
+                btn_report: '🚨 Report',
+                btn_vote_this: '🗳️ Vote for This Entry',
+                btn_vote_candidate: 'Vote for Candidate 🗳️',
+                btn_vote_disabled: 'Voting Disabled',
+                btn_clear_all: '🗑️ Clear All',
+                modal_studio_title: '🎨 Creator Studio',
+                studio_claimable_label: 'Claimable Earnings:',
+                studio_fee_notice: '💡 A 0.01 PI network fee is deducted upon withdrawal. (Displayed amount is gross earnings)',
+                studio_claim_btn: 'Claim Earnings to Wallet',
+                studio_history_header: '📚 My Relay & Original Series History (Share Status)',
+                studio_draft_header: '📝 Saved Drafts ({count})',
+                modal_sub_title: '📌 My Subscription Activity',
+                sub_following_header: '✨ Following Authors ({count})',
+                sub_voted_header: '🗳️ Active Voted Stories ({count})',
+                sub_series_header: '📚 Subscribed Original Series ({count})',
+                sub_archive_header: '🏛️ Owned Archive Books ({count})',
+                modal_alarm_title: '🔔 Real-time Notifications',
+                modal_admin_title: '⚙️ Master Admin Dashboard',
+                admin_account_label: 'Logged-in Admin:',
+                admin_master_badge: '(Master Access)',
+                admin_platform_card_title: '🏦 Platform Revenue Management (5% Original Fee)',
+                admin_claimable_label: 'Claimable Platform Revenue:',
+                admin_total_earned_label: 'Total Platform Revenue:',
+                admin_total_withdrawn_label: 'Total Withdrawn Amount:',
+                admin_platform_fee_note: '💡 A 0.01 PI network fee is deducted, and funds are sent via A2U to Master Admin (wnalsdud88).',
+                admin_claim_platform_btn: '🏦 Claim Platform Revenue to Wallet',
+                admin_sub_label: '➕ Assign Sub-Admin (Add Pi Username)',
+                admin_sub_placeholder: 'e.g., pioneer_admin01',
+                admin_grant_btn: 'Grant Access',
+                admin_report_section_title: '🚨 Real-time Reports & Blind Management',
+                admin_filter_reported: '🚨 Reported Posts',
+                admin_filter_blind: '🚫 Blinded Posts',
+                modal_prev_title: '📖 Read Story So Far',
+                modal_prev_desc: 'Accumulated chapters adopted up to the current round.',
+                modal_cand_reader_title: 'Read Candidate Entry',
+                modal_comment_title: '💬 Story Comment Room',
+                comment_creator_note: 'ℹ️ <b>ⓒ</b> indicates the original creator of that chapter.',
+                comment_placeholder: 'Leave your thoughts or message (max 500 chars)...',
+                comment_guide_500: 'Max 500 chars (whitespace only not allowed)',
+                comment_submit_btn: 'Post Comment',
+                modal_about_title: '🌊 About Deep Blue Sea',
+                about_vision_heading: '• Motivation & Vision',
+                about_vision_body: 'Even in an era of advanced AI, human imagination and storytelling remain irreplaceable. Deep Blue Sea aims to build a decentralized Web3 ecosystem powered by collective intelligence where anyone can create and be fairly rewarded.',
+                modal_notice_title: '📢 Notices',
+                notice_admin_form_label: '👑 Post Admin Notice (wnalsdud88)',
+                notice_cancel_edit: 'Cancel Edit',
+                notice_title_ph: 'Notice title (max 150 chars)...',
+                notice_content_ph: 'Notice content (max 10,000 chars)...',
+                notice_submit_btn: '📢 Publish Notice',
+                notice_alpha_title: '📌 Alpha Test Notice',
+                notice_alpha_body: 'Deep Blue Sea is currently in Alpha testing. All features operate on <b>PI</b> as we gather user feedback.',
+                contact_heading: '📧 Official Proposals & Inquiries',
+                modal_free_title: '💬 Pioneer Community Board',
+                modal_free_desc: 'A space for writers and readers to freely connect and share ideas.',
+                free_title_ph: 'Enter post title (max 150 chars)...',
+                free_content_ph: 'Enter content (max 4,000 chars)...',
+                free_submit_btn: 'Publish Post',
+                modal_terms_title: '📜 Terms of Service',
+                modal_privacy_title: '🔒 Privacy Policy',
+                modal_archive_ch_title: 'Chapter List',
+                modal_archive_reader_title: 'Read Completed Work',
+                reader_dark_theme: '🌙 Dark Theme',
+                reader_light_theme: '☀️ Light Theme',
+                reader_prev_ch: '◀ Prev Ch',
+                reader_next_ch: 'Next Ch ▶',
+                reader_first_ch: 'First Ch',
+                reader_all_ch_list: 'All Chapters',
+                reader_view_all_on: 'Read All Chapters at Once',
+                reader_view_single_on: 'Switch to Single Chapter View',
+                reader_rate_prompt: '⭐ Please rate this work!',
+                reader_rate_1: '⭐ 1',
+                reader_rate_2: '⭐ 2',
+                reader_rate_3: '⭐ 3',
+                reader_rate_4: '⭐ 4',
+                reader_rate_5: '⭐ 5',
+                reader_other_works: 'Browse Other Works',
+                modal_create_relay_title: 'Start New Story Relay (Free)',
+                label_story_title_150: 'Title (Story Title · Max 150 chars)',
+                ph_enter_title_150: 'Enter title (max 150 chars)...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle (Max 150 chars)',
+                ph_ch1_sub_150: 'Enter Chapter 1 subtitle (max 150 chars)...',
+                label_format: 'Format',
+                label_subgenre: 'Sub-Genre',
+                label_length: 'Length',
+                label_target_length: 'Target Length',
+                guide_short_rule_auto: 'ⓘ Short stories must conclude between Chapters 6–10. (Auto-concludes at Ch. 10)',
+                guide_long_rule: 'ⓘ Long stories can conclude from Chapter 11 onward with no chapter limit.',
+                guide_short_rule: 'ⓘ Short stories must conclude between Chapters 6–10.',
+                guide_short_final_10: 'ⓘ Short stories run up to 10 chapters; adopting this round will complete the story.',
+                guide_short_final_10_pub: 'ⓘ Short stories run up to 10 chapters; publishing this chapter will complete the series.',
+                label_ch1_content_relay: 'Chapter 1 Content (1,000–4,000 chars)',
+                ph_ch1_content_relay: 'Write the opening chapter (1,000–4,000 chars)...',
+                guide_body_1000_4000: 'Min 1,000 – Max 4,000 chars (meaningful text)',
+                btn_create_relay_free: 'Launch Chapter 1 for Free (0 PI)',
+                modal_create_creator_title: 'Start New Original Series (Free)',
+                label_creator_title_150: 'Title (Series Title · Max 150 chars)',
+                ph_creator_title_150: 'Enter series title (max 150 chars)...',
+                label_creator_ch1_content: 'Chapter 1 Content (Free Ep. 1 · 1,000–4,000 chars)',
+                ph_creator_ch1_content: 'Write Chapter 1 content (1,000–4,000 chars)...',
+                btn_create_creator_free: 'Publish Series (0 PI)',
+                modal_writer_title: 'Continuation Studio',
+                label_ch_sub_150: 'Chapter Subtitle (Max 150 chars)',
+                ph_ch_sub_150: 'Enter chapter subtitle (max 150 chars)...',
+                label_my_continuation: 'Write My Continuation (1,000–4,000 chars)',
+                ph_continuation_body: 'Write the next part of the story (1,000–4,000 chars)...',
+                writer_rule_notice: 'ℹ️ <b>Rules:</b> In a vote tie, the <b>earlier submission</b> wins. Entries reaching <b>20 reports</b> are automatically blinded.',
+                check_final_relay: '🏁 Propose this chapter as the Finale',
+                mandatory_final_notice: '🏁 This is the mandatory final chapter.',
+                modal_integrated_title: 'Story Relay Details',
+                inline_write_header: '✍️ Write Continuation',
+                inline_sub_label: 'Subtitle (Max 150 chars)',
+                ph_inline_sub: 'Enter subtitle for this round (max 150 chars)...',
+                inline_body_label: 'Body (1,000–4,000 chars)',
+                modal_vote_title: 'Read Story & Vote Candidates',
+                modal_creator_list_title: 'Series Chapters',
+                btn_continue_creator: '✍️ Write Next Chapter',
+                modal_creator_cont_title: '✍️ Write Next Original Chapter',
+                label_cont_sub_150: 'Chapter Subtitle (Max 150 chars)',
+                check_final_creator: '🏁 Mark this chapter as the Finale',
+                label_cont_body: 'Content (1,000–4,000 chars)',
+                ph_creator_cont_body: 'Continue your story freely (1,000–4,000 chars)...',
+                creator_rule_notice: 'ℹ️ <b>Notice:</b> Content reaching <b>20 reports</b> is automatically blinded.',
+                btn_publish_next_ch: '🚀 Publish Next Chapter (Free)',
+                modal_single_reader_title: 'Chapter Content',
+                js_ch_num: 'Chapter {ch}',
+                js_ch_sub_fmt: 'Ch. {ch}: {title}',
+                js_author_fmt: 'Author: {author}',
+                js_author_short: 'Author: {author}',
+                js_untitled: 'Untitled',
+                js_untitled_sub: 'Untitled Chapter',
+                js_no_title: 'No Title',
+                js_anonymous: 'Anonymous',
+                js_candidate: 'Candidate',
+                js_total_ch_single: '{total} Chs · {author}',
+                js_total_ch_multi: '{total} Chs · {author} +{extra}',
+                js_ch_author_note: '{summary} (Chapter Author: {author})',
+                js_participating: '{cur}/{max} Joined',
+                js_no_alarms: 'No new notifications.',
+                js_deadline_tbd: 'Deadline TBD',
+                js_deadline_ended: '00d 00:00:00 (Ended)',
+                js_deadline_fmt: '⏳ Ends in: {text}',
+                js_time_left: '{d}d {h}h {m}m left',
+                js_period_expired: 'Period Ended',
+                js_status_ongoing: 'Ongoing',
+                js_status_ongoing_ch: 'Ongoing (Ch. {ch})',
+                js_status_completed: 'Completed',
+                js_status_joined: 'Joined',
+                js_status_ch1_created: 'Ch. 1 Created',
+                js_status_ch_won: 'Ch. {ch} Won',
+                js_status_ch_sub: 'Ch. {ch} Submitted',
+                js_status_ch_done: 'Ch. {ch} Submitted',
+                js_status_slot: 'Ch. {ch} Slot Secured',
+                js_share_pending: 'Share Pending',
+                js_share_final: 'Final Share',
+                js_studio_empty: '• No relay participations or original series yet.',
+                js_studio_row: '{icon} {title} ({status} - Share {share})',
+                js_draft_empty: '• No saved drafts.',
+                js_load_draft: 'Load ➔',
+                js_following_empty: '• Not following any authors yet.',
+                js_following_row: '• {name} (New chapter alerts ON)',
+                js_voted_empty: '• No voted relays yet.',
+                js_series_empty: '• No subscribed original series.',
+                js_series_row: '• {name} (Alerts ON)',
+                js_archive_empty: '• No owned archive books.',
+                js_archive_row: '• {title} (Owned Permanently)',
+                js_search_result: '🔎 Results for "<b>{q}</b>": <b>{count}</b>',
+                js_per_page_20: '20 per page',
+                js_pagination_info: 'Total {total} · Page {cur} / {pages} (20 per page)',
+                js_completed_book_title: '[Completed] {title}',
+                js_rating_status: '⭐ Avg Rating: {avg} ({count} votes) — Select your rating',
+                js_rating_status_short: '⭐ Avg Rating: {avg} ({count} votes)',
+                js_rating_saved: '⭐ Rated {score} stars! (Avg: {avg})',
+                js_no_prev_confirmed: 'No confirmed previous chapters yet.',
+                js_no_prev_written: 'No previous chapters written yet.',
+                js_platform_hist_empty: '• No platform revenue or withdrawal history yet.',
+                js_blinded_badge: '🚫 Blinded ({count})',
+                js_report_count: '{count} Reports',
+                js_blinded_tag: '[Blinded]',
+                js_blinded_word: 'Blinded',
+                js_admin_blind_hint: '💡 Entries blinded due to 20+ reports. Click to inspect content in admin view.',
+                js_admin_report_hint: '💡 Entries with 1–19 reports. At 20+ reports, they move to the \'Blinded Posts\' tab.',
+                js_no_blind_posts: 'No blinded posts.',
+                js_no_reported_posts: 'No reported posts.',
+                js_relay_vote_header: '🗳️ [Ch. {ch} Candidate Voting Open] ({cur}/{max})',
+                js_relay_write_header: '✍️ [Ch. {ch} Continuation Open] ({cur}/{max})',
+                js_cand_list_vote: '🗳️ Ch. {ch} Candidates ({count})',
+                js_cand_list_write: '✍️ Active Ch. {ch} Entries ({cur}/{max})',
+                js_writing_in_progress: 'Drafting',
+                js_draft_alert: '✍️ The author is currently drafting this entry. Available to read after final submission.',
+                js_no_candidates_ch: 'No candidates submitted for Chapter {ch} yet.',
+                js_already_submitted_ch: '✅ You already submitted an entry for this chapter',
+                js_join_relay_btn: '💳 Join Continuation (1.0 {unit} · {cur}/{max})',
+                js_cur_votes: 'Current Votes: {votes}',
+                js_read_ch_free: '📖 Read Ch. 1 (Free)',
+                js_read_ch_paid: '📖 Read Ch. {ch} (0.1 {unit})',
+                js_ch_writing_wait: '⏳ Writing Ch. {ch}...',
+                js_preparing: 'Coming Soon',
+                js_no_comments: 'No comments yet. Be the first to comment!',
+                js_no_posts: 'No posts yet.',
+                js_no_notices: 'No notices yet.',
+                js_post_author: 'Author: {author}',
+                js_post_views: 'Views: {views}',
+                js_vote_booth_title: '{title} - Candidate Voting',
+                js_cand_num: 'Candidate #{num}: {title}',
+                js_writer_short: 'Writer: {author}',
+                js_blinded_post_msg: '🚫 Blinded due to 20+ reports',
+                js_excluded_refunded: 'Excluded from prize pool · Refunded',
+                js_comment_room_fmt: '💬 [{title}] Comment Room',
+                js_creator_ch_list_fmt: '\'{title}\' Chapters',
+                js_writer_modal_fmt: '{title} - Ch. {ch} Continuation',
+                js_char_count_min: '{cur} / {max} chars (Min {min})',
+                js_char_count: '{cur} / {max} chars',
+                alert_already_voted: '⚠️ You have already voted in this round! Duplicate votes are not allowed.',
+                alert_blind_no_vote: '🚫 You cannot vote on an entry blinded due to 20+ reports.',
+                alert_vote_done: '🎉 Vote submitted! (Current votes: {votes})',
+                alert_login_required: 'Login required.',
+                alert_pi_browser_only: 'Please run this inside the Pi Browser.',
+                alert_pi_uid_missing: '⚠️ Pi Wallet UID not verified. Please connect your Pi Wallet in Pi Browser first.',
+                alert_payment_cancelled: 'Payment cancelled.',
+                alert_payment_error: 'An error occurred during payment: ',
+                alert_01_pi_error: 'A problem occurred during the 0.1 PI payment. Please try again.',
+                alert_no_access: '❌ Access denied.',
+                alert_already_reported: '⚠️ You have already reported this content.',
+                prompt_report_reason: '🚨 Enter report reason (max 500 chars):\n1. Explicit / Inappropriate\n2. Harassment / Profanity\n3. Other',
+                alert_report_recorded: '🚨 Report submitted. (Total reports: {cur}/20)',
+                alert_draft_saved_inline: '💾 Draft saved! You can continue writing even after closing this window.',
+                alert_draft_saved_studio: '💾 Draft saved.\nYou can load it anytime from [Creator Studio].',
+                alert_draft_loaded: '📝 Saved draft loaded.',
+                alert_not_voting_phase: '⚠️ Currently in the writing phase. You can only vote during the voting period.',
+                alert_already_joined_round: '⚠️ You have already joined this round. Duplicate participation is not allowed.',
+                alert_slot_full: '⚠️ Maximum capacity ({max} writers) has been reached.',
+                alert_slot_secured: '✅ 1.0 PI paid & slot secured! ({cur}/{max} joined) Please write your entry now.',
+                alert_cand_submitted: '🚀 Chapter {ch} candidate submitted!',
+                alert_cand_registered_pi: '🎉 Payment complete! Ch. {ch} candidate registered. ({cur}/{max} joined)',
+                alert_series_completed: '🏁 Series completed!\nIt will remain in Original Series for 3 days for subscribers before moving to Blue Archive.',
+                alert_next_ch_published: '🚀 Chapter {ch} published successfully!',
+                alert_first_ch: 'This is the first chapter.',
+                alert_last_ch: 'This is the last chapter.',
+                alert_comment_posted: '💬 Comment posted!',
+                alert_free_posted: '💬 Post published to Community Board!',
+                alert_notice_posted: '📢 Notice published!',
+                alert_notice_updated: '✏️ Notice updated!',
+                alert_notice_deleted: '🗑️ Notice deleted.',
+                alert_already_rated: '⚠️ You have already rated this work.',
+                alert_followed_writer: '🎉 Following \'{name}\'!\nAdded to [My Subscription Activity].',
+                alert_already_following: 'You are already following this author.',
+                alert_archive_purchased: '🎉 \'{title}\' purchased permanently! ({price} PI)\n95% of the payment is distributed to participating authors by share.',
+                confirm_clear_alarms: 'Delete all notification history?',
+                confirm_delete_item: 'Remove \'{label}\' from the list?',
+                confirm_delete_notice: 'Delete this notice?',
+                val_max_chars: '⚠️ {label} must be {max} chars or fewer. (Current: {cur})',
+                val_empty_space: '⚠️ {label} cannot be whitespace only. Please enter content.',
+                val_spam_space: '⚠️ Excessive consecutive spaces or line breaks detected in {label}. Please format properly.',
+                val_min_chars: '⚠️ {label} must be at least {min} meaningful chars. (Current: {cur})',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 Todos los países (All Nations)',
+                country_all_works: '🌍 Obras de todos los países',
+                country_all_short: '🌍 Todas las obras',
+                country_kr: '🇰🇷 Coreano (Korean)',
+                country_kr_short: '🇰🇷 Coreano',
+                country_us: '🇺🇸 Inglés (English)',
+                country_us_short: '🇺🇸 Inglés',
+                country_cn: '🇨🇳 Chino (Chinese)',
+                country_cn_short: '🇨🇳 Chino',
+                country_es: '🇪🇸 Español (Spanish)',
+                country_es_short: '🇪🇸 Español',
+                country_vi: '🇻🇳 Vietnamita (Vietnamese)',
+                country_vi_short: '🇻🇳 Vietnamita',
+                country_id: '🇮🇩 Indonesio (Indonesian)',
+                country_id_short: '🇮🇩 Indonesio',
+                fmt_novel_opt: 'Novela (Novel)',
+                fmt_scenario_opt: 'Guion (Scenario)',
+                fmt_essay_opt: 'Ensayo (Essay)',
+                genre_hist_opt: 'Histórico (Historical)',
+                genre_myst_opt: 'Misterio (Mystery)',
+                genre_scifi_opt: 'Ciencia Ficción (Sci-Fi)',
+                genre_fant_opt: 'Fantasía (Fantasy)',
+                genre_rom_opt: 'Romance',
+                genre_drama_opt: 'Drama',
+                len_short_opt: 'Corto (5~10 Capítulos)',
+                len_long_opt: 'Largo (10+ Capítulos)',
+                btn_close: 'Cerrar',
+                btn_save_draft: 'Guardar borrador',
+                btn_save_draft_icon: '💾 Guardar borrador',
+                btn_submit: 'Enviar',
+                btn_submit_write: '🚀 Enviar continuación',
+                btn_back_list: 'Volver a la lista',
+                btn_back_short: 'Volver',
+                btn_edit: 'Editar',
+                btn_delete: 'Eliminar',
+                btn_read: 'Leer',
+                btn_view_arrow: 'Ver ➔',
+                btn_read_vote_arrow: 'Leer y votar ➔',
+                btn_view_body_arrow: 'Ver contenido ➔',
+                btn_view_body: 'Ver contenido',
+                btn_prev_page: '◀ Anterior',
+                btn_next_page: 'Siguiente ▶',
+                btn_enter_comment_room: '💬 Entrar a la sala de comentarios',
+                btn_enter_comment_short: '💬 Entrar a comentarios',
+                btn_report: '🚨 Reportar',
+                btn_vote_this: '🗳️ Votar por esta obra',
+                btn_vote_candidate: 'Votar por candidato 🗳️',
+                btn_vote_disabled: 'Votación desactivada',
+                btn_clear_all: '🗑️ Borrar todo',
+                modal_studio_title: '🎨 Estudio de Creadores',
+                studio_claimable_label: 'Saldo disponible (Claimable):',
+                studio_fee_notice: '💡 Se deduce una tarifa de red de 0.01 PI al retirar. (El monto mostrado es bruto)',
+                studio_claim_btn: 'Retirar ganancias a la billetera',
+                studio_history_header: '📚 Mi historial de relevos y series originales',
+                studio_draft_header: '📝 Borradores guardados ({count})',
+                modal_sub_title: '📌 Mi actividad de suscripción',
+                sub_following_header: '✨ Autores seguidos ({count})',
+                sub_voted_header: '🗳️ Historias votadas ({count})',
+                sub_series_header: '📚 Series originales suscritas ({count})',
+                sub_archive_header: '📚 Libros de archivo adquiridos ({count})',
+                modal_alarm_title: '🔔 Notificaciones en tiempo real',
+                modal_admin_title: '⚙️ Panel de Administración',
+                admin_account_label: 'Cuenta de administrador:',
+                admin_master_badge: '(Acceso Maestro)',
+                admin_platform_card_title: '🏦 Gestión de ingresos de la plataforma (5%)',
+                admin_claimable_label: 'Ingresos disponibles:',
+                admin_total_earned_label: 'Ingresos totales acumulados:',
+                admin_total_withdrawn_label: 'Total retirado:',
+                admin_platform_fee_note: '💡 Se deduce 0.01 PI de tarifa y se envía vía A2U al administrador (wnalsdud88).',
+                admin_claim_platform_btn: '🏦 Retirar ingresos de plataforma',
+                admin_sub_label: '➕ Asignar subadministrador (ID de Pi)',
+                admin_sub_placeholder: 'ej.: pioneer_admin01',
+                admin_grant_btn: 'Conceder',
+                admin_report_section_title: '🚨 Gestión de reportes y bloqueos',
+                admin_filter_reported: '🚨 Reportados',
+                admin_filter_blind: '🚫 Ocultos',
+                modal_prev_title: '📖 Leer historia anterior',
+                modal_prev_desc: 'Capítulos acumulados hasta la ronda actual.',
+                modal_cand_reader_title: 'Leer obra candidata',
+                modal_comment_title: '💬 Sala de comentarios',
+                comment_creator_note: 'ℹ️ <b>ⓒ</b> indica el autor original (Creator) de ese capítulo.',
+                comment_placeholder: 'Deja tu comentario o mensaje (máx. 500 caracteres)...',
+                comment_guide_500: 'Máx. 500 caracteres (sin solo espacios)',
+                comment_submit_btn: 'Publicar comentario',
+                modal_about_title: '🌊 Acerca de Deep Blue Sea',
+                about_vision_heading: '• Motivación y Visión',
+                about_vision_body: 'Incluso en la era de la IA avanzada, la imaginación humana es irremplazable. Deep Blue Sea busca crear un ecosistema Web3 descentralizado impulsado por la inteligencia colectiva donde todos puedan crear y ser recompensados justamente.',
+                modal_notice_title: '📢 Avisos (Notice)',
+                notice_admin_form_label: '👑 Publicar aviso de administrador',
+                notice_cancel_edit: 'Cancelar edición',
+                notice_title_ph: 'Título del aviso (máx. 150 caracteres)...',
+                notice_content_ph: 'Contenido del aviso (máx. 10,000 caracteres)...',
+                notice_submit_btn: '📢 Publicar aviso',
+                notice_alpha_title: '📌 Aviso de prueba Alfa',
+                notice_alpha_body: 'Deep Blue Sea está en fase de prueba Alfa; todas las funciones operan con <b>PI</b> mientras recopilamos comentarios.',
+                contact_heading: '📧 Correo oficial de consultas',
+                modal_free_title: '💬 Foro Libre Pioneer',
+                modal_free_desc: 'Un espacio para que escritores y lectores compartan ideas libremente.',
+                free_title_ph: 'Ingresa el título (máx. 150 caracteres)...',
+                free_content_ph: 'Ingresa el contenido (máx. 4,000 caracteres)...',
+                free_submit_btn: 'Publicar',
+                modal_terms_title: '📜 Términos de servicio',
+                modal_privacy_title: '🔒 Política de privacidad',
+                modal_archive_ch_title: 'Lista de capítulos',
+                modal_archive_reader_title: 'Leer obra completa',
+                reader_dark_theme: '🌙 Tema oscuro',
+                reader_light_theme: '☀️ Tema claro',
+                reader_prev_ch: '◀ Cap. ant.',
+                reader_next_ch: 'Cap. sig. ▶',
+                reader_first_ch: 'Inicio',
+                reader_all_ch_list: 'Todos los cap.',
+                reader_view_all_on: 'Leer todos los capítulos',
+                reader_view_single_on: 'Cambiar a vista por capítulo',
+                reader_rate_prompt: '⭐ ¡Califica esta obra!',
+                reader_rate_1: '⭐ 1',
+                reader_rate_2: '⭐ 2',
+                reader_rate_3: '⭐ 3',
+                reader_rate_4: '⭐ 4',
+                reader_rate_5: '⭐ 5',
+                reader_other_works: 'Ver otras obras',
+                modal_create_relay_title: 'Crear nuevo relevo de historia (Gratis)',
+                label_story_title_150: 'Title (Título de la obra · Máx. 150)',
+                ph_enter_title_150: 'Ingresa el título (máx. 150)...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle (Subtítulo Cap. 1 · Máx. 150)',
+                ph_ch1_sub_150: 'Ingresa subtítulo del Cap. 1 (máx. 150)...',
+                label_format: 'Format (Formato)',
+                label_subgenre: 'Sub-Genre (Subgénero)',
+                label_length: 'Length (Extensión)',
+                label_target_length: 'Length (Extensión objetivo)',
+                guide_short_rule_auto: 'ⓘ Las historias cortas deben concluir entre los cap. 6 y 10.',
+                guide_long_rule: 'ⓘ Las historias largas pueden concluir desde el cap. 11 sin límite.',
+                guide_short_rule: 'ⓘ Las historias cortas deben concluir entre los cap. 6 y 10.',
+                guide_short_final_10: 'ⓘ Las historias cortas tienen hasta 10 capítulos; esta ronda completará la obra.',
+                guide_short_final_10_pub: 'ⓘ Las historias cortas tienen hasta 10 capítulos; publicar este capítulo completará la serie.',
+                label_ch1_content_relay: 'Chapter 1 Content (Contenido Cap. 1 · 1,000–4,000)',
+                ph_ch1_content_relay: 'Escribe el primer capítulo (1,000–4,000 caracteres)...',
+                guide_body_1000_4000: 'Mín. 1,000 – Máx. 4,000 caracteres',
+                btn_create_relay_free: 'Crear Capítulo 1 gratis (0 PI)',
+                modal_create_creator_title: 'Iniciar nueva serie original (Gratis)',
+                label_creator_title_150: 'Title (Título · Máx. 150 caracteres)',
+                ph_creator_title_150: 'Ingresa el título de la serie (máx. 150)...',
+                label_creator_ch1_content: 'Chapter 1 Content (Cap. 1 Gratis · 1,000–4,000)',
+                ph_creator_ch1_content: 'Escribe el contenido del Cap. 1 (1,000–4,000)...',
+                btn_create_creator_free: 'Publicar serie (0 PI)',
+                modal_writer_title: 'Estudio de continuación',
+                label_ch_sub_150: 'Chapter Subtitle (Subtítulo · Máx. 150)',
+                ph_ch_sub_150: 'Ingresa subtítulo del capítulo (máx. 150)...',
+                label_my_continuation: 'Escribe tu continuación (1,000–4,000)',
+                ph_continuation_body: 'Escribe la continuación de la historia (1,000–4,000)...',
+                writer_rule_notice: 'ℹ️ <b>Reglas:</b> En caso de empate, gana la <b>obra enviada primero</b>. Con <b>20 reportes</b> se oculta automáticamente.',
+                check_final_relay: '🏁 Proponer este capítulo como final',
+                mandatory_final_notice: '🏁 Este es el capítulo final obligatorio.',
+                modal_integrated_title: 'Detalles del relevo',
+                inline_write_header: '✍️ Escribir continuación',
+                inline_sub_label: 'Subtítulo (Máx. 150)',
+                ph_inline_sub: 'Ingresa subtítulo de esta ronda (máx. 150)...',
+                inline_body_label: 'Contenido (1,000–4,000)',
+                modal_vote_title: 'Leer historia y votar candidatos',
+                modal_creator_list_title: 'Capítulos de la serie',
+                btn_continue_creator: '✍️ Escribir siguiente capítulo',
+                modal_creator_cont_title: '✍️ Escribir siguiente capítulo original',
+                label_cont_sub_150: 'Chapter Subtitle (Subtítulo · Máx. 150)',
+                check_final_creator: '🏁 Marcar este capítulo como final',
+                label_cont_body: 'Content (Contenido · 1,000–4,000)',
+                ph_creator_cont_body: 'Continúa tu historia libremente (1,000–4,000)...',
+                creator_rule_notice: 'ℹ️ <b>Aviso:</b> El contenido con <b>20 reportes</b> se oculta automáticamente.',
+                btn_publish_next_ch: '🚀 Publicar siguiente capítulo (Gratis)',
+                modal_single_reader_title: 'Contenido del capítulo',
+                js_ch_num: 'Capítulo {ch}',
+                js_ch_sub_fmt: 'Cap. {ch}: {title}',
+                js_author_fmt: 'Autor: {author}',
+                js_author_short: 'Autor: {author}',
+                js_untitled: 'Sin título',
+                js_untitled_sub: 'Subtítulo sin título',
+                js_no_title: 'Sin título',
+                js_anonymous: 'Anónimo',
+                js_candidate: 'Candidato',
+                js_total_ch_single: 'Total {total} cap. · {author}',
+                js_total_ch_multi: 'Total {total} cap. · {author} y {extra} más',
+                js_ch_author_note: '{summary} (Autor del cap.: {author})',
+                js_participating: '{cur}/{max} Participando',
+                js_no_alarms: 'No hay notificaciones nuevas.',
+                js_deadline_tbd: 'Fecha límite por definir',
+                js_deadline_ended: '00d 00:00:00 (Cerrado)',
+                js_deadline_fmt: '⏳ Cierra en: {text}',
+                js_time_left: 'Quedan {d}d {h}h {m}m',
+                js_period_expired: 'Período finalizado',
+                js_status_ongoing: 'En curso',
+                js_status_ongoing_ch: 'En curso (Cap. {ch})',
+                js_status_completed: 'Completado',
+                js_status_joined: 'Participando',
+                js_status_ch1_created: 'Cap. 1 creado',
+                js_status_ch_won: 'Cap. {ch} ganador',
+                js_status_ch_sub: 'Cap. {ch} enviado',
+                js_status_ch_done: 'Cap. {ch} enviado',
+                js_status_slot: 'Cupo Cap. {ch} asegurado',
+                js_share_pending: 'Participación pendiente',
+                js_share_final: 'Participación final',
+                js_studio_empty: '• Aún no has participado en relevos ni series originales.',
+                js_studio_row: '{icon} {title} ({status} - Part. {share})',
+                js_draft_empty: '• No hay borradores guardados.',
+                js_load_draft: 'Cargar ➔',
+                js_following_empty: '• Aún no sigues a ningún autor.',
+                js_following_row: '• {name} (Alertas de capítulo activadas)',
+                js_voted_empty: '• Aún no has votado en ningún relevo.',
+                js_series_empty: '• No estás suscrito a series originales.',
+                js_series_row: '• {name} (Recibiendo alertas)',
+                js_archive_empty: '• No tienes libros de archivo adquiridos.',
+                js_archive_row: '• {title} (Propiedad permanente)',
+                js_search_result: '🔎 Resultados de "<b>{q}</b>": <b>{count}</b>',
+                js_per_page_20: '20 por página',
+                js_pagination_info: 'Total {total} · Pág. {cur} / {pages} (20 por pág.)',
+                js_completed_book_title: '[Libro completo] {title}',
+                js_rating_status: '⭐ Calificación promedio: {avg} ({count} votos) — Elige estrellas',
+                js_rating_status_short: '⭐ Calificación promedio: {avg} ({count} votos)',
+                js_rating_saved: '⭐ ¡Calificación de {score} estrellas guardada! (Prom. {avg})',
+                js_no_prev_confirmed: 'Aún no hay capítulos anteriores confirmados.',
+                js_no_prev_written: 'Aún no hay capítulos anteriores escritos.',
+                js_platform_hist_empty: '• Aún no hay historial de ingresos o retiros.',
+                js_blinded_badge: '🚫 Oculto ({count})',
+                js_report_count: '{count} Reportes',
+                js_blinded_tag: '[Oculto]',
+                js_blinded_word: 'Oculto',
+                js_admin_blind_hint: '💡 Lista de publicaciones ocultas por acumular 20+ reportes. Haz clic para ver el contenido.',
+                js_admin_report_hint: '💡 Publicaciones con 1–19 reportes. Con 20+ pasan a la pestaña \'Ocultos\'.',
+                js_no_blind_posts: 'No hay publicaciones ocultas.',
+                js_no_reported_posts: 'No hay publicaciones reportadas.',
+                js_relay_vote_header: '🗳️ [Votación Cap. {ch} en curso] ({cur}/{max})',
+                js_relay_write_header: '✍️ [Continuación Cap. {ch} abierta] ({cur}/{max})',
+                js_cand_list_vote: '🗳️ Candidatos Cap. {ch} ({count})',
+                js_cand_list_write: '✍️ Participantes actuales Cap. {ch} ({cur}/{max})',
+                js_writing_in_progress: 'Escribiendo',
+                js_draft_alert: '✍️ El autor está redactando este borrador. Podrá leerse tras su envío final.',
+                js_no_candidates_ch: 'Aún no hay candidatos para el Capítulo {ch}.',
+                js_already_submitted_ch: '✅ Ya enviaste una obra para este capítulo',
+                js_join_relay_btn: '💳 Unirse a continuación (1.0 {unit} · {cur}/{max})',
+                js_cur_votes: 'Votos actuales: {votes}',
+                js_read_ch_free: '📖 Leer Cap. 1 (Gratis)',
+                js_read_ch_paid: '📖 Leer Cap. {ch} (0.1 {unit})',
+                js_ch_writing_wait: '⏳ Escribiendo Cap. {ch}...',
+                js_preparing: 'Próximamente',
+                js_no_comments: 'Aún no hay comentarios. ¡Sé el primero en comentar!',
+                js_no_posts: 'No hay publicaciones.',
+                js_no_notices: 'No hay avisos.',
+                js_post_author: 'Autor: {author}',
+                js_post_views: 'Vistas: {views}',
+                js_vote_booth_title: '{title} - Votación de candidatos',
+                js_cand_num: 'Candidato #{num}: {title}',
+                js_writer_short: 'Autor: {author}',
+                js_blinded_post_msg: '🚫 Oculto por acumular 20+ reportes',
+                js_excluded_refunded: 'Excluido del pozo · Reembolsado',
+                js_comment_room_fmt: '💬 [{title}] Sala de comentarios',
+                js_creator_ch_list_fmt: 'Capítulos de \'{title}\'',
+                js_writer_modal_fmt: '{title} - Continuación Cap. {ch}',
+                js_char_count_min: '{cur} / {max} caracteres (Mín. {min})',
+                js_char_count: '{cur} / {max} caracteres',
+                alert_already_voted: '⚠️ Ya votaste en esta ronda. No se permiten votos duplicados.',
+                alert_blind_no_vote: '🚫 No puedes votar por una obra oculta por 20+ reportes.',
+                alert_vote_done: '🎉 ¡Voto registrado! (Votos actuales: {votes})',
+                alert_login_required: 'Inicio de sesión requerido.',
+                alert_pi_browser_only: 'Por favor, ejecútalo en el navegador Pi.',
+                alert_pi_uid_missing: '⚠️ UID de billetera Pi no verificado. Conecta tu billetera en Pi Browser primero.',
+                alert_payment_cancelled: 'Pago cancelado.',
+                alert_payment_error: 'Ocurrió un error al procesar el pago: ',
+                alert_01_pi_error: 'Hubo un problema con el pago de 0.1 PI. Inténtalo de nuevo.',
+                alert_no_access: '❌ Acceso denegado.',
+                alert_already_reported: '⚠️ Ya reportaste este contenido.',
+                prompt_report_reason: '🚨 Ingresa el motivo del reporte (máx. 500):\n1. Explícito / Inapropiado\n2. Acoso / Insultos\n3. Otro',
+                alert_report_recorded: '🚨 Reporte enviado correctamente. (Total: {cur}/20)',
+                alert_draft_saved_inline: '💾 ¡Borrador guardado! Puedes seguir escribiendo más tarde.',
+                alert_draft_saved_studio: '💾 Borrador guardado.\nPuedes cargarlo en [Estudio de Creadores].',
+                alert_draft_loaded: '📝 Borrador guardado cargado.',
+                alert_not_voting_phase: '⚠️ Actualmente en fase de escritura. Solo puedes votar en el período de votación.',
+                alert_already_joined_round: '⚠️ Ya participaste en esta ronda. No se permite participar dos veces.',
+                alert_slot_full: '⚠️ Se alcanzó el cupo máximo ({max} participantes).',
+                alert_slot_secured: '✅ ¡Pago de 1.0 PI y cupo asegurados! ({cur}/{max} unidos) Ya puedes escribir.',
+                alert_cand_submitted: '🚀 ¡Candidato del Capítulo {ch} enviado!',
+                alert_cand_registered_pi: '🎉 ¡Pago completado! Candidato Cap. {ch} registrado. ({cur}/{max} unidos)',
+                alert_series_completed: '🏁 ¡Serie completada!\nPermanecerá 3 días en Series Originales antes de pasar al Archivo Azul.',
+                alert_next_ch_published: '🚀 ¡Capítulo {ch} publicado con éxito!',
+                alert_first_ch: 'Este es el primer capítulo.',
+                alert_last_ch: 'Este es el último capítulo.',
+                alert_comment_posted: '💬 ¡Comentario publicado!',
+                alert_free_posted: '💬 ¡Publicación creada en el foro!',
+                alert_notice_posted: '📢 ¡Aviso publicado!',
+                alert_notice_updated: '✏️ ¡Aviso actualizado!',
+                alert_notice_deleted: '🗑️ Aviso eliminado.',
+                alert_already_rated: '⚠️ Ya calificaste esta obra.',
+                alert_followed_writer: '🎉 ¡Siguiendo a \'{name}\'!\nAñadido a [Mi actividad de suscripción].',
+                alert_already_following: 'Ya sigues a este autor.',
+                alert_archive_purchased: '🎉 ¡Compra permanente de \'{title}\' completada! ({price} PI)\nEl 95% se reparte entre los autores participantes.',
+                confirm_clear_alarms: '¿Eliminar todo el historial de notificaciones?',
+                confirm_delete_item: '¿Eliminar \'{label}\' de la lista?',
+                confirm_delete_notice: '¿Eliminar este aviso?',
+                val_max_chars: '⚠️ {label} debe tener máximo {max} caracteres. (Actual: {cur})',
+                val_empty_space: '⚠️ {label} no puede contener solo espacios.',
+                val_spam_space: '⚠️ Se detectaron espacios o saltos de línea excesivos en {label}.',
+                val_min_chars: '⚠️ {label} debe tener al menos {min} caracteres válidos. (Actual: {cur})'
             },
             'zh-CN': {
                 nav_home: '首页',
@@ -2415,7 +3324,306 @@ html, body {
                 badge_relay: '接龙',
                 badge_original: '原创',
                 length_short: '短篇',
-                length_long: '长篇'
+                length_long: '长篇',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 全部国家 (All Nations)',
+                country_all_works: '🌍 全部国家作品 (All Nations)',
+                country_all_short: '🌍 全部国家作品',
+                country_kr: '🇰🇷 韩语 (Korean)',
+                country_kr_short: '🇰🇷 韩语',
+                country_us: '🇺🇸 英语 (English)',
+                country_us_short: '🇺🇸 英语',
+                country_cn: '🇨🇳 中文 (Chinese)',
+                country_cn_short: '🇨🇳 中文',
+                country_es: '🇪🇸 西班牙语 (Spanish)',
+                country_es_short: '🇪🇸 西班牙语',
+                country_vi: '🇻🇳 越南语 (Vietnamese)',
+                country_vi_short: '🇻🇳 越南语',
+                country_id: '🇮🇩 印度尼西亚语 (Indonesian)',
+                country_id_short: '🇮🇩 印度尼西亚语',
+                fmt_novel_opt: '小说 (Novel)',
+                fmt_scenario_opt: '剧本 (Scenario)',
+                fmt_essay_opt: '散文/随笔 (Essay)',
+                genre_hist_opt: '历史 (Historical)',
+                genre_myst_opt: '推理 (Mystery)',
+                genre_scifi_opt: '科幻 (Sci-Fi)',
+                genre_fant_opt: '奇幻 (Fantasy)',
+                genre_rom_opt: '言情/浪漫 (Romance)',
+                genre_drama_opt: '剧情 (Drama)',
+                len_short_opt: '短篇 (5~10章)',
+                len_long_opt: '长篇 (10+章)',
+                btn_close: '关闭',
+                btn_save_draft: '保存草稿',
+                btn_save_draft_icon: '💾 保存草稿',
+                btn_submit: '提交',
+                btn_submit_write: '🚀 提交续写作品',
+                btn_back_list: '返回列表',
+                btn_back_short: '返回列表',
+                btn_edit: '编辑',
+                btn_delete: '删除',
+                btn_read: '阅读',
+                btn_view_arrow: '查看 ➔',
+                btn_read_vote_arrow: '阅读·投票 ➔',
+                btn_view_body_arrow: '查看正文 ➔',
+                btn_view_body: '查看正文',
+                btn_prev_page: '◀ 上一页',
+                btn_next_page: '下一页 ▶',
+                btn_enter_comment_room: '💬 进入作品评论交流室',
+                btn_enter_comment_short: '💬 进入评论交流室',
+                btn_report: '🚨 举报',
+                btn_vote_this: '🗳️ 投票给此作品',
+                btn_vote_candidate: '投票给此候选 🗳️',
+                btn_vote_disabled: '投票已禁用',
+                btn_clear_all: '🗑️ 全部清空',
+                modal_studio_title: '🎨 创作者工作室 (Creator Studio)',
+                studio_claimable_label: '可提现结算金额 (Claimable):',
+                studio_fee_notice: '💡 提现时将扣除 0.01 PI 网络手续费。（显示金额为总收益）',
+                studio_claim_btn: '提现收益至钱包 (Claim)',
+                studio_history_header: '📚 我参与的接龙与原创连载记录（份额现状）',
+                studio_draft_header: '📝 草稿箱 ({count}篇)',
+                modal_sub_title: '📌 我的订阅动态 (Subscription Activity)',
+                sub_following_header: '✨ 关注的作家 ({count}位)',
+                sub_voted_header: '🗳️ 参与投票的作品 ({count}篇)',
+                sub_series_header: '📚 订阅的原创系列 ({count}部)',
+                sub_archive_header: '🏛️ 收藏的档案馆图书 ({count}本)',
+                modal_alarm_title: '🔔 实时通知动态 (Notifications)',
+                modal_admin_title: '⚙️ 管理员控制台 (Master Admin)',
+                admin_account_label: '当前管理员账号:',
+                admin_master_badge: '(最高权限)',
+                admin_platform_card_title: '🏦 平台收益管理（原创系列手续费 5%）',
+                admin_claimable_label: '可提现平台收益:',
+                admin_total_earned_label: '累计平台总收益:',
+                admin_total_withdrawn_label: '累计已提现金额:',
+                admin_platform_fee_note: '💡 提现时扣除 0.01 PI 网络手续费，并通过 A2U 转入主管理员 (wnalsdud88) 钱包。',
+                admin_claim_platform_btn: '🏦 提现平台收益至钱包 (Claim)',
+                admin_sub_label: '➕ 指定子管理员（添加 Pi 用户名）',
+                admin_sub_placeholder: '例如: pioneer_admin01',
+                admin_grant_btn: '授予权限',
+                admin_report_section_title: '🚨 实时举报与屏蔽管理列表',
+                admin_filter_reported: '🚨 被举报内容',
+                admin_filter_blind: '🚫 已屏蔽内容',
+                modal_prev_title: '📖 查看已连载故事',
+                modal_prev_desc: '截至当前回合前已采纳连载的累计正文。',
+                modal_cand_reader_title: '阅读候选作品正文',
+                modal_comment_title: '💬 作品评论交流室',
+                comment_creator_note: 'ℹ️ 标注 <b>ⓒ</b> 的账号为该章节的原作者 (Creator)。',
+                comment_placeholder: '请留下您的读后感或交流留言（最多500字）...',
+                comment_guide_500: '最多500字（不可仅输入空格）',
+                comment_submit_btn: '发表评论',
+                modal_about_title: '🌊 关于 Deep Blue Sea',
+                about_vision_heading: '• 创作初衷与愿景',
+                about_vision_body: '即使在AI高度发达的时代，人类独特的想象力与叙事能力依然不可替代。Deep Blue Sea 致力于利用集体智慧，打造人人皆可参与创作并获得公平回报的去中心化 Web3 生态系统。',
+                modal_notice_title: '📢 公告栏 (Notice)',
+                notice_admin_form_label: '👑 管理员发布公告 (wnalsdud88)',
+                notice_cancel_edit: '取消编辑',
+                notice_title_ph: '公告标题（最多150字）...',
+                notice_content_ph: '公告正文（最多10,000字）...',
+                notice_submit_btn: '📢 发布公告',
+                notice_alpha_title: '📌 Alpha 测试说明',
+                notice_alpha_body: '目前 Deep Blue Sea 处于 Alpha 测试阶段，所有功能均基于 <b>PI</b> 运行，并持续收集用户反馈。',
+                contact_heading: '📧 官方建议与咨询邮箱',
+                modal_free_title: '💬 先锋自由交流区',
+                modal_free_desc: '作家与读者自由交流、分享观点的空间。',
+                free_title_ph: '请输入帖子标题（最多150字）...',
+                free_content_ph: '请输入内容（最多4,000字）...',
+                free_submit_btn: '发布帖子',
+                modal_terms_title: '📜 服务条款',
+                modal_privacy_title: '🔒 隐私政策',
+                modal_archive_ch_title: '章节目录',
+                modal_archive_reader_title: '阅读完结作品章节',
+                reader_dark_theme: '🌙 深色主题',
+                reader_light_theme: '☀️ 浅色主题',
+                reader_prev_ch: '◀ 上一章',
+                reader_next_ch: '下一章 ▶',
+                reader_first_ch: '回到第一章',
+                reader_all_ch_list: '查看全部目录',
+                reader_view_all_on: '一次性阅读全部章节',
+                reader_view_single_on: '切换为单章阅读模式',
+                reader_rate_prompt: '⭐ 请为本作品评分！',
+                reader_rate_1: '⭐ 1分',
+                reader_rate_2: '⭐ 2分',
+                reader_rate_3: '⭐ 3分',
+                reader_rate_4: '⭐ 4分',
+                reader_rate_5: '⭐ 5分',
+                reader_other_works: '浏览其他作品',
+                modal_create_relay_title: '创建新故事接龙（免费）',
+                label_story_title_150: 'Title（作品总标题 · 最多150字）',
+                ph_enter_title_150: '请输入标题（最多150字）...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle（第1章小标题 · 最多150字）',
+                ph_ch1_sub_150: '请输入第1章小标题（最多150字）...',
+                label_format: 'Format（作品体裁）',
+                label_subgenre: 'Sub-Genre（细分类型）',
+                label_length: 'Length（篇幅分类）',
+                label_target_length: 'Length（目标连载篇幅）',
+                guide_short_rule_auto: 'ⓘ 短篇须在第6~10章之间完结。（达到第10章自动完结）',
+                guide_long_rule: 'ⓘ 长篇可从第11章起完结，无上限章数限制。',
+                guide_short_rule: 'ⓘ 短篇须在第6~10章之间完结。',
+                guide_short_final_10: 'ⓘ 短篇最多连载10章，本章采纳后作品即告完结。',
+                guide_short_final_10_pub: 'ⓘ 短篇最多连载10章，发布本章后作品即告完结。',
+                label_ch1_content_relay: 'Chapter 1 Content（首章正文 · 1,000~4,000字）',
+                ph_ch1_content_relay: '请撰写第一章故事（1,000 ~ 4,000字）...',
+                guide_body_1000_4000: '最少 1,000 字 ~ 最多 4,000 字（按有效内容计）',
+                btn_create_relay_free: '免费创建首章 (0 PI)',
+                modal_create_creator_title: '开启新原创系列连载（免费）',
+                label_creator_title_150: 'Title（作品标题 · 最多150字）',
+                ph_creator_title_150: '请输入作品标题（最多150字）...',
+                label_creator_ch1_content: 'Chapter 1 Content（第1章正文 - 首章免费 · 1,000~4,000字）',
+                ph_creator_ch1_content: '请输入第1章内容（1,000 ~ 4,000字）...',
+                btn_create_creator_free: '发布连载作品 (0 PI)',
+                modal_writer_title: '续写工作室',
+                label_ch_sub_150: 'Chapter Subtitle（本章小标题 · 最多150字）',
+                ph_ch_sub_150: '请输入章节小标题（最多150字）...',
+                label_my_continuation: '撰写我的续写内容（1,000~4,000字）',
+                ph_continuation_body: '请撰写接下来的故事（1,000 ~ 4,000字）...',
+                writer_rule_notice: 'ℹ️ <b>参与说明：</b> 投票平局时优先采纳<b>先提交的候选作</b>；累计达到 <b>20次举报</b> 将自动屏蔽。',
+                check_final_relay: '🏁 提议将本章作为最终章（完结）',
+                mandatory_final_notice: '🏁 本章为最终完结章节。',
+                modal_integrated_title: '故事接龙详情',
+                inline_write_header: '✍️ 撰写续写',
+                inline_sub_label: '小标题（最多150字）',
+                ph_inline_sub: '请输入本回合小标题（最多150字）...',
+                inline_body_label: '正文（1,000~4,000字）',
+                modal_vote_title: '阅读故事与候选投票',
+                modal_creator_list_title: '作品章节列表',
+                btn_continue_creator: '✍️ 连载下一章',
+                modal_creator_cont_title: '✍️ 撰写原创下一章',
+                label_cont_sub_150: 'Chapter Subtitle（章节小标题 · 最多150字）',
+                check_final_creator: '🏁 将本章设为最终章（完结）',
+                label_cont_body: 'Content（章节正文 · 1,000~4,000字）',
+                ph_creator_cont_body: '请自由继续撰写您的故事（1,000 ~ 4,000字）...',
+                creator_rule_notice: 'ℹ️ <b>连载说明：</b> 累计达到 <b>20次举报</b> 将自动屏蔽。',
+                btn_publish_next_ch: '🚀 发布下一章连载（免费）',
+                modal_single_reader_title: '章节正文',
+                js_ch_num: '第 {ch} 章',
+                js_ch_sub_fmt: '第 {ch} 章 : {title}',
+                js_author_fmt: '作者 : {author}',
+                js_author_short: '作者: {author}',
+                js_untitled: '无题',
+                js_untitled_sub: '无题小标题',
+                js_no_title: '无标题',
+                js_anonymous: '匿名',
+                js_candidate: '候选作',
+                js_total_ch_single: '共 {total} 章 · {author}',
+                js_total_ch_multi: '共 {total} 章 · {author} 等 {extra} 人',
+                js_ch_author_note: '{summary}（本章作者: {author}）',
+                js_participating: '{cur}/{max} 参与中',
+                js_no_alarms: '暂无新的实时通知。',
+                js_deadline_tbd: '截止待定',
+                js_deadline_ended: '00天 00:00:00 (已截止)',
+                js_deadline_fmt: '⏳ 截止: {text}',
+                js_time_left: '剩余 {d}天 {h}小时 {m}分',
+                js_period_expired: '已截止',
+                js_status_ongoing: '连载中',
+                js_status_ongoing_ch: '连载中（第{ch}章）',
+                js_status_completed: '已完结',
+                js_status_joined: '已参与写作',
+                js_status_ch1_created: '创建第1章',
+                js_status_ch_won: '第 {ch} 章当选',
+                js_status_ch_sub: '第 {ch} 章已提交',
+                js_status_ch_done: '第 {ch} 章提交完成',
+                js_status_slot: '锁定第 {ch} 章名额',
+                js_share_pending: '份额计算中',
+                js_share_final: '完结份额',
+                js_studio_empty: '• 暂无参与的接龙或连载中的原创作品。',
+                js_studio_row: '{icon} {title}（{status} - 份额 {share}）',
+                js_draft_empty: '• 暂无草稿。',
+                js_load_draft: '载入 ➔',
+                js_following_empty: '• 暂无关注的作家。',
+                js_following_row: '• {name}（新章节提醒已开启）',
+                js_voted_empty: '• 暂无参与投票的接龙。',
+                js_series_empty: '• 暂无订阅的原创系列。',
+                js_series_row: '• {name}（接收提醒中）',
+                js_archive_empty: '• 暂无收藏的档案馆图书。',
+                js_archive_row: '• {title}（永久收藏）',
+                js_search_result: '🔎 "<b>{q}</b>" 搜索结果：<b>{count}条</b>',
+                js_per_page_20: '每页 20 条',
+                js_pagination_info: '共 {total} 条 · 第 {cur} / {pages} 页（每页20条）',
+                js_completed_book_title: '[完结图书] {title}',
+                js_rating_status: '⭐ 当前平均评分：{avg}分（{count}人参与）— 请选择评分',
+                js_rating_status_short: '⭐ 当前平均评分：{avg}分（{count}人参与）',
+                js_rating_saved: '⭐ 已提交 {score} 分评价！（平均 {avg} 分）',
+                js_no_prev_confirmed: '暂无已确定的前序章节内容。',
+                js_no_prev_written: '暂无已撰写的前序章节内容。',
+                js_platform_hist_empty: '• 暂无平台收益累计/提现记录。',
+                js_blinded_badge: '🚫 已屏蔽 ({count}次)',
+                js_report_count: '举报 {count}次',
+                js_blinded_tag: '[已屏蔽]',
+                js_blinded_word: '已屏蔽',
+                js_admin_blind_hint: '💡 累计举报达20次以上而被屏蔽的内容列表。点击可在管理员界面查看正文。',
+                js_admin_report_hint: '💡 收到1~19次举报的内容列表。满20次屏蔽后将移至“已屏蔽内容”标签页。',
+                js_no_blind_posts: '暂无已屏蔽的帖子。',
+                js_no_reported_posts: '暂无被举报的帖子。',
+                js_relay_vote_header: '🗳️ [第 {ch} 章候选作投票进行中] ({cur}/{max}人)',
+                js_relay_write_header: '✍️ [第 {ch} 章续写进行中] ({cur}/{max}人)',
+                js_cand_list_vote: '🗳️ 第 {ch} 章候选作列表 ({count}篇)',
+                js_cand_list_write: '✍️ 当前参与中的第 {ch} 章列表 ({cur}/{max}人)',
+                js_writing_in_progress: '撰写中',
+                js_draft_alert: '✍️ 作者正在撰写（草稿）中，正式提交后方可阅读。',
+                js_no_candidates_ch: '暂无已提交的第 {ch} 章候选作。',
+                js_already_submitted_ch: '✅ 您已提交过本回合候选作',
+                js_join_relay_btn: '💳 参与续写 (1.0 {unit} · {cur}/{max}人)',
+                js_cur_votes: '当前得票数: {votes}票',
+                js_read_ch_free: '📖 阅读第1章（免费）',
+                js_read_ch_paid: '📖 阅读第{ch}章 (0.1 {unit})',
+                js_ch_writing_wait: '⏳ 第{ch}章撰写中...',
+                js_preparing: '准备中',
+                js_no_comments: '暂无评论，快来发表第一条评论吧！',
+                js_no_posts: '暂无帖子。',
+                js_no_notices: '暂无公告。',
+                js_post_author: '作者: {author}',
+                js_post_views: '浏览: {views}',
+                js_vote_booth_title: '{title} - 候选投票站',
+                js_cand_num: '候选 #{num} : {title}',
+                js_writer_short: '作者: {author}',
+                js_blinded_post_msg: '🚫 因累计举报达20次以上已被屏蔽',
+                js_excluded_refunded: '已移出奖金池 · 已退款',
+                js_comment_room_fmt: '💬 [{title}] 评论交流室',
+                js_creator_ch_list_fmt: '《{title}》章节目录',
+                js_writer_modal_fmt: '{title} - 第 {ch} 章续写',
+                js_char_count_min: '{cur} / {max} 字（最少 {min} 字）',
+                js_char_count: '{cur} / {max} 字',
+                alert_already_voted: '⚠️ 您已在本回合完成投票，不可重复投票。',
+                alert_blind_no_vote: '🚫 无法为累计举报超过20次而被屏蔽的作品投票。',
+                alert_vote_done: '🎉 投票成功！（当前得票数：{votes}票）',
+                alert_login_required: '请先登录。',
+                alert_pi_browser_only: '请在 Pi 浏览器环境中运行。',
+                alert_pi_uid_missing: '⚠️ 未检测到 Pi 钱包 UID，请先在 Pi 浏览器中连接钱包。',
+                alert_payment_cancelled: '支付已取消。',
+                alert_payment_error: '支付处理过程中发生错误：',
+                alert_01_pi_error: '0.1 PI 支付出现问题，请重试。',
+                alert_no_access: '❌ 无访问权限。',
+                alert_already_reported: '⚠️ 您已举报过该内容。',
+                prompt_report_reason: '🚨 请输入举报原因（最多500字）：\n1. 色情/低俗\n2. 诽谤/辱骂\n3. 其他',
+                alert_report_recorded: '🚨 举报已成功提交。（当前累计：{cur}/20次）',
+                alert_draft_saved_inline: '💾 草稿已保存！关闭窗口后再次进入仍可继续撰写。',
+                alert_draft_saved_studio: '💾 文稿已保存至草稿箱。\n可随时在【创作者工作室】中载入。',
+                alert_draft_loaded: '📝 已载入草稿文稿。',
+                alert_not_voting_phase: '⚠️ 当前为撰写阶段，仅在投票期间方可投票。',
+                alert_already_joined_round: '⚠️ 您已参与本回合续写，不可重复参与。',
+                alert_slot_full: '⚠️ 已达到最大参与人数（{max}人）。',
+                alert_slot_secured: '✅ 1.0 PI 支付及名额锁定成功！（{cur}/{max}人参与中）请开始撰写吧。',
+                alert_cand_submitted: '🚀 第 {ch} 章候选作已提交！',
+                alert_cand_registered_pi: '🎉 支付完成！第 {ch} 章续写候选作已提交。（当前参与：{cur}/{max}人）',
+                alert_series_completed: '🏁 作品已完结！\n为方便订阅者阅读，将在原创列表保留3天后自动移入蓝色档案馆。',
+                alert_next_ch_published: '🚀 第 {ch} 章连载发布成功！',
+                alert_first_ch: '已经是第一章了。',
+                alert_last_ch: '已经是最后一章了。',
+                alert_comment_posted: '💬 评论已发布！',
+                alert_free_posted: '💬 帖子已发布至自由交流区！',
+                alert_notice_posted: '📢 公告已发布！',
+                alert_notice_updated: '✏️ 公告已修改！',
+                alert_notice_deleted: '🗑️ 公告已删除。',
+                alert_already_rated: '⚠️ 您已为本作品评过分。',
+                alert_followed_writer: '🎉 已关注作家“{name}”！\n已添加至【我的订阅动态】。',
+                alert_already_following: '您已关注该作家。',
+                alert_archive_purchased: '🎉 《{title}》永久收藏支付完成！（{price} PI）\n支付金额的 95% 将按份额分配给参与作者。',
+                confirm_clear_alarms: '确定要删除所有通知记录吗？',
+                confirm_delete_item: '确定要从列表中删除“{label}”吗？',
+                confirm_delete_notice: '确定要删除该公告吗？',
+                val_max_chars: '⚠️ {label} 请输入不超过 {max} 字。（当前 {cur} 字）',
+                val_empty_space: '⚠️ {label} 不可仅输入空格，请输入有效内容。',
+                val_spam_space: '⚠️ 检测到 {label} 存在过多连续空格或换行刷屏，请规范排版。',
+                val_min_chars: '⚠️ {label} 整理空格后请至少撰写 {min} 字。（当前有效字数：{cur}字）'
             },
             id: {
                 nav_home: 'Beranda',
@@ -2539,7 +3747,306 @@ html, body {
                 badge_relay: 'Estafet',
                 badge_original: 'Orisinal',
                 length_short: 'Pendek',
-                length_long: 'Panjang'
+                length_long: 'Panjang',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 Semua Negara (All Nations)',
+                country_all_works: '🌍 Karya Semua Negara (All Nations)',
+                country_all_short: '🌍 Karya Semua Negara',
+                country_kr: '🇰🇷 Bahasa Korea (Korean)',
+                country_kr_short: '🇰🇷 Bahasa Korea',
+                country_us: '🇺🇸 Bahasa Inggris (English)',
+                country_us_short: '🇺🇸 Bahasa Inggris',
+                country_cn: '🇨🇳 Bahasa Mandarin (Chinese)',
+                country_cn_short: '🇨🇳 Bahasa Mandarin',
+                country_es: '🇪🇸 Bahasa Spanyol (Spanish)',
+                country_es_short: '🇪🇸 Bahasa Spanyol',
+                country_vi: '🇻🇳 Bahasa Vietnam (Vietnamese)',
+                country_vi_short: '🇻🇳 Bahasa Vietnam',
+                country_id: '🇮🇩 Bahasa Indonesia (Indonesian)',
+                country_id_short: '🇮🇩 Bahasa Indonesia',
+                fmt_novel_opt: 'Novel',
+                fmt_scenario_opt: 'Skenario (Scenario)',
+                fmt_essay_opt: 'Esai (Essay)',
+                genre_hist_opt: 'Sejarah (Historical)',
+                genre_myst_opt: 'Misteri (Mystery)',
+                genre_scifi_opt: 'Fiksi Ilmiah (Sci-Fi)',
+                genre_fant_opt: 'Fantasi (Fantasy)',
+                genre_rom_opt: 'Romansa (Romance)',
+                genre_drama_opt: 'Drama',
+                len_short_opt: 'Pendek (5~10 Bab)',
+                len_long_opt: 'Panjang (10+ Bab)',
+                btn_close: 'Tutup',
+                btn_save_draft: 'Simpan Draf',
+                btn_save_draft_icon: '💾 Simpan Draf',
+                btn_submit: 'Kirim',
+                btn_submit_write: '🚀 Kirim Lanjutan Cerita',
+                btn_back_list: 'Kembali ke Daftar',
+                btn_back_short: 'Kembali',
+                btn_edit: 'Edit',
+                btn_delete: 'Hapus',
+                btn_read: 'Baca',
+                btn_view_arrow: 'Lihat ➔',
+                btn_read_vote_arrow: 'Baca & Pilih ➔',
+                btn_view_body_arrow: 'Baca Isi ➔',
+                btn_view_body: 'Baca Isi',
+                btn_prev_page: '◀ Sebelumnya',
+                btn_next_page: 'Berikutnya ▶',
+                btn_enter_comment_room: '💬 Masuk Ruang Komentar Karya',
+                btn_enter_comment_short: '💬 Masuk Ruang Komentar',
+                btn_report: '🚨 Laporkan',
+                btn_vote_this: '🗳️ Pilih Karya Ini',
+                btn_vote_candidate: 'Pilih Kandidat Ini 🗳️',
+                btn_vote_disabled: 'Voting Dinonaktifkan',
+                btn_clear_all: '🗑️ Hapus Semua',
+                modal_studio_title: '🎨 Studio Kreator (Creator Studio)',
+                studio_claimable_label: 'Saldo Dapat Ditarik (Claimable):',
+                studio_fee_notice: '💡 Biaya transfer Pi 0.01 PI dipotong saat penarikan. (Jumlah ditampilkan adalah pendapatan kotor)',
+                studio_claim_btn: 'Tarik Pendapatan ke Dompet (Claim)',
+                studio_history_header: '📚 Riwayat Estafet & Seri Orisinal Saya (Status Saham)',
+                studio_draft_header: '📝 Draf Tersimpan ({count})',
+                modal_sub_title: '📌 Aktivitas Langganan Saya',
+                sub_following_header: '✨ Penulis Diikuti ({count})',
+                sub_voted_header: '🗳️ Cerita yang Dipilih ({count})',
+                sub_series_header: '📚 Seri Orisinal Berlangganan ({count})',
+                sub_archive_header: '🏛️ Buku Arsip Dimiliki ({count})',
+                modal_alarm_title: '🔔 Notifikasi Real-time',
+                modal_admin_title: '⚙️ Dasbor Admin Utama',
+                admin_account_label: 'Akun Admin Aktif:',
+                admin_master_badge: '(Akses Utama)',
+                admin_platform_card_title: '🏦 Manajemen Pendapatan Platform (Biaya Orisinal 5%)',
+                admin_claimable_label: 'Pendapatan Platform Dapat Ditarik:',
+                admin_total_earned_label: 'Total Pendapatan Platform:',
+                admin_total_withdrawn_label: 'Total Dana Ditarik:',
+                admin_platform_fee_note: '💡 Biaya jaringan 0.01 PI dipotong, dan dana dikirim via A2U ke dompet Admin Utama (wnalsdud88).',
+                admin_claim_platform_btn: '🏦 Tarik Pendapatan Platform (Claim)',
+                admin_sub_label: '➕ Tetapkan Sub-Admin (Tambah ID Pi)',
+                admin_sub_placeholder: 'cth: pioneer_admin01',
+                admin_grant_btn: 'Beri Akses',
+                admin_report_section_title: '🚨 Daftar Laporan & Konten Diblokir',
+                admin_filter_reported: '🚨 Konten Dilaporkan',
+                admin_filter_blind: '🚫 Konten Diblokir',
+                modal_prev_title: '📖 Baca Cerita Sebelumnya',
+                modal_prev_desc: 'Kumpulan bab terpilih hingga babak saat ini.',
+                modal_cand_reader_title: 'Baca Isi Karya Kandidat',
+                modal_comment_title: '💬 Ruang Komentar Karya',
+                comment_creator_note: 'ℹ️ <b>ⓒ</b> menunjukkan penulis asli (Creator) dari bab tersebut.',
+                comment_placeholder: 'Tinggalkan kesan atau pesan Anda (maks 500 karakter)...',
+                comment_guide_500: 'Maks 500 karakter (tidak boleh spasi saja)',
+                comment_submit_btn: 'Kirim Komentar',
+                modal_about_title: '🌊 Tentang Deep Blue Sea',
+                about_vision_heading: '• Motivasi & Visi Aplikasi',
+                about_vision_body: 'Bahkan di era AI yang maju, imajinasi dan kemampuan bercerita manusia tak tergantikan. Deep Blue Sea bertujuan membangun ekosistem Web3 terdesentralisasi berbasis kecerdasan kolektif di mana siapa pun dapat berkarya dan mendapat imbalan yang adil.',
+                modal_notice_title: '📢 Pengumuman (Notice)',
+                notice_admin_form_label: '👑 Buat Pengumuman Admin (wnalsdud88)',
+                notice_cancel_edit: 'Batal Edit',
+                notice_title_ph: 'Judul pengumuman (maks 150 karakter)...',
+                notice_content_ph: 'Isi pengumuman (maks 10.000 karakter)...',
+                notice_submit_btn: '📢 Terbitkan Pengumuman',
+                notice_alpha_title: '📌 Info Uji Coba Alpha',
+                notice_alpha_body: 'Deep Blue Sea saat ini dalam masa uji coba Alpha; semua fitur berjalan berbasis <b>PI</b> sambil mengumpulkan masukan pengguna.',
+                contact_heading: '📧 Email Saran & Pertanyaan Resmi',
+                modal_free_title: '💬 Forum Bebas Pioneer',
+                modal_free_desc: 'Ruang bagi penulis dan pembaca untuk berkomunikasi dan berbagi pendapat.',
+                free_title_ph: 'Masukkan judul postingan (maks 150 karakter)...',
+                free_content_ph: 'Masukkan isi postingan (maks 4.000 karakter)...',
+                free_submit_btn: 'Terbitkan Postingan',
+                modal_terms_title: '📜 Ketentuan Layanan',
+                modal_privacy_title: '🔒 Kebijakan Privasi',
+                modal_archive_ch_title: 'Daftar Bab',
+                modal_archive_reader_title: 'Baca Karya Tamat',
+                reader_dark_theme: '🌙 Tema Gelap',
+                reader_light_theme: '☀️ Tema Terang',
+                reader_prev_ch: '◀ Bab Seb.',
+                reader_next_ch: 'Bab Ber. ▶',
+                reader_first_ch: 'Ke Awal',
+                reader_all_ch_list: 'Semua Bab',
+                reader_view_all_on: 'Baca Semua Bab Sekaligus',
+                reader_view_single_on: 'Beralih ke Tampilan Satu Bab',
+                reader_rate_prompt: '⭐ Beri penilaian bintang untuk karya ini!',
+                reader_rate_1: '⭐ 1',
+                reader_rate_2: '⭐ 2',
+                reader_rate_3: '⭐ 3',
+                reader_rate_4: '⭐ 4',
+                reader_rate_5: '⭐ 5',
+                reader_other_works: 'Lihat Karya Lain',
+                modal_create_relay_title: 'Buat Estafet Cerita Baru (Gratis)',
+                label_story_title_150: 'Title (Judul Karya · Maks 150 karakter)',
+                ph_enter_title_150: 'Masukkan judul (maks 150 karakter)...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle (Subjudul Bab 1 · Maks 150)',
+                ph_ch1_sub_150: 'Masukkan subjudul Bab 1 (maks 150)...',
+                label_format: 'Format (Jenis Tulisan)',
+                label_subgenre: 'Sub-Genre (Sub-Genre)',
+                label_length: 'Length (Panjang Cerita)',
+                label_target_length: 'Length (Target Panjang)',
+                guide_short_rule_auto: 'ⓘ Cerita pendek harus tamat antara Bab 6–10. (Otomatis tamat di Bab 10)',
+                guide_long_rule: 'ⓘ Cerita panjang dapat tamat mulai Bab 11 tanpa batas maksimal bab.',
+                guide_short_rule: 'ⓘ Cerita pendek harus tamat antara Bab 6–10.',
+                guide_short_final_10: 'ⓘ Cerita pendek maksimal 10 bab; jika terpilih babak ini, cerita akan tamat.',
+                guide_short_final_10_pub: 'ⓘ Cerita pendek maksimal 10 bab; menerbitkan bab ini akan menamatkan seri.',
+                label_ch1_content_relay: 'Chapter 1 Content (Isi Bab 1 · 1.000–4.000 karakter)',
+                ph_ch1_content_relay: 'Tulis bab pembuka (1.000–4.000 karakter)...',
+                guide_body_1000_4000: 'Min 1.000 – Maks 4.000 karakter (teks bermakna)',
+                btn_create_relay_free: 'Buat Bab 1 Gratis (0 PI)',
+                modal_create_creator_title: 'Mulai Seri Orisinal Baru (Gratis)',
+                label_creator_title_150: 'Title (Judul Seri · Maks 150 karakter)',
+                ph_creator_title_150: 'Masukkan judul seri (maks 150 karakter)...',
+                label_creator_ch1_content: 'Chapter 1 Content (Isi Bab 1 Gratis · 1.000–4.000)',
+                ph_creator_ch1_content: 'Tulis isi Bab 1 (1.000–4.000 karakter)...',
+                btn_create_creator_free: 'Terbitkan Seri (0 PI)',
+                modal_writer_title: 'Studio Lanjutan Cerita',
+                label_ch_sub_150: 'Chapter Subtitle (Subjudul Bab · Maks 150)',
+                ph_ch_sub_150: 'Masukkan subjudul bab (maks 150)...',
+                label_my_continuation: 'Tulis Lanjutan Saya (1.000–4.000 karakter)',
+                ph_continuation_body: 'Tulis kelanjutan cerita (1.000–4.000 karakter)...',
+                writer_rule_notice: 'ℹ️ <b>Aturan:</b> Jika seri, <b>karya yang lebih dulu dikirim</b> menang. Konten dengan <b>20 laporan</b> otomatis diblokir.',
+                check_final_relay: '🏁 Ajukan bab ini sebagai bab terakhir (Tamat)',
+                mandatory_final_notice: '🏁 Ini adalah bab penutup terakhir.',
+                modal_integrated_title: 'Detail Estafet Cerita',
+                inline_write_header: '✍️ Tulis Lanjutan',
+                inline_sub_label: 'Subjudul (Maks 150 karakter)',
+                ph_inline_sub: 'Masukkan subjudul babak ini (maks 150)...',
+                inline_body_label: 'Isi Cerita (1.000–4.000 karakter)',
+                modal_vote_title: 'Baca Cerita & Pilih Kandidat',
+                modal_creator_list_title: 'Daftar Bab Seri',
+                btn_continue_creator: '✍️ Tulis Bab Berikutnya',
+                modal_creator_cont_title: '✍️ Tulis Bab Orisinal Berikutnya',
+                label_cont_sub_150: 'Chapter Subtitle (Subjudul Bab · Maks 150)',
+                check_final_creator: '🏁 Tandai bab ini sebagai bab terakhir (Tamat)',
+                label_cont_body: 'Content (Isi Bab · 1.000–4.000 karakter)',
+                ph_creator_cont_body: 'Lanjutkan cerita Anda dengan bebas (1.000–4.000)...',
+                creator_rule_notice: 'ℹ️ <b>Info:</b> Konten dengan <b>20 laporan</b> otomatis diblokir.',
+                btn_publish_next_ch: '🚀 Terbitkan Bab Berikutnya (Gratis)',
+                modal_single_reader_title: 'Isi Bab',
+                js_ch_num: 'Bab {ch}',
+                js_ch_sub_fmt: 'Bab {ch}: {title}',
+                js_author_fmt: 'Penulis: {author}',
+                js_author_short: 'Penulis: {author}',
+                js_untitled: 'Tanpa Judul',
+                js_untitled_sub: 'Subjudul Tanpa Judul',
+                js_no_title: 'Tanpa Judul',
+                js_anonymous: 'Anonim',
+                js_candidate: 'Kandidat',
+                js_total_ch_single: 'Total {total} Bab · {author}',
+                js_total_ch_multi: 'Total {total} Bab · {author} +{extra}',
+                js_ch_author_note: '{summary} (Penulis Bab Ini: {author})',
+                js_participating: '{cur}/{max} Bergabung',
+                js_no_alarms: 'Tidak ada notifikasi baru.',
+                js_deadline_tbd: 'Batas Waktu Belum Ditentukan',
+                js_deadline_ended: '00h 00:00:00 (Selesai)',
+                js_deadline_fmt: '⏳ Berakhir: {text}',
+                js_time_left: 'Sisa {d}h {h}j {m}m',
+                js_period_expired: 'Periode Berakhir',
+                js_status_ongoing: 'Berlanjut',
+                js_status_ongoing_ch: 'Berlanjut (Bab {ch})',
+                js_status_completed: 'Tamat',
+                js_status_joined: 'Ikut Menulis',
+                js_status_ch1_created: 'Buat Bab 1',
+                js_status_ch_won: 'Bab {ch} Terpilih',
+                js_status_ch_sub: 'Bab {ch} Dikirim',
+                js_status_ch_done: 'Bab {ch} Selesai Dikirim',
+                js_status_slot: 'Slot Bab {ch} Diamankan',
+                js_share_pending: 'Saham Dihitung',
+                js_share_final: 'Saham Final',
+                js_studio_empty: '• Belum ada partisipasi estafet atau seri orisinal.',
+                js_studio_row: '{icon} {title} ({status} - Saham {share})',
+                js_draft_empty: '• Tidak ada draf tersimpan.',
+                js_load_draft: 'Muat ➔',
+                js_following_empty: '• Belum mengikuti penulis mana pun.',
+                js_following_row: '• {name} (Notifikasi bab baru AKTIF)',
+                js_voted_empty: '• Belum ada estafet yang dipilih.',
+                js_series_empty: '• Belum berlangganan seri orisinal.',
+                js_series_row: '• {name} (Notifikasi Aktif)',
+                js_archive_empty: '• Belum memiliki buku arsip.',
+                js_archive_row: '• {title} (Milik Permanen)',
+                js_search_result: '🔎 Hasil "<b>{q}</b>": <b>{count}</b>',
+                js_per_page_20: '20 per halaman',
+                js_pagination_info: 'Total {total} · Halaman {cur} / {pages} (20/hal)',
+                js_completed_book_title: '[Buku Tamat] {title}',
+                js_rating_status: '⭐ Rata-rata Bintang: {avg} ({count} penilai) — Pilih bintang',
+                js_rating_status_short: '⭐ Rata-rata Bintang: {avg} ({count} penilai)',
+                js_rating_saved: '⭐ Penilaian {score} bintang tersimpan! (Rata-rata {avg})',
+                js_no_prev_confirmed: 'Belum ada isi bab sebelumnya yang ditetapkan.',
+                js_no_prev_written: 'Belum ada isi bab sebelumnya yang ditulis.',
+                js_platform_hist_empty: '• Belum ada riwayat pendapatan/penarikan platform.',
+                js_blinded_badge: '🚫 Diblokir ({count}x)',
+                js_report_count: '{count} Laporan',
+                js_blinded_tag: '[Diblokir]',
+                js_blinded_word: 'Diblokir',
+                js_admin_blind_hint: '💡 Daftar konten yang diblokir karena ≥20 laporan. Klik untuk melihat isi di tampilan admin.',
+                js_admin_report_hint: '💡 Daftar konten dengan 1–19 laporan. Pada 20+ laporan akan pindah ke tab \'Konten Diblokir\'.',
+                js_no_blind_posts: 'Tidak ada postingan yang diblokir.',
+                js_no_reported_posts: 'Tidak ada postingan yang dilaporkan.',
+                js_relay_vote_header: '🗳️ [Voting Kandidat Bab {ch}] ({cur}/{max})',
+                js_relay_write_header: '✍️ [Lanjutan Bab {ch} Dibuka] ({cur}/{max})',
+                js_cand_list_vote: '🗳️ Daftar Kandidat Bab {ch} ({count})',
+                js_cand_list_write: '✍️ Daftar Peserta Bab {ch} ({cur}/{max})',
+                js_writing_in_progress: 'Sedang Menulis',
+                js_draft_alert: '✍️ Penulis sedang menyusun draf ini. Dapat dibaca setelah dikirim final.',
+                js_no_candidates_ch: 'Belum ada kandidat untuk Bab {ch}.',
+                js_already_submitted_ch: '✅ Anda sudah mengirim kandidat untuk bab ini',
+                js_join_relay_btn: '💳 Ikut Lanjutan (1.0 {unit} · {cur}/{max})',
+                js_cur_votes: 'Suara Saat Ini: {votes}',
+                js_read_ch_free: '📖 Baca Bab 1 (Gratis)',
+                js_read_ch_paid: '📖 Baca Bab {ch} (0.1 {unit})',
+                js_ch_writing_wait: '⏳ Menulis Bab {ch}...',
+                js_preparing: 'Segera Hadir',
+                js_no_comments: 'Belum ada komentar. Jadilah yang pertama berkomentar!',
+                js_no_posts: 'Belum ada postingan.',
+                js_no_notices: 'Belum ada pengumuman.',
+                js_post_author: 'Penulis: {author}',
+                js_post_views: 'Dilihat: {views}',
+                js_vote_booth_title: '{title} - Pemungutan Suara',
+                js_cand_num: 'Kandidat #{num}: {title}',
+                js_writer_short: 'Penulis: {author}',
+                js_blinded_post_msg: '🚫 Diblokir karena ≥20 laporan',
+                js_excluded_refunded: 'Dikeluarkan dari hadiah · Dikembalikan',
+                js_comment_room_fmt: '💬 [{title}] Ruang Komentar',
+                js_creator_ch_list_fmt: 'Daftar Bab \'{title}\'',
+                js_writer_modal_fmt: '{title} - Lanjutan Bab {ch}',
+                js_char_count_min: '{cur} / {max} karakter (Min {min})',
+                js_char_count: '{cur} / {max} karakter',
+                alert_already_voted: '⚠️ Anda sudah memberikan suara di babak ini! Voting ganda tidak diperbolehkan.',
+                alert_blind_no_vote: '🚫 Tidak dapat memilih karya yang diblokir karena ≥20 laporan.',
+                alert_vote_done: '🎉 Voting berhasil! (Suara saat ini: {votes})',
+                alert_login_required: 'Login diperlukan.',
+                alert_pi_browser_only: 'Silakan jalankan di dalam Pi Browser.',
+                alert_pi_uid_missing: '⚠️ UID Dompet Pi tidak terverifikasi. Hubungkan dompet di Pi Browser terlebih dahulu.',
+                alert_payment_cancelled: 'Pembayaran dibatalkan.',
+                alert_payment_error: 'Terjadi kesalahan saat memproses pembayaran: ',
+                alert_01_pi_error: 'Terjadi masalah saat pembayaran 0.1 PI. Silakan coba lagi.',
+                alert_no_access: '❌ Akses ditolak.',
+                alert_already_reported: '⚠️ Anda sudah melaporkan konten ini.',
+                prompt_report_reason: '🚨 Masukkan alasan laporan (maks 500 karakter):\n1. Tidak pantas / Asusila\n2. Pelecehan / Kata kasar\n3. Lainnya',
+                alert_report_recorded: '🚨 Laporan berhasil dikirim. (Total: {cur}/20)',
+                alert_draft_saved_inline: '💾 Draf tersimpan! Anda dapat melanjutkan menulis nanti.',
+                alert_draft_saved_studio: '💾 Draf tersimpan.\nDapat dimuat kapan saja di [Studio Kreator].',
+                alert_draft_loaded: '📝 Draf tersimpan berhasil dimuat.',
+                alert_not_voting_phase: '⚠️ Saat ini tahap penulisan. Voting hanya dibuka saat periode voting.',
+                alert_already_joined_round: '⚠️ Anda sudah berpartisipasi di babak ini. Partisipasi ganda tidak diizinkan.',
+                alert_slot_full: '⚠️ Kuota maksimal ({max} penulis) sudah penuh.',
+                alert_slot_secured: '✅ Pembayaran 1.0 PI & slot diamankan! ({cur}/{max} bergabung) Silakan mulai menulis.',
+                alert_cand_submitted: '🚀 Kandidat Bab {ch} berhasil dikirim!',
+                alert_cand_registered_pi: '🎉 Pembayaran selesai! Kandidat Bab {ch} terdaftar. ({cur}/{max} bergabung)',
+                alert_series_completed: '🏁 Seri telah tamat!\nAkan tetap di daftar Orisinal selama 3 hari sebelum dipindahkan ke Arsip Biru.',
+                alert_next_ch_published: '🚀 Bab {ch} berhasil diterbitkan!',
+                alert_first_ch: 'Ini adalah bab pertama.',
+                alert_last_ch: 'Ini adalah bab terakhir.',
+                alert_comment_posted: '💬 Komentar berhasil dikirim!',
+                alert_free_posted: '💬 Postingan berhasil diterbitkan di Forum!',
+                alert_notice_posted: '📢 Pengumuman berhasil diterbitkan!',
+                alert_notice_updated: '✏️ Pengumuman diperbarui!',
+                alert_notice_deleted: '🗑️ Pengumuman dihapus.',
+                alert_already_rated: '⚠️ Anda sudah memberi penilaian untuk karya ini.',
+                alert_followed_writer: '🎉 Mengikuti \'{name}\'!\nDitambahkan ke [Aktivitas Langganan Saya].',
+                alert_already_following: 'Anda sudah mengikuti penulis ini.',
+                alert_archive_purchased: '🎉 Pembelian permanen \'{title}\' selesai! ({price} PI)\n95% dibagikan kepada para penulis sesuai porsi saham.',
+                confirm_clear_alarms: 'Hapus semua riwayat notifikasi?',
+                confirm_delete_item: 'Hapus \'{label}\' dari daftar?',
+                confirm_delete_notice: 'Hapus pengumuman ini?',
+                val_max_chars: '⚠️ {label} maksimal {max} karakter. (Saat ini {cur})',
+                val_empty_space: '⚠️ {label} tidak boleh hanya spasi. Masukkan isi teks.',
+                val_spam_space: '⚠️ Terdeteksi spasi atau baris baru berlebihan pada {label}. Harap rapikan teks.',
+                val_min_chars: '⚠️ {label} minimal {min} karakter efektif. (Saat ini: {cur})'
             },
             es: {
                 nav_home: 'Inicio',
@@ -2787,7 +4294,306 @@ html, body {
                 badge_relay: 'Tiếp sức',
                 badge_original: 'Nguyên tác',
                 length_short: 'Ngắn',
-                length_long: 'Dài'
+                length_long: 'Dài',
+                // --- Stage 2 Full UI, Modals, Country Dropdowns & Alerts ---
+                country_all: '🌍 Tất cả quốc gia (All Nations)',
+                country_all_works: '🌍 Tác phẩm tất cả quốc gia',
+                country_all_short: '🌍 Tất cả tác phẩm',
+                country_kr: '🇰🇷 Tiếng Hàn (Korean)',
+                country_kr_short: '🇰🇷 Tiếng Hàn',
+                country_us: '🇺🇸 Tiếng Anh (English)',
+                country_us_short: '🇺🇸 Tiếng Anh',
+                country_cn: '🇨🇳 Tiếng Trung (Chinese)',
+                country_cn_short: '🇨🇳 Tiếng Trung',
+                country_es: '🇪🇸 Tiếng Tây Ban Nha (Spanish)',
+                country_es_short: '🇪🇸 Tiếng Tây Ban Nha',
+                country_vi: '🇻🇳 Tiếng Việt (Vietnamese)',
+                country_vi_short: '🇻🇳 Tiếng Việt',
+                country_id: '🇮🇩 Tiếng Indonesia (Indonesian)',
+                country_id_short: '🇮🇩 Tiếng Indonesia',
+                fmt_novel_opt: 'Tiểu thuyết (Novel)',
+                fmt_scenario_opt: 'Kịch bản (Scenario)',
+                fmt_essay_opt: 'Tản văn (Essay)',
+                genre_hist_opt: 'Lịch sử (Historical)',
+                genre_myst_opt: 'Trinh thám (Mystery)',
+                genre_scifi_opt: 'Khoa học viễn tưởng (Sci-Fi)',
+                genre_fant_opt: 'Kỳ ảo (Fantasy)',
+                genre_rom_opt: 'Lãng mạn (Romance)',
+                genre_drama_opt: 'Chính kịch (Drama)',
+                len_short_opt: 'Ngắn (5~10 Chương)',
+                len_long_opt: 'Dài (10+ Chương)',
+                btn_close: 'Đóng',
+                btn_save_draft: 'Lưu nháp',
+                btn_save_draft_icon: '💾 Lưu nháp',
+                btn_submit: 'Gửi bài',
+                btn_submit_write: '🚀 Gửi bài viết tiếp',
+                btn_back_list: 'Quay lại danh sách',
+                btn_back_short: 'Quay lại',
+                btn_edit: 'Sửa',
+                btn_delete: 'Xóa',
+                btn_read: 'Đọc',
+                btn_view_arrow: 'Xem ➔',
+                btn_read_vote_arrow: 'Đọc & Bình chọn ➔',
+                btn_view_body_arrow: 'Xem nội dung ➔',
+                btn_view_body: 'Xem nội dung',
+                btn_prev_page: '◀ Trước',
+                btn_next_page: 'Tiếp ▶',
+                btn_enter_comment_room: '💬 Vào phòng bình luận tác phẩm',
+                btn_enter_comment_short: '💬 Vào phòng bình luận',
+                btn_report: '🚨 Báo cáo',
+                btn_vote_this: '🗳️ Bình chọn bài này',
+                btn_vote_candidate: 'Bình chọn ứng viên này 🗳️',
+                btn_vote_disabled: 'Đã tắt bình chọn',
+                btn_clear_all: '🗑️ Xóa tất cả',
+                modal_studio_title: '🎨 Studio Sáng Tạo',
+                studio_claimable_label: 'Số dư có thể rút (Claimable):',
+                studio_fee_notice: '💡 Phí chuyển mạng Pi 0.01 PI sẽ được trừ khi rút. (Số hiển thị là tổng thu nhập)',
+                studio_claim_btn: 'Rút thu nhập về ví (Claim)',
+                studio_history_header: '📚 Lịch sử tiếp sức & truyện nguyên tác của tôi',
+                studio_draft_header: '📝 Bản nháp đã lưu ({count})',
+                modal_sub_title: '📌 Hoạt động theo dõi của tôi',
+                sub_following_header: '✨ Tác giả đang theo dõi ({count})',
+                sub_voted_header: '🗳️ Truyện đang bình chọn ({count})',
+                sub_series_header: '📚 Series nguyên tác đã đăng ký ({count})',
+                sub_archive_header: '🏛️ Sách lưu trữ đã sở hữu ({count})',
+                modal_alarm_title: '🔔 Thông báo thời gian thực',
+                modal_admin_title: '⚙️ Bảng điều khiển Quản trị',
+                admin_account_label: 'Tài khoản quản trị:',
+                admin_master_badge: '(Quyền Master)',
+                admin_platform_card_title: '🏦 Quản lý doanh thu nền tảng (Phí 5%)',
+                admin_claimable_label: 'Doanh thu có thể rút:',
+                admin_total_earned_label: 'Tổng doanh thu tích lũy:',
+                admin_total_withdrawn_label: 'Tổng tiền đã rút:',
+                admin_platform_fee_note: '💡 Phí mạng 0.01 PI được khấu trừ và chuyển A2U tới ví quản trị viên (wnalsdud88).',
+                admin_claim_platform_btn: '🏦 Rút doanh thu nền tảng (Claim)',
+                admin_sub_label: '➕ Chỉ định quản trị viên phụ (ID Pi)',
+                admin_sub_placeholder: 'VD: pioneer_admin01',
+                admin_grant_btn: 'Cấp quyền',
+                admin_report_section_title: '🚨 Danh sách báo cáo & ẩn nội dung',
+                admin_filter_reported: '🚨 Bài bị báo cáo',
+                admin_filter_blind: '🚫 Bài đã ẩn',
+                modal_prev_title: '📖 Đọc cốt truyện trước đó',
+                modal_prev_desc: 'Nội dung các chương đã được chọn tính đến hiện tại.',
+                modal_cand_reader_title: 'Đọc nội dung bài dự thi',
+                modal_comment_title: '💬 Phòng bình luận tác phẩm',
+                comment_creator_note: 'ℹ️ <b>ⓒ</b> biểu thị tác giả gốc (Creator) của chương đó.',
+                comment_placeholder: 'Để lại cảm nhận hoặc bình luận (tối đa 500 ký tự)...',
+                comment_guide_500: 'Tối đa 500 ký tự (không chỉ nhập khoảng trắng)',
+                comment_submit_btn: 'Gửi bình luận',
+                modal_about_title: '🌊 Giới thiệu Deep Blue Sea',
+                about_vision_heading: '• Động lực & Tầm nhìn',
+                about_vision_body: 'Ngay cả trong kỷ nguyên AI phát triển mạnh, trí tưởng tượng và khả năng kể chuyện của con người là không thể thay thế. Deep Blue Sea hướng tới hệ sinh thái Web3 phi tập trung nơi mọi người đều có thể sáng tạo và nhận phần thưởng xứng đáng.',
+                modal_notice_title: '📢 Thông báo (Notice)',
+                notice_admin_form_label: '👑 Đăng thông báo quản trị (wnalsdud88)',
+                notice_cancel_edit: 'Hủy sửa',
+                notice_title_ph: 'Tiêu đề thông báo (tối đa 150 ký tự)...',
+                notice_content_ph: 'Nội dung thông báo (tối đa 10.000 ký tự)...',
+                notice_submit_btn: '📢 Đăng thông báo',
+                notice_alpha_title: '📌 Thông báo thử nghiệm Alpha',
+                notice_alpha_body: 'Deep Blue Sea đang trong giai đoạn thử nghiệm Alpha, mọi tính năng hoạt động trên nền tảng <b>PI</b> và đang thu thập phản hồi.',
+                contact_heading: '📧 Email đề xuất & liên hệ chính thức',
+                modal_free_title: '💬 Diễn đàn tự do Pioneer',
+                modal_free_desc: 'Không gian để tác giả và độc giả tự do giao lưu, chia sẻ ý kiến.',
+                free_title_ph: 'Nhập tiêu đề bài viết (tối đa 150 ký tự)...',
+                free_content_ph: 'Nhập nội dung (tối đa 4.000 ký tự)...',
+                free_submit_btn: 'Đăng bài',
+                modal_terms_title: '📜 Điều khoản dịch vụ',
+                modal_privacy_title: '🔒 Chính sách bảo mật',
+                modal_archive_ch_title: 'Danh sách chương',
+                modal_archive_reader_title: 'Đọc tác phẩm hoàn thành',
+                reader_dark_theme: '🌙 Giao diện tối',
+                reader_light_theme: '☀️ Giao diện sáng',
+                reader_prev_ch: '◀ Chương trước',
+                reader_next_ch: 'Chương sau ▶',
+                reader_first_ch: 'Từ đầu',
+                reader_all_ch_list: 'Xem toàn bộ mục lục',
+                reader_view_all_on: 'Đọc toàn bộ các chương cùng lúc',
+                reader_view_single_on: 'Chuyển sang xem từng chương',
+                reader_rate_prompt: '⭐ Hãy đánh giá sao cho tác phẩm này!',
+                reader_rate_1: '⭐ 1đ',
+                reader_rate_2: '⭐ 2đ',
+                reader_rate_3: '⭐ 3đ',
+                reader_rate_4: '⭐ 4đ',
+                reader_rate_5: '⭐ 5đ',
+                reader_other_works: 'Xem tác phẩm khác',
+                modal_create_relay_title: 'Tạo truyện tiếp sức mới (Miễn phí)',
+                label_story_title_150: 'Title (Tiêu đề tác phẩm · Tối đa 150 ký tự)',
+                ph_enter_title_150: 'Nhập tiêu đề (tối đa 150 ký tự)...',
+                label_ch1_sub_150: 'Chapter 1 Subtitle (Tiêu đề phụ chương 1 · Tối đa 150)',
+                ph_ch1_sub_150: 'Nhập tiêu đề phụ chương 1 (tối đa 150)...',
+                label_format: 'Format (Thể loại hình thức)',
+                label_subgenre: 'Sub-Genre (Thể loại chi tiết)',
+                label_length: 'Length (Độ dài)',
+                label_target_length: 'Length (Độ dài mục tiêu)',
+                guide_short_rule_auto: 'ⓘ Truyện ngắn phải kết thúc từ chương 6~10. (Tự động kết thúc ở chương 10)',
+                guide_long_rule: 'ⓘ Truyện dài có thể kết thúc từ chương 11 và không giới hạn số chương.',
+                guide_short_rule: 'ⓘ Truyện ngắn phải kết thúc từ chương 6~10.',
+                guide_short_final_10: 'ⓘ Truyện ngắn tối đa 10 chương; nếu được chọn chương này truyện sẽ hoàn thành.',
+                guide_short_final_10_pub: 'ⓘ Truyện ngắn tối đa 10 chương; đăng chương này sẽ hoàn thành bộ truyện.',
+                label_ch1_content_relay: 'Chapter 1 Content (Nội dung chương 1 · 1.000~4.000 ký tự)',
+                ph_ch1_content_relay: 'Viết chương mở đầu (1.000 ~ 4.000 ký tự)...',
+                guide_body_1000_4000: 'Tối thiểu 1.000 ~ tối đa 4.000 ký tự',
+                btn_create_relay_free: 'Mở chương 1 miễn phí (0 PI)',
+                modal_create_creator_title: 'Bắt đầu series nguyên tác mới (Miễn phí)',
+                label_creator_title_150: 'Title (Tên tác phẩm · Tối đa 150 ký tự)',
+                ph_creator_title_150: 'Nhập tên tác phẩm (tối đa 150 ký tự)...',
+                label_creator_ch1_content: 'Chapter 1 Content (Nội dung chương 1 miễn phí · 1.000~4.000)',
+                ph_creator_ch1_content: 'Nhập nội dung chương 1 (1.000 ~ 4.000 ký tự)...',
+                btn_create_creator_free: 'Đăng ký tác phẩm (0 PI)',
+                modal_writer_title: 'Phòng viết tiếp',
+                label_ch_sub_150: 'Chapter Subtitle (Tiêu đề phụ chương · Tối đa 150)',
+                ph_ch_sub_150: 'Nhập tiêu đề phụ chương (tối đa 150)...',
+                label_my_continuation: 'Viết phần tiếp theo của tôi (1.000~4.000 ký tự)',
+                ph_continuation_body: 'Viết tiếp câu chuyện (1.000 ~ 4.000 ký tự)...',
+                writer_rule_notice: 'ℹ️ <b>Lưu ý:</b> Nếu hòa phiếu, <b>bài gửi trước</b> sẽ được chọn; đạt <b>20 báo cáo</b> sẽ tự động bị ẩn.',
+                check_final_relay: '🏁 Đề xuất chương này là chương cuối (Hoàn thành)',
+                mandatory_final_notice: '🏁 Đây là chương kết thúc cuối cùng.',
+                modal_integrated_title: 'Chi tiết truyện tiếp sức',
+                inline_write_header: '✍️ Viết tiếp',
+                inline_sub_label: 'Tiêu đề phụ (Tối đa 150 ký tự)',
+                ph_inline_sub: 'Nhập tiêu đề phụ vòng này (tối đa 150)...',
+                inline_body_label: 'Nội dung (1.000~4.000 ký tự)',
+                modal_vote_title: 'Đọc truyện & bình chọn ứng viên',
+                modal_creator_list_title: 'Danh sách chương tác phẩm',
+                btn_continue_creator: '✍️ Viết chương tiếp theo',
+                modal_creator_cont_title: '✍️ Viết chương nguyên tác tiếp theo',
+                label_cont_sub_150: 'Chapter Subtitle (Tiêu đề phụ chương · Tối đa 150)',
+                check_final_creator: '🏁 Đánh dấu chương này là chương cuối (Hoàn thành)',
+                label_cont_body: 'Content (Nội dung chương · 1.000~4.000 ký tự)',
+                ph_creator_cont_body: 'Tự do viết tiếp câu chuyện của bạn (1.000 ~ 4.000 ký tự)...',
+                creator_rule_notice: 'ℹ️ <b>Lưu ý:</b> Nội dung đạt <b>20 báo cáo</b> sẽ tự động bị ẩn.',
+                btn_publish_next_ch: '🚀 Đăng chương tiếp theo (Miễn phí)',
+                modal_single_reader_title: 'Nội dung chương',
+                js_ch_num: 'Chương {ch}',
+                js_ch_sub_fmt: 'Chương {ch}: {title}',
+                js_author_fmt: 'Tác giả: {author}',
+                js_author_short: 'Tác giả: {author}',
+                js_untitled: 'Không tiêu đề',
+                js_untitled_sub: 'Tiêu đề phụ trống',
+                js_no_title: 'Không có tiêu đề',
+                js_anonymous: 'Ẩn danh',
+                js_candidate: 'Bài dự thi',
+                js_total_ch_single: 'Tổng {total} chương · {author}',
+                js_total_ch_multi: 'Tổng {total} chương · {author} & {extra} người khác',
+                js_ch_author_note: '{summary} (Tác giả chương này: {author})',
+                js_participating: '{cur}/{max} Đang tham gia',
+                js_no_alarms: 'Không có thông báo mới.',
+                js_deadline_tbd: 'Chưa xác định hạn',
+                js_deadline_ended: '00 ngày 00:00:00 (Hết hạn)',
+                js_deadline_fmt: '⏳ Còn lại: {text}',
+                js_time_left: 'Còn {d} ngày {h} giờ {m} phút',
+                js_period_expired: 'Đã hết hạn',
+                js_status_ongoing: 'Đang ra',
+                js_status_ongoing_ch: 'Đang ra (Chương {ch})',
+                js_status_completed: 'Hoàn thành',
+                js_status_joined: 'Tham gia viết',
+                js_status_ch1_created: 'Mở chương 1',
+                js_status_ch_won: 'Chương {ch} được chọn',
+                js_status_ch_sub: 'Đã nộp chương {ch}',
+                js_status_ch_done: 'Đã hoàn tất nộp chương {ch}',
+                js_status_slot: 'Đã giữ chỗ chương {ch}',
+                js_share_pending: 'Đang tính cổ phần',
+                js_share_final: 'Cổ phần hoàn thành',
+                js_studio_empty: '• Chưa có truyện tiếp sức hoặc series nguyên tác nào.',
+                js_studio_row: '{icon} {title} ({status} - Cổ phần {share})',
+                js_draft_empty: '• Không có bản nháp nào.',
+                js_load_draft: 'Mở bản nháp ➔',
+                js_following_empty: '• Chưa theo dõi tác giả nào.',
+                js_following_row: '• {name} (Đã bật thông báo chương mới)',
+                js_voted_empty: '• Chưa bình chọn truyện tiếp sức nào.',
+                js_series_empty: '• Chưa đăng ký series nguyên tác nào.',
+                js_series_row: '• {name} (Đang nhận thông báo)',
+                js_archive_empty: '• Chưa sở hữu sách lưu trữ nào.',
+                js_archive_row: '• {title} (Sở hữu vĩnh viễn)',
+                js_search_result: '🔎 Kết quả cho "<b>{q}</b>": <b>{count}</b>',
+                js_per_page_20: '20 mục/trang',
+                js_pagination_info: 'Tổng {total} · Trang {cur} / {pages} (20 mục/trang)',
+                js_completed_book_title: '[Sách hoàn thành] {title}',
+                js_rating_status: '⭐ Điểm trung bình: {avg} ({count} lượt) — Chọn số sao',
+                js_rating_status_short: '⭐ Điểm trung bình: {avg} ({count} lượt)',
+                js_rating_saved: '⭐ Đã ghi nhận {score} sao! (Trung bình {avg})',
+                js_no_prev_confirmed: 'Chưa có nội dung chương trước được xác nhận.',
+                js_no_prev_written: 'Chưa có nội dung chương trước được viết.',
+                js_platform_hist_empty: '• Chưa có lịch sử doanh thu/rút tiền nền tảng.',
+                js_blinded_badge: '🚫 Đã ẩn ({count} lần)',
+                js_report_count: '{count} Báo cáo',
+                js_blinded_tag: '[Đã ẩn]',
+                js_blinded_word: 'Đã ẩn',
+                js_admin_blind_hint: '💡 Danh sách bài bị ẩn do nhận từ 20 báo cáo trở lên. Nhấn để xem nội dung.',
+                js_admin_report_hint: '💡 Danh sách bài có 1–19 báo cáo. Đạt 20+ sẽ chuyển sang tab \'Bài đã ẩn\'.',
+                js_no_blind_posts: 'Không có bài viết nào bị ẩn.',
+                js_no_reported_posts: 'Không có bài viết nào bị báo cáo.',
+                js_relay_vote_header: '🗳️ [Đang bình chọn ứng viên Chương {ch}] ({cur}/{max})',
+                js_relay_write_header: '✍️ [Đang viết tiếp Chương {ch}] ({cur}/{max})',
+                js_cand_list_vote: '🗳️ Danh sách ứng viên Chương {ch} ({count})',
+                js_cand_list_write: '✍️ Danh sách tham gia Chương {ch} ({cur}/{max})',
+                js_writing_in_progress: 'Đang viết',
+                js_draft_alert: '✍️ Tác giả đang soạn bản nháp này. Có thể đọc sau khi nộp chính thức.',
+                js_no_candidates_ch: 'Chưa có bài dự thi nào cho Chương {ch}.',
+                js_already_submitted_ch: '✅ Bạn đã nộp bài dự thi cho chương này rồi',
+                js_join_relay_btn: '💳 Tham gia viết tiếp (1.0 {unit} · {cur}/{max})',
+                js_cur_votes: 'Số phiếu hiện tại: {votes}',
+                js_read_ch_free: '📖 Đọc Chương 1 (Miễn phí)',
+                js_read_ch_paid: '📖 Đọc Chương {ch} (0.1 {unit})',
+                js_ch_writing_wait: '⏳ Đang viết Chương {ch}...',
+                js_preparing: 'Đang chuẩn bị',
+                js_no_comments: 'Chưa có bình luận nào. Hãy là người đầu tiên bình luận!',
+                js_no_posts: 'Chưa có bài viết nào.',
+                js_no_notices: 'Chưa có thông báo nào.',
+                js_post_author: 'Người đăng: {author}',
+                js_post_views: 'Lượt xem: {views}',
+                js_vote_booth_title: '{title} - Phòng bình chọn',
+                js_cand_num: 'Ứng viên #{num}: {title}',
+                js_writer_short: 'Tác giả: {author}',
+                js_blinded_post_msg: '🚫 Bài viết đã bị ẩn do nhận từ 20 báo cáo trở lên',
+                js_excluded_refunded: 'Loại khỏi quỹ thưởng · Đã hoàn tiền',
+                js_comment_room_fmt: '💬 [{title}] Phòng bình luận',
+                js_creator_ch_list_fmt: 'Danh sách chương \'{title}\'',
+                js_writer_modal_fmt: '{title} - Viết tiếp Chương {ch}',
+                js_char_count_min: '{cur} / {max} ký tự (Tối thiểu {min})',
+                js_char_count: '{cur} / {max} ký tự',
+                alert_already_voted: '⚠️ Bạn đã bình chọn cho chương này rồi! Không thể bình chọn lại.',
+                alert_blind_no_vote: '🚫 Không thể bình chọn cho bài viết đã bị ẩn do nhận từ 20 báo cáo trở lên.',
+                alert_vote_done: '🎉 Bình chọn thành công! (Số phiếu hiện tại: {votes})',
+                alert_login_required: 'Vui lòng đăng nhập.',
+                alert_pi_browser_only: 'Vui lòng mở trong trình duyệt Pi Browser.',
+                alert_pi_uid_missing: '⚠️ Chưa xác minh được UID ví Pi. Vui lòng kết nối ví trong Pi Browser trước.',
+                alert_payment_cancelled: 'Đã hủy thanh toán.',
+                alert_payment_error: 'Đã xảy ra lỗi khi xử lý thanh toán: ',
+                alert_01_pi_error: 'Đã xảy ra sự cố khi thanh toán 0.1 PI. Vui lòng thử lại.',
+                alert_no_access: '❌ Không có quyền truy cập.',
+                alert_already_reported: '⚠️ Bạn đã báo cáo nội dung này rồi.',
+                prompt_report_reason: '🚨 Nhập lý do báo cáo (tối đa 500 ký tự):\n1. Phản cảm / Không lành mạnh\n2. Xúc phạm / Lăng mạ\n3. Khác',
+                alert_report_recorded: '🚨 Đã ghi nhận báo cáo. (Tổng cộng: {cur}/20 lần)',
+                alert_draft_saved_inline: '💾 Đã lưu bản nháp! Bạn có thể đóng cửa sổ và quay lại viết tiếp bất cứ lúc nào.',
+                alert_draft_saved_studio: '💾 Đã lưu bản nháp.\nBạn có thể mở lại bất cứ lúc nào trong [Studio Sáng Tạo].',
+                alert_draft_loaded: '📝 Đã tải bản nháp đã lưu.',
+                alert_not_voting_phase: '⚠️ Hiện đang ở giai đoạn viết bài. Chỉ có thể bình chọn trong thời gian bình chọn.',
+                alert_already_joined_round: '⚠️ Bạn đã tham gia viết tiếp chương này rồi! Không thể tham gia trùng lặp.',
+                alert_slot_full: '⚠️ Đã đủ số lượng tối đa ({max} người).',
+                alert_slot_secured: '✅ Thanh toán 1.0 PI & giữ chỗ thành công! ({cur}/{max} người tham gia) Hãy bắt đầu viết bài.',
+                alert_cand_submitted: '🚀 Đã nộp bài dự thi Chương {ch}!',
+                alert_cand_registered_pi: '🎉 Thanh toán hoàn tất! Đã đăng ký bài dự thi Chương {ch}. ({cur}/{max} người)',
+                alert_series_completed: '🏁 Tác phẩm đã hoàn thành!\nSẽ giữ ở mục Nguyên tác 3 ngày cho độc giả trước khi chuyển sang Thư viện Xanh.',
+                alert_next_ch_published: '🚀 Đã đăng tải Chương {ch} thành công!',
+                alert_first_ch: 'Đây là chương đầu tiên.',
+                alert_last_ch: 'Đây là chương cuối cùng.',
+                alert_comment_posted: '💬 Đã đăng bình luận!',
+                alert_free_posted: '💬 Đã đăng bài lên diễn đàn!',
+                alert_notice_posted: '📢 Đã đăng thông báo!',
+                alert_notice_updated: '✏️ Đã cập nhật thông báo!',
+                alert_notice_deleted: '🗑️ Đã xóa thông báo.',
+                alert_already_rated: '⚠️ Bạn đã đánh giá sao cho tác phẩm này rồi.',
+                alert_followed_writer: '🎉 Đã theo dõi tác giả \'{name}\'!\nĐã thêm vào [Hoạt động theo dõi của tôi].',
+                alert_already_following: 'Bạn đã theo dõi tác giả này rồi.',
+                alert_archive_purchased: '🎉 Đã mua sở hữu vĩnh viễn \'{title}\'! ({price} PI)\n95% số tiền sẽ chia cho các tác giả tham gia theo tỷ lệ.',
+                confirm_clear_alarms: 'Bạn có chắc muốn xóa toàn bộ lịch sử thông báo?',
+                confirm_delete_item: 'Bạn có muốn xóa \'{label}\' khỏi danh sách?',
+                confirm_delete_notice: 'Bạn có chắc muốn xóa thông báo này?',
+                val_max_chars: '⚠️ {label} tối đa {max} ký tự. (Hiện tại: {cur})',
+                val_empty_space: '⚠️ {label} không được chỉ nhập khoảng trắng. Vui lòng nhập nội dung.',
+                val_spam_space: '⚠️ Phát hiện quá nhiều khoảng trắng hoặc xuống dòng liên tiếp trong {label}.',
+                val_min_chars: '⚠️ {label} cần tối thiểu {min} ký tự hợp lệ. (Hiện tại: {cur})'
             }
         };
 
@@ -3029,7 +4835,199 @@ html, body {
             // Footer
             const footerDesc = document.querySelector('#mainFooter .copyright-desc');
             if (footerDesc) footerDesc.innerText = t('footer_copyright');
+            if (typeof applyStage2DomTranslations === 'function') applyStage2DomTranslations();
         }
+
+        function applyStage2DomTranslations() {
+            const setTxt = (sel, key) => {
+                const el = document.querySelector(sel);
+                if (el) el.innerText = t(key);
+            };
+            const setHtml = (sel, key) => {
+                const el = document.querySelector(sel);
+                if (el) el.innerHTML = t(key);
+            };
+            const setPh = (id, key) => {
+                const el = document.getElementById(id);
+                if (el) el.placeholder = t(key);
+            };
+
+            // 1. Country / Language Dropdowns (6 languages: KR, US, CN, ES, VI, ID)
+            const countryMap = {
+                ALL: 'country_all', KR: 'country_kr', US: 'country_us',
+                CN: 'country_cn', ES: 'country_es', VI: 'country_vi', ID: 'country_id'
+            };
+            ['relayCountrySelect', 'creatorCountrySelect'].forEach(selId => {
+                const sel = document.getElementById(selId);
+                if (!sel) return;
+                Array.from(sel.options).forEach(opt => {
+                    if (opt.value === 'ALL') {
+                        opt.text = t(selId === 'creatorCountrySelect' ? 'country_all_works' : 'country_all');
+                    } else if (countryMap[opt.value]) {
+                        opt.text = t(countryMap[opt.value]);
+                    }
+                });
+            });
+            const archSel = document.getElementById('archiveCountrySelect');
+            if (archSel) {
+                const archMap = {
+                    all: 'country_all_short', KR: 'country_kr_short', US: 'country_us_short',
+                    CN: 'country_cn_short', ES: 'country_es_short', VI: 'country_vi_short', ID: 'country_id_short'
+                };
+                Array.from(archSel.options).forEach(opt => {
+                    if (archMap[opt.value]) opt.text = t(archMap[opt.value]);
+                });
+            }
+
+            // 2. Form Selects (Format, Genre, Length)
+            const fmtMap = { '소설': 'fmt_novel_opt', '시나리오/대본': 'fmt_scenario_opt', '에세이': 'fmt_essay_opt' };
+            ['selectFormat', 'selectCreatorFormat'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (sel) Array.from(sel.options).forEach(o => { if (fmtMap[o.value]) o.text = t(fmtMap[o.value]); });
+            });
+            const genreMap = {
+                '역사': 'genre_hist_opt', '추리': 'genre_myst_opt', '공상 과학': 'genre_scifi_opt',
+                '판타지': 'genre_fant_opt', '로맨스': 'genre_rom_opt', '드라마': 'genre_drama_opt'
+            };
+            ['selectGenre', 'selectCreatorGenre'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (sel) Array.from(sel.options).forEach(o => { if (genreMap[o.value]) o.text = t(genreMap[o.value]); });
+            });
+            const lenMap = { '단편 (5-10 Chs)': 'len_short_opt', '장편 (10+ Chs)': 'len_long_opt' };
+            ['selectLength', 'selectCreatorLength'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (sel) Array.from(sel.options).forEach(o => { if (lenMap[o.value]) o.text = t(lenMap[o.value]); });
+            });
+
+            // 3. Placeholders
+            setPh('inputSubAdminId', 'admin_sub_placeholder');
+            setPh('inputCommentText', 'comment_placeholder');
+            setPh('inputNoticeTitle', 'notice_title_ph');
+            setPh('inputNoticeContent', 'notice_content_ph');
+            setPh('inputFreeTitle', 'free_title_ph');
+            setPh('inputFreeContent', 'free_content_ph');
+            setPh('inputTitle', 'ph_enter_title_150');
+            setPh('inputSubtitle', 'ph_ch1_sub_150');
+            setPh('storyContent', 'ph_ch1_content_relay');
+            setPh('inputCreatorTitle', 'ph_creator_title_150');
+            setPh('inputCreatorSubtitle', 'ph_ch1_sub_150');
+            setPh('creatorContent', 'ph_creator_ch1_content');
+            setPh('writerSubtitleInput', 'ph_ch_sub_150');
+            setPh('writerInputContent', 'ph_continuation_body');
+            setPh('inlineWriterSubtitle', 'ph_inline_sub');
+            setPh('inlineWriterContent', 'ph_continuation_body');
+            setPh('inputCreatorContinueSubtitle', 'ph_ch_sub_150');
+            setPh('inputCreatorContinueContent', 'ph_creator_cont_body');
+
+            // 4. Modals & Buttons
+            setTxt('#creatorStudioModal .modal-title', 'modal_studio_title');
+            setTxt('#creatorStudioModal button[onclick="claimCreatorEarnings()"]', 'studio_claim_btn');
+            setTxt('#creatorStudioModal button[onclick="closeModal(\'creatorStudioModal\')"]', 'btn_close');
+
+            setTxt('#subscriptionActivityModal .modal-title', 'modal_sub_title');
+            setTxt('#subscriptionActivityModal button[onclick="closeModal(\'subscriptionActivityModal\')"]', 'btn_close');
+
+            setTxt('#alarmModal .modal-title', 'modal_alarm_title');
+            setTxt('#alarmModal button[onclick="closeModal(\'alarmModal\')"]', 'btn_close');
+
+            setTxt('#adminDashboardModal .modal-title', 'modal_admin_title');
+            setTxt('#btnClaimPlatformEarnings', 'admin_claim_platform_btn');
+            setTxt('#adminDashboardModal button[onclick="addSubAdmin()"]', 'admin_grant_btn');
+            setTxt('#btnAdminFilterReported', 'admin_filter_reported');
+            setTxt('#btnAdminFilterBlind', 'admin_filter_blind');
+            setTxt('#adminDashboardModal button[onclick="closeModal(\'adminDashboardModal\')"]', 'btn_close');
+
+            setTxt('#prevChaptersTitle', 'modal_prev_title');
+            setTxt('#relayPrevChaptersModal button[onclick="closeModal(\'relayPrevChaptersModal\')"]', 'btn_close');
+
+            setTxt('#candidateReaderTitle', 'modal_cand_reader_title');
+            setTxt('#btnVoteThisCandidate', 'btn_vote_this');
+            setTxt('#btnReportCandidate', 'btn_report');
+            setTxt('#btnBackFromCandidateReader', 'btn_back_list');
+
+            setTxt('#commentModalTitle', 'modal_comment_title');
+            setTxt('#btn-submit-comment', 'comment_submit_btn');
+            setTxt('#chapterCommentModal button[onclick="closeModal(\'chapterCommentModal\')"]', 'btn_close');
+
+            setTxt('#aboutModal .modal-title', 'modal_about_title');
+            setHtml('#aboutModal .modal-content > div:nth-child(2)', `<b>${t('about_vision_heading')}</b><br>${t('about_vision_body')}`);
+            setTxt('#aboutModal button[onclick="closeModal(\'aboutModal\')"]', 'btn_close');
+
+            setTxt('#noticeModal .modal-title', 'modal_notice_title');
+            setTxt('#btnCancelNoticeEdit', 'notice_cancel_edit');
+            setTxt('#btn-submit-notice', 'notice_submit_btn');
+            setTxt('#noticeModal button[onclick="closeModal(\'noticeModal\')"]', 'btn_close');
+
+            setTxt('#contactModal button[onclick="closeModal(\'contactModal\')"]', 'btn_close');
+
+            setTxt('#freeBoardModal .modal-title', 'modal_free_title');
+            setTxt('#btn-submit-free', 'free_submit_btn');
+            setTxt('#freeBoardModal button[onclick="closeModal(\'freeBoardModal\')"]', 'btn_close');
+
+            setTxt('#termsModal .modal-title', 'modal_terms_title');
+            setTxt('#termsModal button[onclick="closeModal(\'termsModal\')"]', 'btn_close');
+
+            setTxt('#privacyModal .modal-title', 'modal_privacy_title');
+            setTxt('#privacyModal button[onclick="closeModal(\'privacyModal\')"]', 'btn_close');
+
+            setTxt('#archiveChapterListTitle', 'modal_archive_ch_title');
+            setTxt('#archiveChapterListModal button[onclick="closeModal(\'archiveChapterListModal\')"]', 'btn_close');
+
+            setTxt('#archiveReaderTitle', 'modal_archive_reader_title');
+            setTxt('button[onclick="setReaderTheme(\'dark\')"]', 'reader_dark_theme');
+            setTxt('button[onclick="setReaderTheme(\'light\')"]', 'reader_light_theme');
+            setTxt('button[onclick="moveArchiveChapter(-1)"]', 'reader_prev_ch');
+            setTxt('button[onclick="moveArchiveChapter(1)"]', 'reader_next_ch');
+            setTxt('button[onclick="jumpArchiveChapter(1)"]', 'reader_first_ch');
+            setTxt('button[onclick="openArchiveChapterListModal()"]', 'reader_all_ch_list');
+            setTxt('button[onclick="rateArchiveBook(1)"]', 'reader_rate_1');
+            setTxt('button[onclick="rateArchiveBook(2)"]', 'reader_rate_2');
+            setTxt('button[onclick="rateArchiveBook(3)"]', 'reader_rate_3');
+            setTxt('button[onclick="rateArchiveBook(4)"]', 'reader_rate_4');
+            setTxt('button[onclick="rateArchiveBook(5)"]', 'reader_rate_5');
+            setTxt('#archiveReaderBottomNav button', 'reader_other_works');
+
+            setTxt('#createModal .modal-title', 'modal_create_relay_title');
+            setTxt('#btn-submit-relay', 'btn_create_relay_free');
+            setTxt('#createLengthGuideNotice', 'guide_short_rule_auto');
+
+            setTxt('#createCreatorModal .modal-title', 'modal_create_creator_title');
+            setTxt('#btn-submit-creator', 'btn_create_creator_free');
+            setTxt('#creatorCreateLengthGuideNotice', 'guide_long_rule');
+
+            setTxt('#writerTitle', 'modal_writer_title');
+            setTxt('#writerInputLabel', 'label_my_continuation');
+            setHtml('#writerModalContent > div:nth-child(5)', t('writer_rule_notice'));
+            setTxt('label[for="checkFinalChapterWrite"]', 'check_final_relay');
+            setTxt('#writerFinalMandatoryRow', 'mandatory_final_notice');
+            setTxt('button[onclick="saveRelayDraft()"]', 'btn_save_draft_icon');
+            setTxt('#btn-submit-write', 'btn_submit_write');
+
+            setTxt('#integratedTitle', 'modal_integrated_title');
+            setTxt('#integratedRelayModal button[onclick="openUnifiedCommentRoom(\'relay\')"]', 'btn_enter_comment_room');
+            setTxt('#integratedInlineEditor span[style*="var(--success-green)"]', 'inline_write_header');
+            setTxt('button[onclick="saveInlineRelayDraft()"]', 'btn_save_draft');
+            setTxt('#btn-inline-submit', 'btn_submit');
+            setTxt('button[onclick="closeRelayDetailModal()"]', 'btn_close');
+
+            setTxt('#voteModalTitle', 'modal_vote_title');
+            setTxt('button[onclick="closeModal(\'readVoteModal\')"]', 'btn_close');
+
+            setTxt('#creatorModalTitle', 'modal_creator_list_title');
+            setTxt('#creatorReadModal button[onclick="openUnifiedCommentRoom(\'creator\')"]', 'btn_enter_comment_room');
+            setTxt('#btnContinueCreatorWrite', 'btn_continue_creator');
+            setTxt('button[onclick="closeModal(\'creatorReadModal\')"]', 'btn_close');
+
+            setTxt('#creatorContinueModalTitle', 'modal_creator_cont_title');
+            setTxt('label[for="checkFinalChapterCreator"]', 'check_final_creator');
+            setTxt('#creatorFinalMandatoryRow', 'mandatory_final_notice');
+            setTxt('#btn-submit-creator-continue', 'btn_publish_next_ch');
+
+            setTxt('#singleReaderTitle', 'modal_single_reader_title');
+            setTxt('button[onclick="openCreatorReadModalFromReader()"]', 'btn_back_short');
+            setTxt('#btnReportCreatorSingle', 'btn_report');
+        }
+
 
 
         // 1. 구글 번역 초기화 (도메인 전체 쿠키 트래킹 활성화)
@@ -3050,9 +5048,16 @@ function getNationCode(selectElementId) {
         'ko': 'KR', 'korean': 'KR', 'kr': 'KR',
         'en': 'US', 'english': 'US', 'us': 'US',
         'zh': 'CN', 'chinese': 'CN', 'cn': 'CN',
+        'ja': 'JP', 'japanese': 'JP', 'jp': 'JP',
         'es': 'ES', 'spanish': 'ES', 'espaniol': 'ES',
         'vn': 'VN', 'vietnamese': 'VN', 'tieng viet': 'VN',
         'id': 'ID', 'indonesian': 'ID',
+        'hi': 'IN', 'hindi': 'IN', 'in': 'IN',
+        'tl': 'PH', 'fil': 'PH', 'tagalog': 'PH', 'ph': 'PH',
+        'it': 'IT', 'italian': 'IT',
+        'fr': 'FR', 'french': 'FR',
+        'de': 'DE', 'german': 'DE', 'deutsch': 'DE',
+        'nl': 'NL', 'dutch': 'NL', 'nederlands': 'NL'
     };
     
     // 맵에 있으면 해당 코드 반환, 없으면 대문자로 변환해서 반환 (두 글자 보장)
@@ -3093,622 +5098,6 @@ function getNationCode(selectElementId) {
             }
         }
 
-        // ============================================================================
-// [2단계 다국어(i18n) 전체 패치 - 충돌 해결 완료 버전]
-// 기존 t(key, vars) 함수는 건드리지 않고, 2단계 사전 병합 및 동적 UI 동기화만 포함합니다.
-// 위치: setUserLanguage(...) 함수 닫는 '}' 바로 아래 ~ updateCreatorHubBadges() 위
-// ============================================================================
-
-const I18N_STAGE2_EXT = {
-  ko: {
-    // 1. 공통 / 상태 / 버튼
-    common_close: "닫기",
-    common_cancel: "취소",
-    common_confirm: "확인",
-    common_save: "저장",
-    common_delete: "삭제",
-    common_edit: "수정",
-    common_submit: "등록",
-    common_search: "검색",
-    common_loading: "불러오는 중...",
-    common_login_required: "Pi 로그인 후 이용할 수 있습니다.",
-    common_network_error: "네트워크 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
-    common_empty_input: "내용을 입력해주세요.",
-    common_pi_unit: "PI",
-
-    // 2. 사이드 드로어 / 내 정보 / 구독 활동
-    drawer_guest_name: "로그인이 필요합니다",
-    drawer_login_btn: "Pi 지갑 로그인",
-    drawer_logout_btn: "로그아웃",
-    drawer_menu_studio: "크리에이터 스튜디오",
-    drawer_menu_subs: "나의 구독 활동",
-    drawer_menu_alarms: "알림함",
-    drawer_menu_notice: "공지사항",
-    drawer_menu_freeboard: "자유게시판",
-    drawer_menu_guide: "이용 안내 / 규칙",
-    subs_modal_title: "나의 구독 활동",
-    subs_tab_following: "구독 중인 작품",
-    subs_tab_purchased: "구매한 아카이브",
-    subs_tab_participated: "참여한 릴레이",
-    subs_empty_following: "구독 중인 작품이 없습니다.",
-    subs_empty_purchased: "구매한 아카이브 도서가 없습니다.",
-    subs_empty_participated: "참여한 릴레이 내역이 없습니다.",
-    subs_badge_active: "연재중",
-    subs_badge_completed: "완결",
-
-    // 3. 크리에이터 스튜디오
-    studio_title: "크리에이터 스튜디오",
-    studio_tab_my_works: "내 개설 작품",
-    studio_tab_my_entries: "내 이어쓰기/회차",
-    studio_tab_revenue: "정산 및 상금 내역",
-    studio_total_earned: "누적 획득 보상",
-    studio_archive_sales: "아카이브 판매 수익 (95%)",
-    studio_relay_prize: "릴레이 우승 상금",
-    studio_empty_works: "개설한 작품이 없습니다.",
-    studio_empty_entries: "작성한 이어쓰기 및 회차가 없습니다.",
-    studio_status_pending: "심사/대기중",
-    studio_status_adopted: "채택됨",
-    studio_status_rejected: "미채택",
-
-    // 4. 알림 모달
-    alarm_title: "알림함",
-    alarm_mark_all_read: "모두 읽음 처리",
-    alarm_empty: "새로운 알림이 없습니다.",
-    alarm_type_adopted: "작성하신 릴레이 문단이 다음 회차로 채택되었습니다!",
-    alarm_type_comment: "작품 댓글 소통방에 새 메시지가 등록되었습니다.",
-    alarm_type_prize: "릴레이 우승 상금이 정산되었습니다.",
-    alarm_type_sale: "아카이브 도서가 판매되어 수익이 정산되었습니다.",
-
-    // 5. 댓글 소통방
-    chat_room_title: "작품 댓글 소통방",
-    chat_placeholder: "작품에 대한 감상이나 의견을 남겨주세요 (공백 도배 금지)",
-    chat_send_btn: "전송",
-    chat_empty: "아직 등록된 댓글이 없습니다. 첫 인사를 남겨보세요!",
-    chat_spam_warning: "과도한 공백 또는 줄바꿈 도배는 등록할 수 없습니다.",
-
-    // 6. 릴레이 이어쓰기 & 오리지널 작품/회차 작성 모달
-    write_relay_title: "릴레이 이어쓰기 참여",
-    write_relay_deposit_info: "참여 보증금: {amount} PI (채택 시 우승 상금 풀 적립)",
-    write_relay_placeholder: "앞선 이야기의 흐름을 이어 흥미진진한 다음 내용을 작성해주세요...",
-    write_relay_submit_btn: "보증금 결제 및 이어쓰기 등록",
-    write_orig_title: "오리지널 새 회차 작성",
-    write_orig_chapter_title_ph: "회차 소제목을 입력하세요",
-    write_orig_content_ph: "본문 내용을 입력하세요...",
-    write_orig_submit_btn: "회차 발행하기",
-    create_work_title: "새 작품 개설하기",
-    create_work_type_relay: "릴레이 소설 (협업 참여형)",
-    create_work_type_orig: "오리지널 연재 (단독 연재형)",
-    create_work_name_ph: "작품 제목을 입력하세요",
-    create_work_desc_ph: "작품 소개 및 세계관을 입력하세요",
-
-    // 7. 아카이브 리더 / 검색 / 별점
-    archive_search_ph: "작품명, 작가명으로 아카이브 검색...",
-    archive_purchase_btn: "0.5 PI로 전체 열람 구매",
-    archive_purchased_badge: "소장중 · 전체 열람 가능",
-    archive_reader_prev: "이전 화",
-    archive_reader_next: "다음 화",
-    archive_reader_toc: "목차",
-    archive_rating_label: "작품 별점 남기기",
-    archive_rating_submit: "별점 등록",
-    archive_rating_done: "별점이 반영되었습니다. 감사합니다!"
-  },
-
-  en: {
-    // 1. Common / Status / Buttons
-    common_close: "Close",
-    common_cancel: "Cancel",
-    common_confirm: "Confirm",
-    common_save: "Save",
-    common_delete: "Delete",
-    common_edit: "Edit",
-    common_submit: "Post",
-    common_search: "Search",
-    common_loading: "Loading...",
-    common_login_required: "Please sign in with Pi first.",
-    common_network_error: "A network error occurred. Please try again shortly.",
-    common_empty_input: "Please enter your text.",
-    common_pi_unit: "PI",
-
-    // 2. Side Drawer / Profile / Subscriptions
-    drawer_guest_name: "Sign-in Required",
-    drawer_login_btn: "Sign in with Pi",
-    drawer_logout_btn: "Sign Out",
-    drawer_menu_studio: "Creator Studio",
-    drawer_menu_subs: "My Subscriptions",
-    drawer_menu_alarms: "Notifications",
-    drawer_menu_notice: "Announcements",
-    drawer_menu_freeboard: "Community Board",
-    drawer_menu_guide: "Guide & Rules",
-    subs_modal_title: "My Subscriptions",
-    subs_tab_following: "Following",
-    subs_tab_purchased: "Purchased Books",
-    subs_tab_participated: "Joined Relays",
-    subs_empty_following: "You are not following any titles yet.",
-    subs_empty_purchased: "No purchased archive books yet.",
-    subs_empty_participated: "No relay participation history yet.",
-    subs_badge_active: "Ongoing",
-    subs_badge_completed: "Completed",
-
-    // 3. Creator Studio
-    studio_title: "Creator Studio",
-    studio_tab_my_works: "My Created Titles",
-    studio_tab_my_entries: "My Chapters & Entries",
-    studio_tab_revenue: "Earnings & Prizes",
-    studio_total_earned: "Total Rewards Earned",
-    studio_archive_sales: "Archive Sales Revenue (95%)",
-    studio_relay_prize: "Relay Winner Prizes",
-    studio_empty_works: "You haven't created any titles yet.",
-    studio_empty_entries: "No chapters or relay entries submitted yet.",
-    studio_status_pending: "Pending",
-    studio_status_adopted: "Adopted",
-    studio_status_rejected: "Not Selected",
-
-    // 4. Notifications Modal
-    alarm_title: "Notifications",
-    alarm_mark_all_read: "Mark All Read",
-    alarm_empty: "No new notifications.",
-    alarm_type_adopted: "Your relay entry has been adopted as the next chapter!",
-    alarm_type_comment: "A new message was posted in the title's comment room.",
-    alarm_type_prize: "Your relay winner prize has been settled.",
-    alarm_type_sale: "Your archive book was sold and revenue has been credited.",
-
-    // 5. Comment Room
-    chat_room_title: "Title Comment Room",
-    chat_placeholder: "Share your thoughts on this title (no whitespace spam)",
-    chat_send_btn: "Send",
-    chat_empty: "No comments yet. Be the first to say hello!",
-    chat_spam_warning: "Excessive spaces or blank line spam is not allowed.",
-
-    // 6. Relay & Original Writing Modals
-    write_relay_title: "Join Story Relay",
-    write_relay_deposit_info: "Entry Deposit: {amount} PI (Added to winner prize pool)",
-    write_relay_placeholder: "Continue the story smoothly from the previous chapter...",
-    write_relay_submit_btn: "Pay Deposit & Submit Entry",
-    write_orig_title: "Publish New Original Chapter",
-    write_orig_chapter_title_ph: "Enter chapter subtitle",
-    write_orig_content_ph: "Write your chapter content here...",
-    write_orig_submit_btn: "Publish Chapter",
-    create_work_title: "Create New Title",
-    create_work_type_relay: "Relay Story (Collaborative)",
-    create_work_type_orig: "Original Series (Solo)",
-    create_work_name_ph: "Enter title name",
-    create_work_desc_ph: "Enter synopsis and world-building details",
-
-    // 7. Archive Reader / Search / Rating
-    archive_search_ph: "Search archive by title or author...",
-    archive_purchase_btn: "Unlock Full Book for 0.5 PI",
-    archive_purchased_badge: "Owned · Full Access",
-    archive_reader_prev: "Prev",
-    archive_reader_next: "Next",
-    archive_reader_toc: "Contents",
-    archive_rating_label: "Rate This Book",
-    archive_rating_submit: "Submit Rating",
-    archive_rating_done: "Your rating has been submitted. Thank you!"
-  },
-
-  "zh-CN": {
-    // 1. 通用 / 状态 / 按钮
-    common_close: "关闭",
-    common_cancel: "取消",
-    common_confirm: "确认",
-    common_save: "保存",
-    common_delete: "删除",
-    common_edit: "编辑",
-    common_submit: "发布",
-    common_search: "搜索",
-    common_loading: "加载中...",
-    common_login_required: "请先使用 Pi 账号登录。",
-    common_network_error: "网络发生错误，请稍后再试。",
-    common_empty_input: "请输入内容。",
-    common_pi_unit: "PI",
-
-    // 2. 侧边栏 / 个人 / 订阅活动
-    drawer_guest_name: "需要登录",
-    drawer_login_btn: "Pi 钱包登录",
-    drawer_logout_btn: "退出登录",
-    drawer_menu_studio: "创作者工作室",
-    drawer_menu_subs: "我的订阅动态",
-    drawer_menu_alarms: "消息通知",
-    drawer_menu_notice: "公告栏",
-    drawer_menu_freeboard: "自由讨论区",
-    drawer_menu_guide: "使用指南与规则",
-    subs_modal_title: "我的订阅动态",
-    subs_tab_following: "正在订阅",
-    subs_tab_purchased: "已购归档书籍",
-    subs_tab_participated: "参与的接龙",
-    subs_empty_following: "暂无正在订阅的作品。",
-    subs_empty_purchased: "暂无已购买的归档书籍。",
-    subs_empty_participated: "暂无参与接龙的记录。",
-    subs_badge_active: "连载中",
-    subs_badge_completed: "已完结",
-
-    // 3. 创作者工作室
-    studio_title: "创作者工作室",
-    studio_tab_my_works: "我创建的作品",
-    studio_tab_my_entries: "我的接龙/章节",
-    studio_tab_revenue: "收益与奖金明细",
-    studio_total_earned: "累计获得奖励",
-    studio_archive_sales: "归档销售收益 (95%)",
-    studio_relay_prize: "接龙优胜奖金",
-    studio_empty_works: "暂无创建的作品。",
-    studio_empty_entries: "暂无提交的接龙或章节。",
-    studio_status_pending: "审核/等待中",
-    studio_status_adopted: "已采纳",
-    studio_status_rejected: "未采纳",
-
-    // 4. 通知弹窗
-    alarm_title: "消息通知",
-    alarm_mark_all_read: "全部标为已读",
-    alarm_empty: "暂无新通知。",
-    alarm_type_adopted: "您撰写的接龙段落已被采纳为下一章！",
-    alarm_type_comment: "作品评论交流室有新消息。",
-    alarm_type_prize: "您的接龙优胜奖金已结算。",
-    alarm_type_sale: "您的归档书籍已售出，收益已到账。",
-
-    // 5. 评论交流室
-    chat_room_title: "作品评论交流室",
-    chat_placeholder: "请留下您对作品的感想或建议（禁止空格刷屏）",
-    chat_send_btn: "发送",
-    chat_empty: "暂无评论，快来抢沙发吧！",
-    chat_spam_warning: "禁止发布过多空格或空行刷屏内容。",
-
-    // 6. 接龙续写 & 原创章节弹窗
-    write_relay_title: "参与故事接龙",
-    write_relay_deposit_info: "参与保证金：{amount} PI（采纳后计入优胜奖金池）",
-    write_relay_placeholder: "承接前文剧情，续写精彩的下一段故事...",
-    write_relay_submit_btn: "支付保证金并提交续写",
-    write_orig_title: "发布原创最新章节",
-    write_orig_chapter_title_ph: "请输入章节小标题",
-    write_orig_content_ph: "请输入正文内容...",
-    write_orig_submit_btn: "发布章节",
-    create_work_title: "创建新作品",
-    create_work_type_relay: "接龙小说（多人协作）",
-    create_work_type_orig: "原创连载（独立创作）",
-    create_work_name_ph: "请输入作品标题",
-    create_work_desc_ph: "请输入作品简介与世界观设定",
-
-    // 7. 归档阅读器 / 搜索 / 评分
-    archive_search_ph: "按作品名或作者搜索归档...",
-    archive_purchase_btn: "支付 0.5 PI 解锁全文",
-    archive_purchased_badge: "已拥有 · 可阅读全文",
-    archive_reader_prev: "上一章",
-    archive_reader_next: "下一章",
-    archive_reader_toc: "目录",
-    archive_rating_label: "为作品评分",
-    archive_rating_submit: "提交评分",
-    archive_rating_done: "评分已提交，感谢您的支持！"
-  },
-
-  id: {
-    // 1. Umum / Status / Tombol
-    common_close: "Tutup",
-    common_cancel: "Batal",
-    common_confirm: "Konfirmasi",
-    common_save: "Simpan",
-    common_delete: "Hapus",
-    common_edit: "Ubah",
-    common_submit: "Kirim",
-    common_search: "Cari",
-    common_loading: "Memuat...",
-    common_login_required: "Silakan masuk dengan akun Pi terlebih dahulu.",
-    common_network_error: "Terjadi kesalahan jaringan. Silakan coba lagi nanti.",
-    common_empty_input: "Silakan masukkan teks Anda.",
-    common_pi_unit: "PI",
-
-    // 2. Drawer Samping / Profil / Langganan
-    drawer_guest_name: "Perlu Masuk",
-    drawer_login_btn: "Masuk dengan Dompet Pi",
-    drawer_logout_btn: "Keluar",
-    drawer_menu_studio: "Studio Kreator",
-    drawer_menu_subs: "Aktivitas Langganan Saya",
-    drawer_menu_alarms: "Notifikasi",
-    drawer_menu_notice: "Pengumuman",
-    drawer_menu_freeboard: "Forum Komunitas",
-    drawer_menu_guide: "Panduan & Aturan",
-    subs_modal_title: "Aktivitas Langganan Saya",
-    subs_tab_following: "Diikuti",
-    subs_tab_purchased: "Buku Arsip Dibeli",
-    subs_tab_participated: "Estafet Diikuti",
-    subs_empty_following: "Belum ada karya yang diikuti.",
-    subs_empty_purchased: "Belum ada buku arsip yang dibeli.",
-    subs_empty_participated: "Belum ada riwayat partisipasi estafet.",
-    subs_badge_active: "Berlanjut",
-    subs_badge_completed: "Tamat",
-
-    // 3. Studio Kreator
-    studio_title: "Studio Kreator",
-    studio_tab_my_works: "Karya Buatan Saya",
-    studio_tab_my_entries: "Bab & Sambungan Saya",
-    studio_tab_revenue: "Pendapatan & Hadiah",
-    studio_total_earned: "Total Hadiah Diperoleh",
-    studio_archive_sales: "Pendapatan Penjualan Arsip (95%)",
-    studio_relay_prize: "Hadiah Pemenang Estafet",
-    studio_empty_works: "Anda belum membuat karya apa pun.",
-    studio_empty_entries: "Belum ada bab atau sambungan cerita yang dikirim.",
-    studio_status_pending: "Menunggu",
-    studio_status_adopted: "Terpilih",
-    studio_status_rejected: "Tidak Terpilih",
-
-    // 4. Modal Notifikasi
-    alarm_title: "Notifikasi",
-    alarm_mark_all_read: "Tandai Semua Dibaca",
-    alarm_empty: "Tidak ada notifikasi baru.",
-    alarm_type_adopted: "Sambungan cerita estafet Anda terpilih menjadi bab berikutnya!",
-    alarm_type_comment: "Ada pesan baru di ruang komentar karya.",
-    alarm_type_prize: "Hadiah pemenang estafet Anda telah dicairkan.",
-    alarm_type_sale: "Buku arsip Anda terjual dan pendapatan telah masuk.",
-
-    // 5. Ruang Komentar
-    chat_room_title: "Ruang Komentar Karya",
-    chat_placeholder: "Tulis pendapat Anda tentang karya ini (dilarang spam spasi)",
-    chat_send_btn: "Kirim",
-    chat_empty: "Belum ada komentar. Jadilah yang pertama menyapa!",
-    chat_spam_warning: "Spam spasi atau baris kosong berlebihan tidak diperbolehkan.",
-
-    // 6. Modal Menulis Estafet & Orisinal
-    write_relay_title: "Ikut Estafet Cerita",
-    write_relay_deposit_info: "Deposit Partisipasi: {amount} PI (Masuk ke pool hadiah pemenang)",
-    write_relay_placeholder: "Lanjutkan alur cerita dari bagian sebelumnya dengan menarik...",
-    write_relay_submit_btn: "Bayar Deposit & Kirim Sambungan",
-    write_orig_title: "Terbitkan Bab Orisinal Baru",
-    write_orig_chapter_title_ph: "Masukkan subjudul bab",
-    write_orig_content_ph: "Tulis isi cerita di sini...",
-    write_orig_submit_btn: "Terbitkan Bab",
-    create_work_title: "Buat Karya Baru",
-    create_work_type_relay: "Cerita Estafet (Kolaboratif)",
-    create_work_type_orig: "Seri Orisinal (Solo)",
-    create_work_name_ph: "Masukkan judul karya",
-    create_work_desc_ph: "Masukkan sinopsis dan detail dunia cerita",
-
-    // 7. Pembaca Arsip / Pencarian / Penilaian
-    archive_search_ph: "Cari arsip berdasarkan judul atau penulis...",
-    archive_purchase_btn: "Buka Akses Penuh 0.5 PI",
-    archive_purchased_badge: "Dimiliki · Akses Penuh",
-    archive_reader_prev: "Sebelumnya",
-    archive_reader_next: "Berikutnya",
-    archive_reader_toc: "Daftar Isi",
-    archive_rating_label: "Beri Nilai Buku Ini",
-    archive_rating_submit: "Kirim Nilai",
-    archive_rating_done: "Penilaian Anda telah disimpan. Terima kasih!"
-  },
-
-  es: {
-    // 1. Común / Estado / Botones
-    common_close: "Cerrar",
-    common_cancel: "Cancelar",
-    common_confirm: "Confirmar",
-    common_save: "Guardar",
-    common_delete: "Eliminar",
-    common_edit: "Editar",
-    common_submit: "Publicar",
-    common_search: "Buscar",
-    common_loading: "Cargando...",
-    common_login_required: "Inicia sesión con tu cuenta de Pi primero.",
-    common_network_error: "Error de red. Inténtalo de nuevo en unos momentos.",
-    common_empty_input: "Por favor, escribe algún contenido.",
-    common_pi_unit: "PI",
-
-    // 2. Menú Lateral / Perfil / Suscripciones
-    drawer_guest_name: "Inicio de sesión requerido",
-    drawer_login_btn: "Iniciar sesión con Pi",
-    drawer_logout_btn: "Cerrar sesión",
-    drawer_menu_studio: "Estudio del Creador",
-    drawer_menu_subs: "Mis Suscripciones",
-    drawer_menu_alarms: "Notificaciones",
-    drawer_menu_notice: "Anuncios",
-    drawer_menu_freeboard: "Foro Libre",
-    drawer_menu_guide: "Guía y Reglas",
-    subs_modal_title: "Mis Suscripciones",
-    subs_tab_following: "Siguiendo",
-    subs_tab_purchased: "Libros Comprados",
-    subs_tab_participated: "Relevos Participados",
-    subs_empty_following: "Aún no sigues ninguna obra.",
-    subs_empty_purchased: "Aún no has comprado libros del archivo.",
-    subs_empty_participated: "Aún no has participado en ningún relevo.",
-    subs_badge_active: "En emisión",
-    subs_badge_completed: "Finalizada",
-
-    // 3. Estudio del Creador
-    studio_title: "Estudio del Creador",
-    studio_tab_my_works: "Mis Obras Creadas",
-    studio_tab_my_entries: "Mis Capítulos y Entregas",
-    studio_tab_revenue: "Ingresos y Premios",
-    studio_total_earned: "Recompensas Totales",
-    studio_archive_sales: "Ventas del Archivo (95%)",
-    studio_relay_prize: "Premios por Relevos Ganados",
-    studio_empty_works: "Aún no has creado ninguna obra.",
-    studio_empty_entries: "Aún no has enviado capítulos ni entregas.",
-    studio_status_pending: "Pendiente",
-    studio_status_adopted: "Seleccionado",
-    studio_status_rejected: "No seleccionado",
-
-    // 4. Modal de Notificaciones
-    alarm_title: "Notificaciones",
-    alarm_mark_all_read: "Marcar todo como leído",
-    alarm_empty: "No tienes notificaciones nuevas.",
-    alarm_type_adopted: "¡Tu entrega de relevo fue elegida como el siguiente capítulo!",
-    alarm_type_comment: "Hay un nuevo mensaje en la sala de comentarios de la obra.",
-    alarm_type_prize: "Se ha liquidado tu premio de ganador de relevo.",
-    alarm_type_sale: "Se vendió tu libro del archivo y se acreditaron tus ingresos.",
-
-    // 5. Sala de Comentarios
-    chat_room_title: "Sala de Comentarios",
-    chat_placeholder: "Comparte tu opinión sobre la obra (sin spam de espacios)",
-    chat_send_btn: "Enviar",
-    chat_empty: "Aún no hay comentarios. ¡Sé el primero en escribir!",
-    chat_spam_warning: "No se permite el exceso de espacios o líneas en blanco.",
-
-    // 6. Modales de Escritura (Relevo y Original)
-    write_relay_title: "Participar en el Relevo",
-    write_relay_deposit_info: "Depósito: {amount} PI (Se suma al pozo del ganador)",
-    write_relay_placeholder: "Continúa la historia manteniendo el hilo narrativo...",
-    write_relay_submit_btn: "Pagar Depósito y Enviar",
-    write_orig_title: "Publicar Nuevo Capítulo Original",
-    write_orig_chapter_title_ph: "Ingresa el subtítulo del capítulo",
-    write_orig_content_ph: "Escribe el contenido del capítulo aquí...",
-    write_orig_submit_btn: "Publicar Capítulo",
-    create_work_title: "Crear Nueva Obra",
-    create_work_type_relay: "Historia de Relevo (Colaborativa)",
-    create_work_type_orig: "Serie Original (Individual)",
-    create_work_name_ph: "Ingresa el título de la obra",
-    create_work_desc_ph: "Ingresa la sinopsis y detalles del universo",
-
-    // 7. Lector de Archivo / Búsqueda / Calificación
-    archive_search_ph: "Buscar en el archivo por título o autor...",
-    archive_purchase_btn: "Desbloquear por 0.5 PI",
-    archive_purchased_badge: "Adquirido · Acceso completo",
-    archive_reader_prev: "Anterior",
-    archive_reader_next: "Siguiente",
-    archive_reader_toc: "Índice",
-    archive_rating_label: "Calificar esta obra",
-    archive_rating_submit: "Enviar calificación",
-    archive_rating_done: "¡Tu calificación ha sido registrada! ¡Gracias!"
-  },
-
-  vi: {
-    // 1. Chung / Trạng thái / Nút
-    common_close: "Đóng",
-    common_cancel: "Hủy",
-    common_confirm: "Xác nhận",
-    common_save: "Lưu",
-    common_delete: "Xóa",
-    common_edit: "Sửa",
-    common_submit: "Đăng",
-    common_search: "Tìm kiếm",
-    common_loading: "Đang tải...",
-    common_login_required: "Vui lòng đăng nhập bằng tài khoản Pi trước.",
-    common_network_error: "Lỗi kết nối mạng. Vui lòng thử lại sau.",
-    common_empty_input: "Vui lòng nhập nội dung.",
-    common_pi_unit: "PI",
-
-    // 2. Menu Bên / Hồ sơ / Đăng ký
-    drawer_guest_name: "Cần đăng nhập",
-    drawer_login_btn: "Đăng nhập bằng Ví Pi",
-    drawer_logout_btn: "Đăng xuất",
-    drawer_menu_studio: "Studio Sáng Tạo",
-    drawer_menu_subs: "Hoạt Động Theo Dõi",
-    drawer_menu_alarms: "Thông báo",
-    drawer_menu_notice: "Thông báo chung",
-    drawer_menu_freeboard: "Diễn đàn tự do",
-    drawer_menu_guide: "Hướng dẫn & Quy định",
-    subs_modal_title: "Hoạt Động Theo Dõi",
-    subs_tab_following: "Đang theo dõi",
-    subs_tab_purchased: "Sách lưu trữ đã mua",
-    subs_tab_participated: "Truyện tiếp sức đã tham gia",
-    subs_empty_following: "Bạn chưa theo dõi tác phẩm nào.",
-    subs_empty_purchased: "Bạn chưa mua sách lưu trữ nào.",
-    subs_empty_participated: "Chưa có lịch sử tham gia viết tiếp sức.",
-    subs_badge_active: "Đang ra",
-    subs_badge_completed: "Hoàn thành",
-
-    // 3. Studio Sáng Tạo
-    studio_title: "Studio Sáng Tạo",
-    studio_tab_my_works: "Tác phẩm đã tạo",
-    studio_tab_my_entries: "Chương & Đoạn đã viết",
-    studio_tab_revenue: "Doanh thu & Tiền thưởng",
-    studio_total_earned: "Tổng phần thưởng nhận được",
-    studio_archive_sales: "Doanh thu bán sách lưu trữ (95%)",
-    studio_relay_prize: "Tiền thưởng thắng tiếp sức",
-    studio_empty_works: "Bạn chưa tạo tác phẩm nào.",
-    studio_empty_entries: "Chưa có chương hoặc đoạn tiếp sức nào được gửi.",
-    studio_status_pending: "Đang chờ duyệt",
-    studio_status_adopted: "Được chọn",
-    studio_status_rejected: "Không được chọn",
-
-    // 4. Hộp Thông Báo
-    alarm_title: "Thông báo",
-    alarm_mark_all_read: "Đánh dấu tất cả đã đọc",
-    alarm_empty: "Không có thông báo mới.",
-    alarm_type_adopted: "Đoạn viết tiếp sức của bạn đã được chọn làm chương tiếp theo!",
-    alarm_type_comment: "Có tin nhắn mới trong phòng bình luận tác phẩm.",
-    alarm_type_prize: "Tiền thưởng thắng tiếp sức của bạn đã được thanh toán.",
-    alarm_type_sale: "Sách lưu trữ của bạn đã được bán và doanh thu đã được cộng.",
-
-    // 5. Phòng Bình Luận
-    chat_room_title: "Phòng Bình Luận Tác Phẩm",
-    chat_placeholder: "Chia sẻ cảm nghĩ của bạn về tác phẩm (cấm spam khoảng trắng)",
-    chat_send_btn: "Gửi",
-    chat_empty: "Chưa có bình luận nào. Hãy là người đầu tiên trò chuyện!",
-    chat_spam_warning: "Không được phép spam quá nhiều khoảng trắng hoặc dòng trống.",
-
-    // 6. Modal Viết Tiếp Sức & Nguyên Tác
-    write_relay_title: "Tham Gia Viết Tiếp Sức",
-    write_relay_deposit_info: "Tiền cọc tham gia: {amount} PI (Cộng vào quỹ thưởng người thắng)",
-    write_relay_placeholder: "Viết tiếp diễn biến hấp dẫn nối tiếp chương trước...",
-    write_relay_submit_btn: "Thanh toán cọc & Gửi bài",
-    write_orig_title: "Đăng Chương Nguyên Tác Mới",
-    write_orig_chapter_title_ph: "Nhập tiêu đề phụ của chương",
-    write_orig_content_ph: "Nhập nội dung chương tại đây...",
-    write_orig_submit_btn: "Xuất bản chương",
-    create_work_title: "Tạo Tác Phẩm Mới",
-    create_work_type_relay: "Truyện tiếp sức (Cộng tác)",
-    create_work_type_orig: "Truyện nguyên tác (Cá nhân)",
-    create_work_name_ph: "Nhập tên tác phẩm",
-    create_work_desc_ph: "Nhập tóm tắt và bối cảnh thế giới",
-
-    // 7. Trình Đọc Lưu Trữ / Tìm Kiếm / Đánh Giá
-    archive_search_ph: "Tìm kiếm lưu trữ theo tên tác phẩm hoặc tác giả...",
-    archive_purchase_btn: "Mở khóa toàn bộ với 0.5 PI",
-    archive_purchased_badge: "Đã sở hữu · Đọc toàn bộ",
-    archive_reader_prev: "Chương trước",
-    archive_reader_next: "Chương sau",
-    archive_reader_toc: "Mục lục",
-    archive_rating_label: "Đánh giá tác phẩm này",
-    archive_rating_submit: "Gửi đánh giá",
-    archive_rating_done: "Đã ghi nhận đánh giá của bạn. Cảm ơn!"
-  }
-};
-
-// ============================================================================
-// [1단계 I18N 객체에 2단계 키 자동 병합]
-// ============================================================================
-(function mergeStage2I18n() {
-  if (typeof I18N === "undefined") window.I18N = {};
-  Object.keys(I18N_STAGE2_EXT).forEach((lang) => {
-    I18N[lang] = Object.assign({}, I18N[lang] || {}, I18N_STAGE2_EXT[lang]);
-  });
-})();
-
-// ============================================================================
-// [HTML data-i18n / data-i18n-placeholder 일괄 적용 및 언어 전환 후크]
-// ============================================================================
-function applyStage2Translations() {
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.getAttribute("data-i18n");
-    if (key && typeof t === "function") el.textContent = t(key);
-  });
-
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    const key = el.getAttribute("data-i18n-placeholder");
-    if (key && typeof t === "function") el.setAttribute("placeholder", t(key));
-  });
-
-  if (typeof renderAlarmList === "function") {
-    const alarmModal = document.getElementById("alarmModal");
-    if (alarmModal && alarmModal.style.display !== "none") renderAlarmList();
-  }
-  if (typeof renderStudioHistoryList === "function") {
-    const studioModal = document.getElementById("studioModal");
-    if (studioModal && studioModal.style.display !== "none") renderStudioHistoryList();
-  }
-  if (typeof renderAllSubscriptionActivities === "function") {
-    const subsModal = document.getElementById("subscriptionModal");
-    if (subsModal && subsModal.style.display !== "none") renderAllSubscriptionActivities();
-  }
-}
-
-if (typeof setUserLanguage === "function") {
-  const _origSetUserLanguage = setUserLanguage;
-  window.setUserLanguage = function(lang) {
-    _origSetUserLanguage(lang);
-    applyStage2Translations();
-  };
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  applyStage2Translations();
-});
-        
         // 오리지널 허브 카운트 배지 실시간 갱신
         function updateCreatorHubBadges() {
             const activeCreators = creatorMockList.filter(item => !item.isBlind);
@@ -3729,7 +5118,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // 1. 중복 투표 방지 체크
             const voteCheckKey = `voted_${relayId}_ch_${activeCh}_${currentUserId}`;
             if (localStorage.getItem(voteCheckKey)) {
-                alert("⚠️ 이미 이 회차에 투표를 완료하셨습니다! 중복 투표는 하실 수 없습니다.");
+                alert(t("alert_already_voted"));
                 return;
             }
 
@@ -3740,7 +5129,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? rawChapterCandidates.find(c => c.author === candidateAuthor)
                 : rawChapterCandidates[candidateIndex];
             if (targetCheckCand && isCandidateBlinded(targetCheckCand)) {
-                alert("🚫 20회 이상 신고되어 블라인드 된 글에는 투표할 수 없습니다.");
+                alert(t("alert_blind_no_vote"));
                 return;
             }
             const activeCandidates = chapters.filter(c => Number(c.ch) === activeCh && Number(c.ch) > 1 && !isCandidateBlinded(c));
@@ -3785,7 +5174,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // 5. 💡 [핵심] 투표 성공 알림창 즉시 띄우기!
-            alert(`🎉 투표가 완료되었습니다! (현재 득표수: ${candidate ? candidate.votes : 0}표)`);
+            alert(t("alert_vote_done", { votes: candidate ? candidate.votes : 0 }));
 
             // 6. 💡 [핵심] 모달 안의 후보작 목록을 즉시 재렌더링하여 득표수 0표에서 올라간 숫자로 바로 갱신!
             if (typeof renderVoteCandidateList === 'function') {
@@ -4083,7 +5472,7 @@ function processRelayLifecycle(item, now = Date.now()) {
     if (!container) return;
 
     if (!Array.isArray(alarmList) || alarmList.length === 0) {
-        container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:15px;">새로운 실시간 알림이 없습니다.</div>`;
+        container.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:15px;">${t("js_no_alarms")}</div>`;
         return;
     }
 
@@ -4110,9 +5499,9 @@ function processRelayLifecycle(item, now = Date.now()) {
     let relayCountdownTimer = null;
 
 function formatRemainingTime(deadlineAt) {
-    if (!deadlineAt) return '마감 미정';
+    if (!deadlineAt) return t('js_deadline_tbd');
     const diffMs = new Date(deadlineAt).getTime() - Date.now();
-    if (diffMs <= 0) return '00일 00:00:00 (마감)';
+    if (diffMs <= 0) return t('js_deadline_ended');
 
     const totalSec = Math.floor(diffMs / 1000);
     const days = Math.floor(totalSec / 86400);
@@ -5037,7 +6426,7 @@ async function deleteSingleAlarm(idx) {
 
 async function clearAllAlarms() {
     if (!alarmList || alarmList.length === 0) return;
-    if (!confirm('알림 이력을 모두 삭제하시겠습니까?')) return;
+    if (!confirm(t("confirm_clear_alarms"))) return;
 
     const baseUrl = (typeof BACKEND_URL !== 'undefined' && BACKEND_URL)
         ? BACKEND_URL
@@ -5207,7 +6596,7 @@ async function clearAllAlarms() {
 
             let html = '';
             if (mergedHistory.length === 0) {
-                html = `<div class="modal-sub-item"><span>• 아직 참여한 릴레이나 연재 중인 오리지널 작품이 없습니다.</span></div>`;
+                html = `<div class="modal-sub-item"><span>${t("js_studio_empty")}</span></div>`;
             } else {
                 mergedHistory.forEach(item => {
                     const icon = item.type === 'creator' ? '🟢' : (item.type === 'relay' ? '✍️' : '🏛️');
@@ -5231,11 +6620,11 @@ async function clearAllAlarms() {
                 .filter(({ draft }) => !draft.author || draft.author === currentUserId);
 
             if (draftHeader) {
-                draftHeader.innerText = `📝 임시 저장된 글 (${myDraftEntries.length}건)`;
+                draftHeader.innerText = t("studio_draft_header", { count: myDraftEntries.length });
             }
             if (draftContainer) {
                 if (myDraftEntries.length === 0) {
-                    draftContainer.innerHTML = `<div class="modal-sub-item"><span>• 임시 저장된 원고가 없습니다.</span></div>`;
+                    draftContainer.innerHTML = `<div class="modal-sub-item"><span>${t("js_draft_empty")}</span></div>`;
                 } else {
                     draftContainer.innerHTML = myDraftEntries.map(({ draft, idx }) => {
                         const chBadge = draft.ch ? `제 ${draft.ch}화 · ` : '';
@@ -5312,10 +6701,10 @@ async function clearAllAlarms() {
             // (1) 팔로잉 작가
             const writerBody = document.getElementById('subWriterAccordion');
             const writerHeader = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
-            if (writerHeader) writerHeader.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
+            if (writerHeader) writerHeader.innerHTML = t("sub_following_header", { count: followingWriters.length });
             if (writerBody) {
                 writerBody.innerHTML = followingWriters.length === 0
-                    ? `<div class="modal-sub-item"><span>• 팔로잉 중인 작가가 없습니다.</span></div>`
+                    ? `<div class="modal-sub-item"><span>${t("js_following_empty")}</span></div>`
                     : followingWriters.map((w, idx) => {
                         const safeW = String(w || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<div class="modal-sub-item" onclick="navigateToActivity('writer', '${safeW}')"><span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">• ${w} (새 회차 알림 활성화)</span>${buildSubActivityDeleteBtn('writer', idx)}</div>`;
@@ -5325,10 +6714,10 @@ async function clearAllAlarms() {
             // (2) 투표에 참여중인 글
             const voteBody = document.getElementById('subVoteAccordion');
             const voteHeader = document.querySelector('[onclick="toggleModalAccordion(\'subVoteAccordion\')"] span');
-            if (voteHeader) voteHeader.innerHTML = `🗳️ 투표에 참여중인 글 (${userVotedRelays.length}건)`;
+            if (voteHeader) voteHeader.innerHTML = t("sub_voted_header", { count: userVotedRelays.length });
             if (voteBody) {
                 voteBody.innerHTML = userVotedRelays.length === 0
-                    ? `<div class="modal-sub-item"><span>• 투표에 참여한 릴레이가 없습니다.</span></div>`
+                    ? `<div class="modal-sub-item"><span>${t("js_voted_empty")}</span></div>`
                     : userVotedRelays.map((v, idx) => {
                         const safeId = String(v.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<div class="modal-sub-item" onclick="navigateToActivity('relay', '${safeId}')"><span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">• ${v.title} (${v.choice})</span>${buildSubActivityDeleteBtn('vote', idx)}</div>`;
@@ -5338,10 +6727,10 @@ async function clearAllAlarms() {
             // (3) 구독중인 오리지널 시리즈
             const creatorBody = document.getElementById('subCreatorAccordion');
             const creatorHeader = document.querySelector('[onclick="toggleModalAccordion(\'subCreatorAccordion\')"] span');
-            if (creatorHeader) creatorHeader.innerHTML = `📚 구독중인 오리지널 시리즈 (${subscribedCreators.length}개)`;
+            if (creatorHeader) creatorHeader.innerHTML = t("sub_series_header", { count: subscribedCreators.length });
             if (creatorBody) {
                 creatorBody.innerHTML = subscribedCreators.length === 0
-                    ? `<div class="modal-sub-item"><span>• 구독중인 오리지널 시리즈가 없습니다.</span></div>`
+                    ? `<div class="modal-sub-item"><span>${t("js_series_empty")}</span></div>`
                     : subscribedCreators.map((c, idx) => {
                         const safeC = String(c || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<div class="modal-sub-item" onclick="navigateToActivity('creator', '${safeC}')"><span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">• ${c} (알림 수신중)</span>${buildSubActivityDeleteBtn('creator', idx)}</div>`;
@@ -5351,10 +6740,10 @@ async function clearAllAlarms() {
             // (4) 소장한 아카이브 도서
             const archiveBody = document.getElementById('subArchiveAccordion');
             const archiveHeader = document.querySelector('[onclick="toggleModalAccordion(\'subArchiveAccordion\')"] span');
-            if (archiveHeader) archiveHeader.innerHTML = `🏛️ 소장한 아카이브 도서 (${ownedArchives.length}권)`;
+            if (archiveHeader) archiveHeader.innerHTML = t("sub_archive_header", { count: ownedArchives.length });
             if (archiveBody) {
                 archiveBody.innerHTML = ownedArchives.length === 0
-                    ? `<div class="modal-sub-item"><span>• 소장한 아카이브 도서가 없습니다.</span></div>`
+                    ? `<div class="modal-sub-item"><span>${t("js_archive_empty")}</span></div>`
                     : ownedArchives.map((a, idx) => {
                         const safeA = String(a.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                         return `<div class="modal-sub-item" onclick="navigateToActivity('archive', '${safeA}')"><span style="flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">• ${a.title} (영구 소장)</span>${buildSubActivityDeleteBtn('archive', idx)}</div>`;
@@ -5406,12 +6795,12 @@ async function clearAllAlarms() {
             // 팔로잉 작가 갯수 타이틀도 실시간 반영
             const headerTitle = document.querySelector('[onclick="toggleModalAccordion(\'subWriterAccordion\')"] span');
             if (headerTitle) {
-                headerTitle.innerHTML = `✨ 팔로잉 작가 (${followingWriters.length}명)`;
+                headerTitle.innerHTML = t("sub_following_header", { count: followingWriters.length });
             }
         }
         async function claimCreatorEarnings() {
     if (!currentUserId) {
-        alert("로그인이 필요합니다.");
+        alert(t("alert_login_required"));
         return;
     }
 
@@ -5437,7 +6826,7 @@ async function clearAllAlarms() {
     }
 
     if (!resolvedPiUid) {
-        alert("⚠️ Pi 지갑 UID가 확인되지 않았습니다. Pi 브라우저에서 지갑 연동을 먼저 진행해 주세요.");
+        alert(t("alert_pi_uid_missing"));
         return;
     }
 
@@ -6610,7 +7999,7 @@ function renderArchiveList(page) {
                 }
             });
             if (readerBody) readerBody.innerText = fullText.trim();
-            if (toggleBtn) toggleBtn.innerText = '단일 회차 보기로 전환';
+            if (toggleBtn) toggleBtn.innerText = t('reader_view_single_on');
         } else {
             if (isCreatorBook) {
                 // 8. 오리지널 완결 - 단일 회차별 보기: 각 회차 소제목만 보기
@@ -6634,14 +8023,14 @@ function renderArchiveList(page) {
                 }
             }
             if (readerBody) readerBody.innerText = currentChObj.content || '';
-            if (toggleBtn) toggleBtn.innerText = '한번에 전체회차 다보기';
+            if (toggleBtn) toggleBtn.innerText = t('reader_view_all_on');
         }
     }
 
     const statusEl = document.getElementById('archiveRatingStatusText');
 if (statusEl && item) {
     const avg = item.ratingCount ? (item.ratingSum / item.ratingCount).toFixed(1) : '0.0';
-    statusEl.innerText = `⭐ 현재 평균 별점: ${avg}점 (${item.ratingCount || 0}명 참여) — 별점을 선택하세요`;
+    statusEl.innerText = t("js_rating_status", { avg, count: item.ratingCount || 0 });
 }
     // 아이폰 등 모바일 터치 레이어 꼬임 방지를 위한 z-index 보장
     const modalElem = document.getElementById('archiveChapterReaderModal');
@@ -6674,11 +8063,11 @@ if (statusEl && item) {
                 dynamicStoryText += `(작가 : ${ch.author || targetRelay.creatorName})\n`;
                 dynamicStoryText += `${ch.content}\n\n--------------------------------------------------\n\n`;
             });
-            prevBodyElement.innerText = dynamicStoryText.trim() || "아직 확정된 이전 회차 내용이 없습니다.";
+            prevBodyElement.innerText = dynamicStoryText.trim() || t("js_no_prev_confirmed");
         } else if (targetRelay && targetRelay.content) {
             prevBodyElement.innerText = targetRelay.content;
         } else {
-            prevBodyElement.innerText = "아직 작성된 이전 회차 내용이 없습니다.";
+            prevBodyElement.innerText = t("js_no_prev_written");
         }
     }
 
@@ -6764,7 +8153,7 @@ function applyBlindToLocalContent(contentId, parentId = null, targetCh = null, s
         // ⚙️ 관리자 대시보드 오픈 시 전체 콘텐츠 목록 및 신고 목록 동시 렌더링
         function openAdminDashboardModal() {
             if (!subAdminList.includes(currentUserId)) {
-                alert("❌ 접근 권한이 없습니다.");
+                alert(t("alert_no_access"));
                 return;
             }
             
@@ -6843,7 +8232,7 @@ function applyBlindToLocalContent(contentId, parentId = null, targetCh = null, s
             const NETWORK_FEE_PI = 0.01;
             const resolvedPiUid = await ensurePiUidForClaim();
             if (!resolvedPiUid) {
-                alert("⚠️ Pi 지갑 UID가 확인되지 않았습니다. Pi 브라우저에서 지갑 연동을 먼저 진행해 주세요.");
+                alert(t("alert_pi_uid_missing"));
                 return;
             }
 
@@ -6933,7 +8322,7 @@ function buildAdminBlindBadge(item) {
 
 function openAdminReportedContentModal(relayId, candIdOrCh, creatorId) {
     if (!subAdminList.includes(currentUserId)) {
-        alert("❌ 접근 권한이 없습니다.");
+        alert(t("alert_no_access"));
         return;
     }
 
@@ -7172,11 +8561,11 @@ function renderAdminContentList() {
     const chSuffix = targetCh !== null ? `_ch${targetCh}` : '';
     const reportKey = `reported_${activeId}${chSuffix}_${currentUserId}`;
     if (localStorage.getItem(reportKey)) {
-        alert("⚠️ 이미 신고를 접수한 콘텐츠입니다.");
+        alert(t("alert_already_reported"));
         return;
     }
 
-    const rawReason = prompt("🚨 신고 사유를 입력해 주세요 (최대 500자):\n1. 음란/불건전\n2. 비방/욕설\n3. 기타");
+    const rawReason = prompt(t("prompt_report_reason"));
     if (rawReason === null) return;
     const reasonCheck = validateTextField(rawReason, {
         label: '신고 사유',
@@ -7296,7 +8685,7 @@ function renderAdminContentList() {
             : "🚨 누적 신고 20회에 도달하여 해당 콘텐츠가 자동 블라인드(가리기) 처리되었습니다."
         );
     } else {
-        alert(`🚨 신고가 정상적으로 접수되었습니다. (현재 누적: ${currentCount}/20회)`);
+        alert(t("alert_report_recorded", { cur: currentCount }));
     }
 }
         function addSubAdmin() {
@@ -7440,7 +8829,7 @@ function renderAdminContentList() {
             const currentCount = Math.max(activeCandidates.length, reservedSlots.length);
 
             if (currentCount >= maxSlots) {
-                alert(`⚠️ 이미 최대 정원(${maxSlots}명)이 마감되었습니다.`);
+                alert(t("alert_slot_full", { max: maxSlots }));
                 return;
             }
 
@@ -7497,7 +8886,7 @@ function renderAdminContentList() {
                     updateWalletDisplay();
                     localStorage.setItem('saved_relay_list', JSON.stringify(relayMockList));
 
-                    alert(`✅ 1.0 PI 결제 및 슬롯 확보 완료! (${updatedCount}/${maxSlots}명 참여 중) 이제 글을 작성해 주세요.`);
+                    alert(t("alert_slot_secured", { cur: updatedCount, max: maxSlots }));
                     handleListCardClick(relayId);
                     renderRelayListContent();
                 }
@@ -7581,7 +8970,7 @@ function renderAdminContentList() {
                 console.warn('임시저장 서버 동기화 보류:', err);
             }
 
-            alert('💾 임시저장되었습니다! 창을 닫았다가 다시 들어와도 이어서 쓸 수 있어요.');
+            alert(t("alert_draft_saved_inline"));
         }
 
         async function submitInlineRelayDraft() {
@@ -7693,7 +9082,7 @@ function renderAdminContentList() {
                 renderStudioHistoryList();
             }
 
-            alert(`🚀 제 ${targetCh}화 후보작이 제출되었습니다!`);
+            alert(t("alert_cand_submitted", { ch: targetCh }));
             handleListCardClick(relayId);
             renderRelayListContent();
         }
@@ -7879,11 +9268,11 @@ function renderAdminContentList() {
         voteBtn.style.display = isVotePhase ? 'block' : 'none';
         voteBtn.onclick = function () {
             if (isCandidateBlinded(cand)) {
-                alert("🚫 20회 이상 신고되어 블라인드 된 글에는 투표할 수 없습니다.");
+                alert(t("alert_blind_no_vote"));
                 return;
             }
             if (targetRelay.phase !== 'vote') {
-                alert("⚠️ 현재는 집필 단계입니다. 투표 기간에만 투표할 수 있습니다.");
+                alert(t("alert_not_voting_phase"));
                 return;
             }
             submitVoteForCandidate(relayId, cand.ch, cand.author || '', candIndex);
@@ -7936,19 +9325,19 @@ function renderAdminContentList() {
             const currentUser = "wnalsdud88";
 
             if (targetCandidate.voters.includes(currentUser)) {
-                alert("⚠️ 이미 이 회차에 투표를 완료하셨습니다! 중복 투표는 하실 수 없습니다.");
+                alert(t("alert_already_voted"));
                 return;
             }
 
             targetCandidate.voters.push(currentUser);
             targetCandidate.votes = (targetCandidate.votes || 0) + 1;
 
-            alert(`🎉 성공적으로 투표되었습니다! (현재 득표수: ${targetCandidate.votes}표)`);
+            alert(t("alert_vote_done", { votes: targetCandidate.votes }));
             
             // 화면 득표수 갱신
             const voteCountElem = document.getElementById(`voteCount_${candIndex}`);
             if (voteCountElem) {
-                voteCountElem.innerText = `현재 득표수: ${targetCandidate.votes}표`;
+                voteCountElem.innerText = t("js_cur_votes", { votes: targetCandidate.votes });
             }
         }
         
@@ -7991,13 +9380,13 @@ function renderAdminContentList() {
     // 1. 현재 챕터 번호에 대한 중복 참여 검사
     const alreadySubmitted = chapters.some(c => c.ch === targetWritingCh && c.author === currentUserId);
     if (alreadySubmitted) {
-        alert("⚠️ 이미 이 회차의 이어쓰기에 참여하셨습니다. 중복 참여는 하실 수 없습니다.");
+        alert(t("alert_already_joined_round"));
         return;
     }
 
     document.getElementById('activeRelayId').value = targetRelay.id;
     document.getElementById('writerFlag').innerText = targetRelay.nation || 'KR';
-    document.getElementById('writerTitle').innerText = `${targetRelay.title} - 제 ${targetWritingCh}화 이어쓰기`;
+    document.getElementById('writerTitle').innerText = t('js_writer_modal_fmt', { title: targetRelay.title, ch: targetWritingCh });
 
     const bodyEl = document.getElementById('writerBody');
     if (bodyEl) {
@@ -8120,7 +9509,7 @@ function renderAdminContentList() {
             // 💡 로컬스토리지에 즉시 영구 반영
             localStorage.setItem('deep_blue_relay_drafts', JSON.stringify(relayDrafts));
 
-            alert("💾 원고가 임시저장되었습니다.\n[크리에이터 스튜디오]에서 언제든 불러올 수 있습니다.");
+            alert(t("alert_draft_saved_studio"));
             closeModal('writerModal');
             renderStudioHistoryList();
         }
@@ -8154,7 +9543,7 @@ function renderAdminContentList() {
             handleByteCheckRelay(bodyInput, 'inline-writer-byte', 'btn-inline-submit');
         }
 
-        alert("📝 임시저장된 원고를 불러왔습니다.");
+        alert(t("alert_draft_loaded"));
         return;
     }
 
@@ -8259,7 +9648,7 @@ async function submitWriterContentWithPiPayment() {
         c => Number(c.ch) === targetWritingCh && c.author === currentUserId && !isCandidateBlinded(c)
     );
     if (hasActiveSubmission) {
-        alert("⚠️ 이미 이 회차의 이어쓰기에 참여하셨습니다. 중복 참여는 하실 수 없습니다.");
+        alert(t("alert_already_joined_round"));
         closeModal('writerModal');
         return;
     }
@@ -8276,7 +9665,7 @@ async function submitWriterContentWithPiPayment() {
 
     async function createPiU2APayment({ amount, memo, metadata, onPaymentSuccess }) {
     if (!window.Pi) {
-        alert("Pi 브라우저 환경에서 실행해주세요.");
+        alert(t("alert_pi_browser_only"));
         return;
     }
 
@@ -8322,7 +9711,7 @@ async function submitWriterContentWithPiPayment() {
                 }
             },
             onCancel: () => {
-                alert("결제가 취소되었습니다.");
+                alert(t("alert_payment_cancelled"));
             },
             onError: (error) => {
                 console.error("Pi 결제 에러:", error);
@@ -8471,7 +9860,7 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
         
         function openCreatorReadModal(title, totalCh, author) {
             activeCreatorTitle = title;
-            document.getElementById('creatorModalTitle').innerText = `'${title}' 회차 목록`;
+            document.getElementById('creatorModalTitle').innerText = t('js_creator_ch_list_fmt', { title });
             
             const isMyWork = (author === currentUserId);
             const targetCreator = creatorMockList.find(item => item.title === title);
@@ -8490,7 +9879,7 @@ async function executeActualWriterSubmission(relayId, subtitle, content) {
 
             chapters.forEach(c => {
                 const isFirst = (c.ch === 1);
-                const btnLabel = isFirst ? '📖 1화 읽기 (무료)' : `📖 ${c.ch}화 읽기 (0.1 ${CURRENCY_UNIT})`;
+                const btnLabel = isFirst ? t('js_read_ch_free') : t('js_read_ch_paid', { ch: c.ch, unit: CURRENCY_UNIT });
                 const btnStyle = isFirst ? '' : 'border-color: var(--primary-cyan); color: var(--primary-cyan);';
 
                 html += `
@@ -8712,10 +10101,10 @@ async function checkEpisodePurchased({ seriesId, seriesTitle, episodeNumber, use
                 });
             } catch (err) {
                 if (err && err.message === 'PAYMENT_CANCELLED') {
-                    alert("결제가 취소되었습니다.");
+                    alert(t("alert_payment_cancelled"));
                     return;
                 }
-                alert("0.1 PI 결제 중 문제가 발생했습니다. 다시 시도해 주세요.");
+                alert(t("alert_01_pi_error"));
                 return;
             }
         }
@@ -8889,9 +10278,9 @@ async function submitCreatorContinueChapter() {
     if (finalCheckbox) finalCheckbox.checked = false;
 
     if (completedNow) {
-        alert("🏁 작품이 완결 처리되었습니다!\n구독자들을 위해 3일간 오리지널 목록에 유지된 후 블루 아카이브로 자동 이관됩니다.");
+        alert(t("alert_series_completed"));
     } else {
-        alert(`🚀 제 ${nextCh}화 연재가 성공적으로 등록되었습니다!`);
+        alert(t("alert_next_ch_published", { ch: nextCh }));
     }
 
     closeModal('creatorContinueModal');
@@ -8913,9 +10302,9 @@ async function submitCreatorContinueChapter() {
 
             if (statusEl) {
                 if (minChars > 0) {
-                    statusEl.innerText = `${effectiveLen.toLocaleString()} / ${maxChars.toLocaleString()}자 (최소 ${minChars.toLocaleString()}자)`;
+                    statusEl.innerText = t("js_char_count_min", { cur: effectiveLen.toLocaleString(), max: maxChars.toLocaleString(), min: minChars.toLocaleString() });
                 } else {
-                    statusEl.innerText = `${effectiveLen.toLocaleString()} / ${maxChars.toLocaleString()}자`;
+                    statusEl.innerText = t("js_char_count", { cur: effectiveLen.toLocaleString(), max: maxChars.toLocaleString() });
                 }
                 statusEl.classList.toggle('valid', isValid);
             }
@@ -8976,11 +10365,11 @@ async function submitCreatorContinueChapter() {
             if (!activeArchiveReaderItem || !activeArchiveReaderItem.chapters) return;
             let nextIdx = activeArchiveChapterIdx + direction;
             if (nextIdx < 1) {
-                alert("첫 번째화입니다.");
+                alert(t("alert_first_ch"));
                 return;
             }
             if (nextIdx > activeArchiveReaderItem.chapters.length) {
-                alert("마지막화입니다.");
+                alert(t("alert_last_ch"));
                 return;
             }
             openArchiveChapterReader(activeArchiveReaderItem, nextIdx, isArchiveViewAllMode);
@@ -9049,7 +10438,7 @@ function openChapterCommentModal() {
     }
 
     const titleEl = document.getElementById('commentModalTitle');
-    if (titleEl) titleEl.innerText = `💬 [${activeArchiveReaderItem.title}] 댓글 소통방`;
+    if (titleEl) titleEl.innerText = t("js_comment_room_fmt", { title: activeArchiveReaderItem.title });
 
     renderArchiveComments();
 
@@ -9066,7 +10455,7 @@ function openChapterCommentModal() {
 
     const list = activeArchiveReaderItem.comments || [];
         if (list.length === 0) {
-        commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!</div>`;
+        commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">${t("js_no_comments")}</div>`;
         return;
     }
     commentListContainer.innerHTML = list.map(c => `
@@ -9117,7 +10506,7 @@ function openChapterCommentModal() {
     textInput.value = '';
     updateCharCounterUI(textInput, 'comment-char-count', 0, CONTENT_LIMITS.COMMENT_MAX, 'btn-submit-comment');
     renderArchiveComments();
-    alert("💬 댓글이 등록되었습니다!");
+    alert(t("alert_comment_posted"));
 }
         function openModal(id) { 
             const modal = document.getElementById(id);
@@ -9137,7 +10526,7 @@ function openChapterCommentModal() {
     const diff = expireTime - Date.now();
 
     if (diff <= 0) {
-        return { expired: true, text: "기간 마감됨" };
+        return { expired: true, text: t("js_period_expired") };
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -9146,7 +10535,7 @@ function openChapterCommentModal() {
 
     return {
         expired: false,
-        text: `${days}일 ${hours}시간 ${minutes}분 남음`
+        text: t("js_time_left", { d: days, h: hours, m: minutes })
     };
 }
         
@@ -9171,7 +10560,7 @@ function openChapterCommentModal() {
             if (!container) return;
 
             if (freeBoardPosts.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 게시글이 없습니다.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">${t("js_no_posts")}</p>`;
                 return;
             }
 
@@ -9231,7 +10620,7 @@ function openChapterCommentModal() {
             const container = document.getElementById('noticeListContainer');
             if (!container) return;
             if (!Array.isArray(noticePosts) || noticePosts.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 공지사항이 없습니다.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">${t("js_no_notices")}</p>`;
                 return;
             }
             container.innerHTML = noticePosts.map(n => `
@@ -9328,7 +10717,7 @@ function openChapterCommentModal() {
                 updateCharCounterUI(contentInput, 'notice-content-count', 0, CONTENT_LIMITS.NOTICE_BODY_MAX, 'btn-submit-notice');
             }
             renderNoticeList();
-            alert("📢 공지사항이 등록되었습니다!");
+            alert(t("alert_notice_posted"));
         }
 
         async function fetchFreeBoardPosts() {
@@ -9412,7 +10801,7 @@ function openChapterCommentModal() {
                 updateCharCounterUI(contentInput, 'free-content-count', 0, CONTENT_LIMITS.FREE_BODY_MAX, 'btn-submit-free');
             }
             
-            alert("💬 자유게시판에 글이 등록되었습니다!");
+            alert(t("alert_free_posted"));
             renderFreeBoardList(1);
         }
 
@@ -9424,7 +10813,7 @@ function openChapterCommentModal() {
             }
             
             const voteTitleEl = document.getElementById('voteModalTitle');
-            if (voteTitleEl) voteTitleEl.innerText = `${targetRelay.title} - 후보 투표소`;
+            if (voteTitleEl) voteTitleEl.innerText = t("js_vote_booth_title", { title: targetRelay.title });
 
             const storyContentEl = document.getElementById('voteModalStoryContent') || document.getElementById('voteModalStoryBody');
             if (storyContentEl) {
@@ -9504,7 +10893,7 @@ function openChapterCommentModal() {
         `;
     });
 
-    container.innerHTML = html || '<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 후보작이 없습니다.</p>';
+    container.innerHTML = html || `<p style="text-align:center; color:var(--text-sub); padding:20px;">${t("js_no_candidates_ch", { ch: chapterNum })}</p>`;
 }
 
         // ⭐ 작품 별점 매기기 (중복 평가 방지 + 평균 별점 계산)
@@ -9512,7 +10901,7 @@ function rateArchiveBook(score) {
     if (!activeArchiveReaderItem) return;
     const rateKey = `rated_archive_${activeArchiveReaderItem.id}_${currentUserId}`;
     if (localStorage.getItem(rateKey)) {
-        alert("⚠️ 이미 이 작품에 별점을 등록하셨습니다.");
+        alert(t("alert_already_rated"));
         return;
     }
 
@@ -9523,10 +10912,10 @@ function rateArchiveBook(score) {
     const avg = (activeArchiveReaderItem.ratingSum / activeArchiveReaderItem.ratingCount).toFixed(1);
     const statusEl = document.getElementById('archiveRatingStatusText');
     if (statusEl) {
-        statusEl.innerText = `⭐ 현재 평균 별점: ${avg}점 (${activeArchiveReaderItem.ratingCount}명 참여)`;
+        statusEl.innerText = t("js_rating_status_short", { avg, count: activeArchiveReaderItem.ratingCount });
     }
 
-    alert(`⭐ ${score}점 별점이 반영되었습니다! (평균 ${avg}점)`);
+    alert(t("js_rating_saved", { score, avg }));
     renderArchiveList();
 }
 
@@ -9570,7 +10959,7 @@ function rateArchiveBook(score) {
             }
             if (!container) return;
             if (!Array.isArray(noticePosts) || noticePosts.length === 0) {
-                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">등록된 공지사항이 없습니다.</p>`;
+                container.innerHTML = `<p style="text-align:center; color:var(--text-sub); padding:20px;">${t("js_no_notices")}</p>`;
                 return;
             }
             container.innerHTML = noticePosts.map(n => {
@@ -9727,7 +11116,7 @@ function rateArchiveBook(score) {
                 saveNoticesToStorage();
                 cancelNoticeEdit();
                 renderNoticeList();
-                alert("✏️ 공지사항이 수정되었습니다!");
+                alert(t("alert_notice_updated"));
                 return;
             }
 
@@ -9764,7 +11153,7 @@ function rateArchiveBook(score) {
             saveNoticesToStorage();
             cancelNoticeEdit();
             renderNoticeList();
-            alert("📢 공지사항이 등록되었습니다!");
+            alert(t("alert_notice_posted"));
         }
 
         async function deleteNoticePost(noticeId) {
@@ -9772,7 +11161,7 @@ function rateArchiveBook(score) {
                 alert("❌ 관리자(wnalsdud88)만 공지사항을 삭제할 수 있습니다.");
                 return;
             }
-            if (!confirm("해당 공지사항을 삭제하시겠습니까?")) return;
+            if (!confirm(t("confirm_delete_notice"))) return;
 
             try {
                 const res = await fetch(`${BACKEND_URL}/api/notices/${encodeURIComponent(noticeId)}`, {
@@ -9799,7 +11188,7 @@ function rateArchiveBook(score) {
                 cancelNoticeEdit();
             }
             renderNoticeList();
-            alert("🗑️ 공지사항이 삭제되었습니다.");
+            alert(t("alert_notice_deleted"));
         }
 
         // 임시저장글 삭제('✕') 및 완결 시 전체 임시저장 자동 정리
@@ -9928,7 +11317,7 @@ function rateArchiveBook(score) {
             activeCommentRoomContext = { workId, workTitle, creatorAuthor };
 
             const titleEl = document.getElementById('commentModalTitle');
-            if (titleEl) titleEl.innerText = `💬 [${workTitle}] 댓글 소통방`;
+            if (titleEl) titleEl.innerText = t("js_comment_room_fmt", { title: workTitle });
 
             renderWorkCommentsList();
             const modal = document.getElementById('chapterCommentModal');
@@ -9974,7 +11363,7 @@ function rateArchiveBook(score) {
 
             const list = getStoredWorkComments(activeCommentRoomContext.workId, activeCommentRoomContext.workTitle);
             if (list.length === 0) {
-                commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">아직 등록된 댓글이 없습니다. 첫 댓글을 남겨보세요!</div>`;
+                commentListContainer.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:16px; font-size:0.82rem;">${t("js_no_comments")}</div>`;
                 return;
             }
             commentListContainer.innerHTML = list.map(c => `
@@ -10036,7 +11425,7 @@ function rateArchiveBook(score) {
             textInput.value = '';
             updateCharCounterUI(textInput, 'comment-char-count', 0, CONTENT_LIMITS.COMMENT_MAX, 'btn-submit-comment');
             renderWorkCommentsList();
-            alert("💬 댓글이 등록되었습니다!");
+            alert(t("alert_comment_posted"));
         }
 
     </script>
