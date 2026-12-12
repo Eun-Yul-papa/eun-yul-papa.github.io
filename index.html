@@ -5653,6 +5653,25 @@ function getNationCode(selectElementId) {
             }
         }
 
+        // 저장된 사용자 언어 복원 및 초기 다국어 적용
+        function initDeepBlueTranslation() {
+            try {
+                const savedLang = localStorage.getItem('deep_blue_user_lang');
+                if (savedLang && I18N[savedLang]) {
+                    selectedUserLang = savedLang;
+                    const langSel = document.getElementById('userLangSelect');
+                    if (langSel) langSel.value = savedLang;
+                }
+            } catch (e) {}
+            applyStaticDomTranslations();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initDeepBlueTranslation);
+        } else {
+            initDeepBlueTranslation();
+        }
+
         // 오리지널 허브 카운트 배지 실시간 갱신
         function updateCreatorHubBadges() {
             const activeCreators = creatorMockList.filter(item => !item.isBlind);
