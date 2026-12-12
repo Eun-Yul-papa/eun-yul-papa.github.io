@@ -386,6 +386,7 @@
             display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-glow); padding-bottom: 10px;
         }
         .modal-title { font-weight: 800; color: var(--primary-cyan); font-size: 1.12rem; }
+        .modal-header .close-btn { min-width: 34px; width: 34px; height: 34px; padding: 0; line-height: 1; font-size: 1.35rem; white-space: nowrap; flex: 0 0 34px; }
         .close-btn { background: rgba(255,255,255,0.08); border: none; color: var(--text-bright); width: 32px; height: 32px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
         .close-btn:hover { background: rgba(56,189,248,0.2); color: var(--primary-cyan); }
 
@@ -895,7 +896,7 @@ html, body {
                 <img src="logo.png" alt="Deep Blue Sea Logo" class="whale-logo-img">
                 <div class="brand-title notranslate" style="font-size: 0.95rem;">Deep Blue Sea</div>
             </div>
-            <button class="close-btn" onclick="closeDrawer()">✕</button>
+            <button class="close-btn" onclick="closeDrawer()">×</button>
         </div>
 
         <div class="drawer-user-info">
@@ -1069,7 +1070,7 @@ html, body {
                             <span>·</span>
                             <span style="color: var(--success-green); font-weight: 700;">1/10 참여중</span>
                             <span>·</span>
-                            <span style="color: var(--warning-orange);">⏳ 01일 12:27:19</span>
+                            <span style="color: var(--warning-orange);">⏳ 01일 12:14:04</span>
                         </div>
                     </div>
                     <button type="button" class="relay-list-action-box " onclick="event.stopPropagation(); handleListCardClick('card_1796748854216')">
@@ -1089,7 +1090,7 @@ html, body {
                             <span>·</span>
                             <span style="color: var(--success-green); font-weight: 700;">1/10 참여중</span>
                             <span>·</span>
-                            <span style="color: var(--warning-orange);">⏳ 01일 10:21:46</span>
+                            <span style="color: var(--warning-orange);">⏳ 01일 10:08:32</span>
                         </div>
                     </div>
                     <button type="button" class="relay-list-action-box " onclick="event.stopPropagation(); handleListCardClick('card_1796741321359')">
@@ -1364,17 +1365,17 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">🎨 크리에이터 스튜디오 (Creator Studio)</div>
-                <button class="close-btn" onclick="closeModal('creatorStudioModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('creatorStudioModal')">×</button>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7; margin-bottom: 16px;">
                 <div style="background: rgba(56,189,248,0.1); border:1px dashed var(--primary-cyan); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
-                    <div>💰 <b>출금 가능 정산액 (Claimable):</b> <span style="color:var(--success-green); font-weight:800;" id="studioClaimableBalance">0.0 PI</span></div>
-                    <div style="font-size: 0.78rem; color: var(--text-sub); margin-top: 4px;">💡 출금 시 파이 전송 수수료 0.01 PI가 차감됩니다. (표시 금액은 총 수익금 기준)</div>
+                    <div><span id="studioClaimableLabel">출금 가능 정산액 (Claimable):</span> <span style="color:var(--success-green); font-weight:800;" id="studioClaimableBalance">0.0 PI</span></div>
+                    <div id="studioFeeNotice" style="font-size: 0.78rem; color: var(--text-sub); margin-top: 4px;">💡 출금 시 파이 전송 수수료 0.01 PI가 차감됩니다. (표시 금액은 총 수익금 기준)</div>
                     <button class="btn btn-primary" style="margin-top: 10px; padding: 8px;" onclick="claimCreatorEarnings()">지갑으로 수익 출금하기 (Claim)</button>
                 </div>
                 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('studioIntegratedAccordion')">
-                    <span>📚 내가 참여한 릴레이 및 오리지널 연재 이력 (지분 현황)</span>
+                    <span id="studioHistoryHeader">📚 내가 참여한 릴레이 및 오리지널 연재 이력 (지분 현황)</span>
                     <span id="studioIntegratedArrow">▼</span>
                 </div>
                 <div class="modal-accordion-body" id="studioIntegratedAccordion">
@@ -1410,7 +1411,7 @@ html, body {
                     </div>
 
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('studioDraftAccordion')">
-                    <span>📝 임시 저장된 글 (0건)</span>
+                    <span id="studioDraftHeader">📝 임시 저장된 글 (0건)</span>
                     <span id="studioDraftArrow">▼</span>
                 </div>
                 <div class="modal-accordion-body" id="studioDraftAccordion"><div class="modal-sub-item"><span>• 임시 저장된 원고가 없습니다.</span></div></div>
@@ -1423,7 +1424,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">📌 나의 구독 활동 (Subscription Activity)</div>
-                <button class="close-btn" onclick="closeModal('subscriptionActivityModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('subscriptionActivityModal')">×</button>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.6; margin-bottom: 12px;">
                 <div class="modal-accordion-header" onclick="toggleModalAccordion('subWriterAccordion')">
@@ -1458,7 +1459,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">🔔 실시간 알림 피드 (Notifications)</div>
-                <button class="close-btn" onclick="closeModal('alarmModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('alarmModal')">×</button>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;" id="alarmListContainer"><div style="text-align:center; color:var(--text-sub); padding:15px;">새로운 실시간 알림이 없습니다.</div></div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('alarmModal')">닫기</button>
@@ -1469,7 +1470,7 @@ html, body {
         <div class="modal-content" style="max-width: 600px;">
             <div class="modal-header">
                 <div class="modal-title" style="color: var(--warning-orange);">⚙️ 관리자 대시보드 (Master Admin)</div>
-                <button class="close-btn" onclick="closeModal('adminDashboardModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('adminDashboardModal')">×</button>
             </div>
             <div style="font-size: 0.85rem; color: var(--text-bright); line-height: 1.6;">
                 <div style="background: rgba(251,191,36,0.1); border: 1px dashed var(--warning-orange); padding: 12px; border-radius: 10px; margin-bottom: 14px;">
@@ -1520,7 +1521,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="prevChaptersTitle">📖 이전까지 스토리 보기</div>
-                <button class="close-btn" onclick="closeModal('relayPrevChaptersModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('relayPrevChaptersModal')">×</button>
             </div>
             <div style="font-size: 0.8rem; color: var(--primary-cyan); margin-bottom: 12px; font-weight: 600;">
                 현재 진행 중인 챕터 직전까지 채택되어 연재된 누적 본문입니다.
@@ -1534,7 +1535,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="candidateReaderTitle">후보작 본문 읽기</div>
-                <button class="close-btn" onclick="closeModal('candidateReaderModal')">✕</button>
+                <button class="close-btn" onclick="closeModal('candidateReaderModal')">×</button>
             </div>
             <div class="reader-body theme-dark notranslate" id="candidateReaderBody" style="min-height: 200px; max-height: 350px; overflow-y: auto;"></div>
             
@@ -1551,7 +1552,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="commentModalTitle">💬 작품 댓글 소통방</div>
-                <button class="close-btn" onclick="closeModal('chapterCommentModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('chapterCommentModal')">×</button>
             </div>
             <div style="font-size: 0.78rem; color: var(--warning-orange); background: rgba(251,191,36,0.12); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; line-height: 1.5;">
                 ℹ️ <b>ⓒ</b> 표기된 아이디는 해당 회차를 집필한 원작 작가(Creator)입니다.
@@ -1573,7 +1574,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">🌊 Deep Blue Sea 소개</div>
-                <button class="close-btn" onclick="closeModal('aboutModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('aboutModal')">×</button>
             </div>
             <div class="landing-info-text" style="font-size: 0.88rem; line-height: 1.7;"><b>• 앱 제작 동기 &amp; 비전</b><br>AI가 고도로 발전하는 시대 속에서도 인간 고유의 상상력과 스토리텔링 능력은 대체될 수 없습니다. Deep Blue Sea는 집단지성을 활용하여 누구나 창작에 참여하고 그 가치를 공정하게 보상받는 탈중앙화 Web3 생태계를 지향합니다.</div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('aboutModal')">닫기</button>
@@ -1584,7 +1585,7 @@ html, body {
         <div class="modal-content" style="max-width: 550px;">
             <div class="modal-header">
                 <div class="modal-title">📢 공지사항 (Notice)</div>
-                <button class="close-btn" onclick="closeModal('noticeModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('noticeModal')">×</button>
             </div>
             <div id="adminNoticeWriteBox" style="display: none; background: rgba(251,191,36,0.08); border: 1px dashed var(--warning-orange); padding: 12px; border-radius: 12px; margin-bottom: 14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px;">
@@ -1615,7 +1616,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">📧 Contact Us</div>
-                <button class="close-btn" onclick="closeModal('contactModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('contactModal')">×</button>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-bright); line-height: 1.7;">
                 <b>📧 공식 제안 &amp; 문의 메일</b><br>• <a href="mailto:deepblueseapinet@gmail.com" style="color: var(--primary-cyan); text-decoration: underline;">deepblueseapinet@gmail.com</a>
@@ -1629,7 +1630,7 @@ html, body {
     <div class="modal-content" style="max-width: 550px;">
         <div class="modal-header">
             <div class="modal-title">💬 파이오니어 자유게시판</div>
-            <button class="close-btn" onclick="closeModal('freeBoardModal')">닫기</button>
+            <button class="close-btn" onclick="closeModal('freeBoardModal')">×</button>
         </div>
         <div style="font-size: 0.82rem; color: var(--text-sub); margin-bottom: 12px;">
             작가님들과 독자님들이 자유롭게 소통하고 의견을 나누는 공간입니다.
@@ -1659,7 +1660,7 @@ html, body {
         <div class="modal-content" style="max-width: 500px; height: 75vh; display: flex; flex-direction: column;">
             <div class="modal-header" style="flex-shrink: 0; margin-bottom: 12px;">
                 <div class="modal-title">📜 서비스 이용약관</div>
-                <button class="close-btn" onclick="closeModal('termsModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('termsModal')">×</button>
             </div>
             <iframe src="terms.html" style="width: 100%; flex: 1; border: none; background: rgba(2, 9, 22, 0.5); border-radius: 10px; padding: 4px;"></iframe>
             <button class="btn btn-outline" style="margin-top: 14px; flex-shrink: 0;" onclick="closeModal('termsModal')">닫기</button>
@@ -1670,7 +1671,7 @@ html, body {
         <div class="modal-content" style="max-width: 500px; height: 75vh; display: flex; flex-direction: column;">
             <div class="modal-header" style="flex-shrink: 0; margin-bottom: 12px;">
                 <div class="modal-title">🔒 개인정보 처리방침</div>
-                <button class="close-btn" onclick="closeModal('privacyModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('privacyModal')">×</button>
             </div>
             <iframe src="privacy.html" style="width: 100%; flex: 1; border: none; background: rgba(2, 9, 22, 0.5); border-radius: 10px; padding: 4px;"></iframe>
             <button class="btn btn-outline" style="margin-top: 14px; flex-shrink: 0;" onclick="closeModal('privacyModal')">닫기</button>
@@ -1681,7 +1682,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="archiveChapterListTitle">회차 목록</div>
-                <button class="close-btn" onclick="closeModal('archiveChapterListModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('archiveChapterListModal')">×</button>
             </div>
             <div id="archiveChapterListContainer"></div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('archiveChapterListModal')">닫기</button>
@@ -1693,7 +1694,7 @@ html, body {
         <div class="modal-content archive-reader-wide" id="archiveReaderModalContent">
             <div class="modal-header" id="archiveReaderHeaderBar">
                 <div class="modal-title" id="archiveReaderTitle">완결작 회차 보기</div>
-                <button class="close-btn" onclick="closeModal('archiveChapterReaderModal')">✕</button>
+                <button class="close-btn" onclick="closeModal('archiveChapterReaderModal')">×</button>
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 10px; font-size:0.78rem; flex-wrap:wrap; gap:6px;">
@@ -1752,7 +1753,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">새 스토리 릴레이 개설 (무료)</div>
-                <button class="close-btn" onclick="closeModal('createModal')">✕</button>
+                <button class="close-btn" onclick="closeModal('createModal')">×</button>
             </div>
             <div class="form-group">
                 <label class="form-label">Title (전체 작품 제목 · 최대 150자)</label>
@@ -1808,7 +1809,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title">새 오리지널 시리즈 연재 시작 (무료)</div>
-                <button class="close-btn" onclick="closeModal('createCreatorModal')">✕</button>
+                <button class="close-btn" onclick="closeModal('createCreatorModal')">×</button>
             </div>
             <div class="form-group">
                 <label class="form-label">Title (작품 제목 · 최대 150자)</label>
@@ -1867,7 +1868,7 @@ html, body {
                 <span class="flag-badge" id="writerFlag">🇰🇷</span>
                 <div class="modal-title" id="writerTitle">이어쓰기 작업실</div>
             </div>
-            <button class="close-btn" onclick="closeModal('writerModal')">✕</button>
+            <button class="close-btn" onclick="closeModal('writerModal')">×</button>
         </div>
         <input type="hidden" id="activeRelayId" value="">
         <div class="reader-body theme-dark notranslate" id="writerBody"></div>
@@ -1917,7 +1918,7 @@ html, body {
                     <span class="flag-badge" id="integratedFlag">🇰🇷</span>
                     <div class="modal-title" id="integratedTitle">스토리 릴레이 상세정보</div>
                 </div>
-                <button class="close-btn" onclick="closeRelayDetailModal()">닫기</button>
+                <button class="close-btn" onclick="closeRelayDetailModal()">×</button>
             </div>
             
             <!-- 1. 직전까지 채택된 본문 출력 영역 -->
@@ -1969,7 +1970,7 @@ html, body {
                     <span class="flag-badge" id="voteModalFlag">🇰🇷</span>
                     <div class="modal-title" id="voteModalTitle">스토리 읽기 및 후보 투표</div>
                 </div>
-                <button class="close-btn" onclick="closeModal('readVoteModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('readVoteModal')">×</button>
             </div>
             <div id="candidateListContainer"></div>
             <button class="btn btn-outline" style="margin-top: 14px;" onclick="closeModal('readVoteModal')">닫기</button>
@@ -1980,7 +1981,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="creatorModalTitle">작품 회차 목록</div>
-                <button class="close-btn" onclick="closeModal('creatorReadModal')">닫기</button>
+                <button class="close-btn" onclick="closeModal('creatorReadModal')">×</button>
             </div>
             <div id="creatorChapterListContainer"></div>
             
@@ -1998,7 +1999,7 @@ html, body {
     <div class="modal-content">
         <div class="modal-header">
             <div class="modal-title" id="creatorContinueModalTitle">✍️ 오리지널 다음 회차 작성</div>
-            <button class="close-btn" onclick="closeModal('creatorContinueModal')">✕</button>
+            <button class="close-btn" onclick="closeModal('creatorContinueModal')">×</button>
         </div>
         <div class="form-group">
             <label class="form-label">Chapter Subtitle (회차 소제목 · 최대 150자)</label>
@@ -2037,7 +2038,7 @@ html, body {
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title" id="singleReaderTitle">회차 본문</div>
-                <button class="close-btn" onclick="closeModal('creatorSingleReaderModal')">✕</button>
+                <button class="close-btn" onclick="closeModal('creatorSingleReaderModal')">×</button>
             </div>
             <div class="reader-body theme-dark notranslate" id="singleReaderBody"></div>
             
@@ -2687,7 +2688,7 @@ html, body {
                 alert_notice_post_fail: '공지사항 등록에 실패했습니다.',
                 alert_notice_edit_fail: '공지사항 수정에 실패했습니다.',
                 alert_notice_del_fail: '공지사항 삭제에 실패했습니다.',
-                alert_free_post_fail: '게시글 등록에 실패했습니다.'
+                alert_free_post_fail: '게시글 등록에 실패했습니다.',
             },
             en: {
                 nav_home: 'Home',
@@ -3165,7 +3166,7 @@ html, body {
                 alert_notice_post_fail: 'Failed to post notice.',
                 alert_notice_edit_fail: 'Failed to update notice.',
                 alert_notice_del_fail: 'Failed to delete notice.',
-                alert_free_post_fail: 'Failed to submit post.'
+                alert_free_post_fail: 'Failed to submit post.',
             },
             'zh-CN': {
                 nav_home: '首页',
@@ -4121,7 +4122,7 @@ html, body {
                 alert_notice_post_fail: 'Gagal memposting pengumuman.',
                 alert_notice_edit_fail: 'Gagal memperbarui pengumuman.',
                 alert_notice_del_fail: 'Gagal menghapus pengumuman.',
-                alert_free_post_fail: 'Gagal mengirim postingan.'
+                alert_free_post_fail: 'Gagal mengirim postingan.',
             },
             es: {
                 nav_home: 'Inicio',
@@ -4599,7 +4600,7 @@ html, body {
                 alert_notice_post_fail: 'Error al publicar el aviso.',
                 alert_notice_edit_fail: 'Error al actualizar el aviso.',
                 alert_notice_del_fail: 'Error al eliminar el aviso.',
-                alert_free_post_fail: 'Error al publicar el mensaje.'
+                alert_free_post_fail: 'Error al publicar el mensaje.',
             },
             vi: {
                 nav_home: 'Trang chủ',
@@ -5077,7 +5078,7 @@ html, body {
                 alert_notice_post_fail: 'Đăng thông báo thất bại.',
                 alert_notice_edit_fail: 'Cập nhật thông báo thất bại.',
                 alert_notice_del_fail: 'Xóa thông báo thất bại.',
-                alert_free_post_fail: 'Đăng bài viết thất bại.'
+                alert_free_post_fail: 'Đăng bài viết thất bại.',
             }
         };
 
@@ -5119,6 +5120,69 @@ html, body {
                 });
             }
             return template;
+        }
+
+        // 한국어 원문 사전을 기준으로, 기존 선택자 목록에서 빠진 정적 텍스트도 자동 번역합니다.
+        // 사용자가 작성한 작품 본문/댓글/입력 내용은 번역 대상에서 제외합니다.
+        const i18nOriginalTextByNode = new WeakMap();
+        function applyDictionaryTextNodeTranslations() {
+            if (!document.body || !I18N.ko) return;
+            const sourceToKey = new Map();
+            Object.keys(I18N.ko).forEach(key => {
+                const value = I18N.ko[key];
+                if (typeof value === 'string' && value && !/[<>]/.test(value)) {
+                    if (!sourceToKey.has(value)) sourceToKey.set(value, key);
+                }
+            });
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+                acceptNode(node) {
+                    const parent = node.parentElement;
+                    if (!parent) return NodeFilter.FILTER_REJECT;
+                    if (parent.closest('script,style,textarea,input,select option,[contenteditable="true"],.notranslate,.reader-body')) return NodeFilter.FILTER_REJECT;
+                    const saved = i18nOriginalTextByNode.get(node);
+                    const original = (saved && node.nodeValue === saved.translated) ? saved.original : node.nodeValue;
+                    const normalized = original.trim();
+                    return sourceToKey.has(normalized) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+                }
+            });
+            const nodes=[];
+            while (walker.nextNode()) nodes.push(walker.currentNode);
+            nodes.forEach(node => {
+                const saved = i18nOriginalTextByNode.get(node);
+                const original = (saved && node.nodeValue === saved.translated) ? saved.original : node.nodeValue;
+                const leading = (original.match(/^\s*/) || [''])[0];
+                const trailing = (original.match(/\s*$/) || [''])[0];
+                const key = sourceToKey.get(original.trim());
+                if (!key) return;
+                const translated = leading + t(key) + trailing;
+                i18nOriginalTextByNode.set(node, { original, translated });
+                node.nodeValue = translated;
+            });
+        }
+
+        // 모달/목록처럼 나중에 동적으로 추가되는 UI도 번역 사전에 문구가 있으면 자동 적용합니다.
+        function ensureI18NMutationObserver() {
+            if (!document.body || window.__deepBlueI18nObserver) return;
+            window.__deepBlueI18nObserver = new MutationObserver(() => {
+                if (selectedUserLang && selectedUserLang !== 'ko') applyDictionaryTextNodeTranslations();
+            });
+            window.__deepBlueI18nObserver.observe(document.body, { childList: true, subtree: true });
+        }
+
+        // 현재 언어에서 번역되지 않은 한국어 정적 문구를 개발자 콘솔에서 확인할 수 있습니다.
+        function auditUntranslatedKoreanTextNodes() {
+            const remaining = [];
+            const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                const parent = node.parentElement;
+                if (!parent || parent.closest('script,style,textarea,input,select option,[contenteditable="true"],.notranslate,.reader-body')) continue;
+                const value = node.nodeValue.trim();
+                if (/[가-힣]/.test(value)) remaining.push({ element: parent.tagName.toLowerCase(), id: parent.id || '', text: value });
+            }
+            if (remaining.length) console.warn('[I18N] 아직 한국어로 남아 있는 화면 문구:', remaining);
+            else console.info('[I18N] 화면 내 한국어 잔존 문구가 발견되지 않았습니다.');
+            return remaining;
         }
 
         function applyStaticDomTranslations() {
@@ -5347,6 +5411,8 @@ html, body {
             const footerDesc = document.querySelector('#mainFooter .copyright-desc');
             if (footerDesc) footerDesc.innerText = t('footer_copyright');
             if (typeof applyStage2DomTranslations === 'function') applyStage2DomTranslations();
+            applyDictionaryTextNodeTranslations();
+            ensureI18NMutationObserver();
         }
 
         function applyStage2DomTranslations() {
@@ -5433,23 +5499,22 @@ html, body {
             // 4. Modals & Buttons
             setTxt('#creatorStudioModal .modal-title', 'modal_studio_title');
             setTxt('#creatorStudioModal button[onclick="claimCreatorEarnings()"]', 'studio_claim_btn');
-            setTxt('#creatorStudioModal button[onclick="closeModal(\'creatorStudioModal\')"]', 'btn_close');
+            setTxt('#studioClaimableLabel', 'studio_claimable_label');
+            setTxt('#studioFeeNotice', 'studio_fee_notice');
+            setTxt('#studioHistoryHeader', 'studio_history_header');
+            setTxt('#studioDraftHeader', 'studio_draft_header', { count: 0 });
 
             setTxt('#subscriptionActivityModal .modal-title', 'modal_sub_title');
-            setTxt('#subscriptionActivityModal button[onclick="closeModal(\'subscriptionActivityModal\')"]', 'btn_close');
 
             setTxt('#alarmModal .modal-title', 'modal_alarm_title');
-            setTxt('#alarmModal button[onclick="closeModal(\'alarmModal\')"]', 'btn_close');
 
             setTxt('#adminDashboardModal .modal-title', 'modal_admin_title');
             setTxt('#btnClaimPlatformEarnings', 'admin_claim_platform_btn');
             setTxt('#adminDashboardModal button[onclick="addSubAdmin()"]', 'admin_grant_btn');
             setTxt('#btnAdminFilterReported', 'admin_filter_reported');
             setTxt('#btnAdminFilterBlind', 'admin_filter_blind');
-            setTxt('#adminDashboardModal button[onclick="closeModal(\'adminDashboardModal\')"]', 'btn_close');
 
             setTxt('#prevChaptersTitle', 'modal_prev_title');
-            setTxt('#relayPrevChaptersModal button[onclick="closeModal(\'relayPrevChaptersModal\')"]', 'btn_close');
 
             setTxt('#candidateReaderTitle', 'modal_cand_reader_title');
             setTxt('#btnVoteThisCandidate', 'btn_vote_this');
@@ -5458,31 +5523,23 @@ html, body {
 
             setTxt('#commentModalTitle', 'modal_comment_title');
             setTxt('#btn-submit-comment', 'comment_submit_btn');
-            setTxt('#chapterCommentModal button[onclick="closeModal(\'chapterCommentModal\')"]', 'btn_close');
 
             setTxt('#aboutModal .modal-title', 'modal_about_title');
             setHtml('#aboutModal .modal-content > div:nth-child(2)', `<b>${t('about_vision_heading')}</b><br>${t('about_vision_body')}`);
-            setTxt('#aboutModal button[onclick="closeModal(\'aboutModal\')"]', 'btn_close');
 
             setTxt('#noticeModal .modal-title', 'modal_notice_title');
             setTxt('#btnCancelNoticeEdit', 'notice_cancel_edit');
             setTxt('#btn-submit-notice', 'notice_submit_btn');
-            setTxt('#noticeModal button[onclick="closeModal(\'noticeModal\')"]', 'btn_close');
 
-            setTxt('#contactModal button[onclick="closeModal(\'contactModal\')"]', 'btn_close');
 
             setTxt('#freeBoardModal .modal-title', 'modal_free_title');
             setTxt('#btn-submit-free', 'free_submit_btn');
-            setTxt('#freeBoardModal button[onclick="closeModal(\'freeBoardModal\')"]', 'btn_close');
 
             setTxt('#termsModal .modal-title', 'modal_terms_title');
-            setTxt('#termsModal button[onclick="closeModal(\'termsModal\')"]', 'btn_close');
 
             setTxt('#privacyModal .modal-title', 'modal_privacy_title');
-            setTxt('#privacyModal button[onclick="closeModal(\'privacyModal\')"]', 'btn_close');
 
             setTxt('#archiveChapterListTitle', 'modal_archive_ch_title');
-            setTxt('#archiveChapterListModal button[onclick="closeModal(\'archiveChapterListModal\')"]', 'btn_close');
 
             setTxt('#archiveReaderTitle', 'modal_archive_reader_title');
             setTxt('button[onclick="setReaderTheme(\'dark\')"]', 'reader_dark_theme');
@@ -5519,15 +5576,12 @@ html, body {
             setTxt('#integratedInlineEditor span[style*="var(--success-green)"]', 'inline_write_header');
             setTxt('button[onclick="saveInlineRelayDraft()"]', 'btn_save_draft');
             setTxt('#btn-inline-submit', 'btn_submit');
-            setTxt('button[onclick="closeRelayDetailModal()"]', 'btn_close');
 
             setTxt('#voteModalTitle', 'modal_vote_title');
-            setTxt('button[onclick="closeModal(\'readVoteModal\')"]', 'btn_close');
 
             setTxt('#creatorModalTitle', 'modal_creator_list_title');
             setTxt('#creatorReadModal button[onclick="openUnifiedCommentRoom(\'creator\')"]', 'btn_enter_comment_room');
             setTxt('#btnContinueCreatorWrite', 'btn_continue_creator');
-            setTxt('button[onclick="closeModal(\'creatorReadModal\')"]', 'btn_close');
 
             setTxt('#creatorContinueModalTitle', 'modal_creator_cont_title');
             setTxt('label[for="checkFinalChapterCreator"]', 'check_final_creator');
@@ -5990,7 +6044,7 @@ function processRelayLifecycle(item, now = Date.now()) {
                     <div style="color:var(--primary-cyan); font-weight:800;">✨ ${alarm.title}</div>
                     <div style="font-size:0.82rem; color:var(--text-sub); margin-top:2px;">${alarm.desc}</div>
                 </div>
-                <button type="button" class="close-btn" style="width:26px; height:26px; font-size:0.85rem; flex-shrink:0;" title="알림 삭제" onclick="deleteSingleAlarm(${idx})">✕</button>
+                <button type="button" class="close-btn" style="width:26px; height:26px; font-size:0.85rem; flex-shrink:0;" title="알림 삭제" onclick="deleteSingleAlarm(${idx})">×</button>
             </div>
         `;
     });
