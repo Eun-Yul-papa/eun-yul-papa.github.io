@@ -2211,6 +2211,24 @@ html, body {
         // ==========================================
         // 🌍 I18N (6개 언어: ko, en, zh-CN, id, es, vi) - Step 1 Core Engine
         // ==========================================
+<!DOCTYPE html>
+<html lang="ko" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Blue Sea - I18N Translation Module (translate.html)</title>
+</head>
+<body>
+    <!-- ========================================== -->
+    <!-- 🌍 Deep Blue Sea 다국어 번역 사전 및 엔진 모듈 -->
+    <!-- 지원 언어: ko, en, zh-CN, id, es, vi       -->
+    <!-- ========================================== -->
+    <script>
+        let selectedUserLang = 'ko';
+
+        // ==========================================
+        // 🌍 I18N (6개 언어: ko, en, zh-CN, id, es, vi) - Step 1 Core Engine
+        // ==========================================
         const I18N = {
             ko: {
                 nav_home: '홈',
@@ -5505,6 +5523,20 @@ html, body {
             setTxt('#studioDraftHeader', 'studio_draft_header', { count: 0 });
 
             setTxt('#subscriptionActivityModal .modal-title', 'modal_sub_title');
+            const subAccMap = [
+                ['subWriterAccordion', 'sub_following_header'],
+                ['subVoteAccordion', 'sub_voted_header'],
+                ['subCreatorAccordion', 'sub_series_header'],
+                ['subArchiveAccordion', 'sub_archive_header']
+            ];
+            subAccMap.forEach(([accId, key]) => {
+                const hdrSpan = document.querySelector(`[onclick="toggleModalAccordion('${accId}')"] span`);
+                if (hdrSpan) {
+                    const m = hdrSpan.textContent.match(/\((\d+)[^)]*\)/);
+                    const cnt = m ? Number(m[1]) : 0;
+                    hdrSpan.innerHTML = t(key, { count: cnt });
+                }
+            });
 
             setTxt('#alarmModal .modal-title', 'modal_alarm_title');
 
@@ -5671,6 +5703,9 @@ function getNationCode(selectElementId) {
         } else {
             initDeepBlueTranslation();
         }
+    </script>
+</body>
+</html>
 
         // 오리지널 허브 카운트 배지 실시간 갱신
         function updateCreatorHubBadges() {
